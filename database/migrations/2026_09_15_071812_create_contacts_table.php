@@ -15,10 +15,10 @@ return new class extends Migration
             $table->ulid();
             $table->foreignUlid('user_id')->index()->constrained();
             $table->foreignUlid('company_id')->index()->constrained();
-            $table->string('first_name');
-            $table->string('last_name');
-            $table->string('email')->unique();
-            $table->string('phone_number')->nullable();
+            $table->string('first_name', 64);
+            $table->string('last_name', 64);
+            $table->string('email', 255)->unique();
+            $table->string('phone_number', 12)->nullable();
             $table->text('notes')->nullable();
             $table->boolean('archived');
             $table->timestamps();
