@@ -12,9 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('contacts', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->index()->constrained();
-            $table->foreignId('company_id')->index()->constrained();
+            $table->ulid();
+            $table->foreignUlid('user_id')->index()->constrained();
+            $table->foreignUlid('company_id')->index()->constrained();
             $table->string('first_name');
             $table->string('last_name');
             $table->string('email')->unique();
