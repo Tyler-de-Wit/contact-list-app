@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('contacts', function (Blueprint $table) {
-            $table->ulid();
+            $table->ulid('id')->primary();
             $table->foreignUlid('user_id')->index()->constrained();
             $table->foreignUlid('company_id')->index()->constrained();
             $table->string('first_name', 64);
