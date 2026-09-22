@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Company;
 use Illuminate\Http\Request;
 
 final class ContactController extends Controller
@@ -22,7 +23,10 @@ final class ContactController extends Controller
      */
     public function create()
     {
-        return view("admin.contacts.create");
+        // Get all the companies to fill the company dropdown in the view
+        $companies = Company::pluck("name", "id");
+
+        return view("admin.contacts.create")->with("companies", $companies);
     }
 
     /**
