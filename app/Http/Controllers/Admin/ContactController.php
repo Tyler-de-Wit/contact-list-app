@@ -22,7 +22,7 @@ final class ContactController extends Controller
      */
     public function create()
     {
-        //
+        return view("admin.contacts.create");
     }
 
     /**
