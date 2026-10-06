@@ -25,9 +25,16 @@ class StoreContactRequest extends FormRequest
     public function rules(): array
     {
         return [
+            "companies_id" => ["required"],
             "first_name" => ["required", "string", "max:64"],
             "last_name" => ["required", "string", "max:64"],
-            "email" => ["required", "string", "max:255", "unique:contacts"],
+            "email" => [
+                "required",
+                "string",
+                "max:255",
+                "email:rfc",
+                "unique:contacts",
+            ],
             "phone_number" => [
                 "nullable",
                 "string",
@@ -35,7 +42,6 @@ class StoreContactRequest extends FormRequest
                 "unique:contacts",
             ],
             "notes" => ["nullable", "string", "max:255"],
-            "archived" => ["required", "boolean"],
         ];
     }
 
@@ -50,6 +56,7 @@ class StoreContactRequest extends FormRequest
             "string" => ":attribute must contain text",
             "max" => "Maximum length of :attribute is :max",
             "unique" => "The :attribute has already been taken.",
+            "email" => "The email address must be in a valid format.",
         ];
     }
 }
