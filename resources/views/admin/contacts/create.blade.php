@@ -24,39 +24,39 @@
                         Company:
                     </x-input-label>
 
-                    <select id="company" class="w-full rounded-md p-2 py-1 border-zinc-300 focus:border-sky-500 focus:ring-sky-500 rounded-md shadow shadow-zinc-500/50">
+                    <select id="company" name="companies_id" class="w-full rounded-md p-2 py-1 border-zinc-300 focus:border-sky-500 focus:ring-sky-500 rounded-md shadow shadow-zinc-500/50">
                         <option value="" disabled selected hidden>Choose a company</option>
 
                         @foreach($companies as $id => $name)
-                            <option value="{{ $id }}" {{ old('company_id') == $id ? 'selected' : '' }}>
+                            <option value="{{ $id }}" @selected((string)old('companies_id') == (string)$id)>
                                 {{ $name }}
                             </option>
                         @endforeach
                     </select>
 
-                    <x-input-error :messages="$errors->first('company')" class="my-2" />
+                    <x-input-error :messages="$errors->first('companies_id')" class="my-2" />
                 </div>
 
                 {{-- First Name --}}
                 <div class="p-4 w-1/2">
-                    <x-input-label for="firstName">
+                    <x-input-label for="first_name">
                         First Name:
                     </x-input-label>
 
-                    <x-text-input id="firstName" name="firstName" type="text" placeholder="Contact's First Name" value="{{ old('firstName') ?? '' }}"  class="w-full" />
+                    <x-text-input id="first_name" name="first_name" type="text" placeholder="Contact's First Name" value="{{ old('first_name') ?? '' }}"  class="w-full" />
 
-                    <x-input-error :messages="$errors->first('firstName')" class="my-2" />
+                    <x-input-error :messages="$errors->first('first_name')" class="my-2" />
                 </div>
 
                 {{-- Last Name --}}
                 <div class="p-4 w-1/2">
-                    <x-input-label for="lastName">
+                    <x-input-label for="last_name">
                         Last Name:
                     </x-input-label>
 
-                    <x-text-input id="lastName" name="lastName" type="text" placeholder="Contact's Last Name" value="{{ old('lastName') ?? '' }}"  class="w-full" />
+                    <x-text-input id="last_name" name="last_name" type="text" placeholder="Contact's Last Name" value="{{ old('last_name') ?? '' }}"  class="w-full" />
 
-                    <x-input-error :messages="$errors->first('lastName')" class="my-2" />
+                    <x-input-error :messages="$errors->first('last_name')" class="my-2" />
                 </div>
 
                 {{-- Email --}}
@@ -72,13 +72,13 @@
 
                 {{-- Phone Number --}}
                 <div class="p-4 w-1/2">
-                    <x-input-label for="phoneNumber">
+                    <x-input-label for="phone_number">
                         Phone Number:
                     </x-input-label>
 
-                    <x-text-input id="phoneNumber" name="phoneNumber" type="text" placeholder="Contact's Phone Number" value="{{ old('phoneNumber') ?? '' }}"  class="w-full" />
+                    <x-text-input id="phone_number" name="phone_number" type="text" placeholder="Contact's Phone Number" value="{{ old('phone_number') ?? '' }}"  class="w-full" />
 
-                    <x-input-error :messages="$errors->first('phoneNumber')" class="my-2" />
+                    <x-input-error :messages="$errors->first('phone_number')" class="my-2" />
                 </div>
 
                 {{-- Notes --}}
