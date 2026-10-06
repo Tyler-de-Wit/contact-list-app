@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\StoreContactRequest;
 use App\Models\Company;
+use App\Models\Contact;
 use Illuminate\Http\Request;
 
 final class ContactController extends Controller
@@ -32,9 +34,25 @@ final class ContactController extends Controller
     /**
      * Store a newly created contact in storage.
      */
-    public function store(Request $request)
+    public function store(StoreContactRequest $request)
     {
-        //
+        // Validate the request
+        $validated = $request->validated();
+
+        // Get the current authenticated user and the default archived status
+        $data = [
+            "user_id" => auth()->id(),
+            "archived" => 0,
+        ];
+
+        // Add the user and archived data to the request
+        $validated = array_merge($validated, $data);
+
+        // Put the request into the database
+        Contact::create($validated);
+
+        // Redirect the user
+        return redirect(route("admin.contacts.index"));
     }
 
     /**
