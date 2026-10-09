@@ -36,4 +36,12 @@ final class Contact extends Model
     {
         return $this->belongsTo(Company::class);
     }
+
+    /**
+     * Get the user that owns the contact.
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 }
