@@ -36,6 +36,12 @@ Route::middleware(["auth", "verified"])
         // Route::resource('users', UserManagementController::class);
 
         //------------ Contacts ------------//
+        // Show all contacts
+        Route::get("/contacts", [
+            ContactController::class,
+            "index",
+        ])->name("contacts.index");
+
         // Show new contact form
         Route::get("/contacts/create", [
             ContactController::class,
