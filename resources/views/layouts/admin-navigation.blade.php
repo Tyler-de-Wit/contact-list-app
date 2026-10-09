@@ -30,7 +30,7 @@
 
             <hr class="text-zinc-300">
 
-            <x-side-nav-link :href="route('home')" :active="request()->routeIs('home')">
+            <x-side-nav-link :href="route('admin.contacts.index')" :active="request()->routeIs('home')">
                 <i class="fa-solid fa-contact-card group-hover:text-zinc-500 text-lg!"></i>
                 {{ __('Contacts') }}
             </x-side-nav-link>
