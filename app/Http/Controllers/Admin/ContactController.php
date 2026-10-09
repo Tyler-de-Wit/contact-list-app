@@ -17,7 +17,11 @@ final class ContactController extends Controller
      */
     public function index()
     {
-        //
+        // Eager load and paginate all the contacts from the database
+        $contacts = Contact::with(["user", "company"])->paginate(3);
+
+        // Return the index view with the contacts from the query
+        return view("admin.contacts.index")->with("contacts", $contacts);
     }
 
     /**
