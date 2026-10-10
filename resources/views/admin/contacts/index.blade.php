@@ -37,10 +37,10 @@
                         <td class="px-3 py-2 whitespace-nowrap">{{ $contact->last_name }}</td>
                         <td class="px-3 py-2 whitespace-nowrap w-full">{{ $contact->email }}</td>
                         <td class="px-3 py-2 whitespace-nowrap flex gap-2 shrink">
-                            {{-- <x-primary-link-button href="{{ route('admin.contacts.show', $contact) }}" class="hover:bg-green-800!">
+                            <x-primary-link-button href="{{ route('admin.contacts.show', $contact) }}" class="hover:bg-green-800!">
                                 <i class="fa-solid fa-eye"></i>
                                 <span class="sr-only">Show</span>
-                            </x-primary-link-button> --}}
+                            </x-primary-link-button>
                             {{-- <x-primary-link-button href="{{ route('admin.contacts.edit', $contact) }}" class="hover:bg-amber-800!">
                                 <i class="fa-solid fa-edit"></i>
                                 <span class="sr-only">Edit</span>
