@@ -37,10 +37,9 @@ Route::middleware(["auth", "verified"])
 
         //------------ Contacts ------------//
         // Show all contacts
-        Route::get("/contacts", [
-            ContactController::class,
-            "index",
-        ])->name("contacts.index");
+        Route::get("/contacts", [ContactController::class, "index"])->name(
+            "contacts.index",
+        );
 
         // Show new contact form
         Route::get("/contacts/create", [
@@ -52,4 +51,10 @@ Route::middleware(["auth", "verified"])
         Route::post("/contacts", [ContactController::class, "store"])->name(
             "contacts.store",
         );
+
+        // Show a contact
+        Route::get("/contacts/{contact}", [
+            ContactController::class,
+            "show",
+        ])->name("contacts.show");
     });
