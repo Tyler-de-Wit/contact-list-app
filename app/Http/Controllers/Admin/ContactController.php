@@ -62,9 +62,13 @@ final class ContactController extends Controller
     /**
      * Display the specified contact.
      */
-    public function show(string $id)
+    public function show(Contact $contact)
     {
-        //
+        // Eager load the contact and their company from the database
+        $contact->load("company");
+
+        // Return the show view with the contact from the query
+        return view("admin.contacts.show", compact("contact"));
     }
 
     /**
