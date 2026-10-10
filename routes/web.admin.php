@@ -52,6 +52,11 @@ Route::middleware(["auth", "verified"])
             "contacts.store",
         );
 
+        // Show edit contact form
+        Route::get("/contacts/{contact}/edit", [ContactController::class, "edit"])->name(
+            "contacts.edit",
+        );
+
         // Show a contact
         Route::get("/contacts/{contact}", [
             ContactController::class,
