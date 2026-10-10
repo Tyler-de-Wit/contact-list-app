@@ -6,9 +6,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreContactRequest;
+use App\Http\Requests\Admin\UpdateContactRequest;
 use App\Models\Company;
 use App\Models\Contact;
-use Illuminate\Http\Request;
 
 final class ContactController extends Controller
 {
@@ -89,9 +89,16 @@ final class ContactController extends Controller
     /**
      * Update the specified contact in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateContactRequest $request, Contact $contact)
     {
-        //
+        // Validate the request
+        $validated = $request->validated();
+
+        // Update the request in the database
+        $contact->update($validated);
+
+        // Redirect the user
+        return redirect(route("admin.contacts.index"));
     }
 
     /**
