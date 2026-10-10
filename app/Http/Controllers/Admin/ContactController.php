@@ -74,9 +74,16 @@ final class ContactController extends Controller
     /**
      * Show the form for editing the specified contact.
      */
-    public function edit(string $id)
+    public function edit(Contact $contact)
     {
-        //
+        // Get all the companies to fill the company dropdown in the view
+        $companies = Company::pluck("name", "id");
+
+        // Return the edit view with the contact and companies from the query
+        return view("admin.contacts.edit")->with([
+            "contact" => $contact,
+            "companies" => $companies,
+        ]);
     }
 
     /**
