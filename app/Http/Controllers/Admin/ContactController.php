@@ -66,11 +66,13 @@ final class ContactController extends Controller
     /**
      * Display the specified contact.
      */
-    public function show(string $id)
+    public function show(Contact $contact)
     {
         // Query database for current contact and return 404
         // if it is archived or doesn't belong to the current user
-        $contact = Contact::active()->forCurrentUser()->findOrFail($id);
+        $contact = Contact::active()
+            ->forCurrentUser()
+            ->findOrFail($contact->id);
 
         // Eager load the contact and their company from the database
         $contact->load("company");
@@ -84,6 +86,12 @@ final class ContactController extends Controller
      */
     public function edit(Contact $contact)
     {
+        // Query database for current contact and return 404
+        // if it is archived or doesn't belong to the current user
+        $contact = Contact::active()
+            ->forCurrentUser()
+            ->findOrFail($contact->id);
+
         // Get all the companies to fill the company dropdown in the view
         $companies = Company::pluck("name", "id");
 
@@ -99,6 +107,12 @@ final class ContactController extends Controller
      */
     public function update(UpdateContactRequest $request, Contact $contact)
     {
+        // Query database for current contact and return 404
+        // if it is archived or doesn't belong to the current user
+        $contact = Contact::active()
+            ->forCurrentUser()
+            ->findOrFail($contact->id);
+
         // Validate the request
         $validated = $request->validated();
 
@@ -114,6 +128,12 @@ final class ContactController extends Controller
      */
     public function destroy(Contact $contact)
     {
+        // Query database for current contact and return 404
+        // if it is archived or doesn't belong to the current user
+        $contact = Contact::active()
+            ->forCurrentUser()
+            ->findOrFail($contact->id);
+
         // Update archived field to true in the database
         $contact->archive();
 
