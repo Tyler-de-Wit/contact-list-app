@@ -34,7 +34,7 @@ final class Contact extends Model
      */
     public function company(): BelongsTo
     {
-        return $this->belongsTo(Company::class, 'companies_id');
+        return $this->belongsTo(Company::class, "companies_id");
     }
 
     /**
@@ -43,5 +43,21 @@ final class Contact extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Set the contact as archived in the database.
+     */
+    public function archive()
+    {
+        $this->update(["archived" => 1]);
+    }
+
+    /**
+     * Restore the contact from being archived in the database.
+     */
+    public function restore()
+    {
+        $this->update(["archived" => 0]);
     }
 }
