@@ -69,10 +69,10 @@
                     <i class="fa-solid fa-list"></i>
                     <span class="sr-only">All</span>
                 </x-primary-link-button>
-                {{-- <x-primary-link-button href="{{ route('admin.contacts.edit', $contact) }}" class="hover:bg-amber-800!">
+                <x-primary-link-button href="{{ route('admin.contacts.edit', $contact) }}" class="hover:bg-amber-800!">
                     <i class="fa-solid fa-edit"></i>
                     <span class="sr-only">Edit</span>
-                </x-primary-link-button> --}}
+                </x-primary-link-button>
                 <form action="{{ route('admin.contacts.destroy', $contact) }}" method="post">
                     @csrf
                     @method('delete')
