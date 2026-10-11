@@ -17,8 +17,10 @@ final class ContactController extends Controller
      */
     public function index()
     {
-        // Eager load and paginate all the contacts from the database
-        $contacts = Contact::with(["user", "company"])->paginate(3);
+        // Eager load and paginate all the contacts from the database that aren't archived
+        $contacts = Contact::active()
+            ->with(["user", "company"])
+            ->paginate(3);
 
         // Return the index view with the contacts from the query
         return view("admin.contacts.index")->with("contacts", $contacts);
@@ -62,8 +64,11 @@ final class ContactController extends Controller
     /**
      * Display the specified contact.
      */
-    public function show(Contact $contact)
+    public function show(string $id)
     {
+        // Query database for current contact and return 404 if it is archived
+        $contact = Contact::active()->findOrFail($id);
+
         // Eager load the contact and their company from the database
         $contact->load("company");
 
