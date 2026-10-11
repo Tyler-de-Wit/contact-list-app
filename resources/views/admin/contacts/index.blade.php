@@ -41,10 +41,10 @@
                                 <i class="fa-solid fa-eye"></i>
                                 <span class="sr-only">Show</span>
                             </x-primary-link-button>
-                            {{-- <x-primary-link-button href="{{ route('admin.contacts.edit', $contact) }}" class="hover:bg-amber-800!">
+                            <x-primary-link-button href="{{ route('admin.contacts.edit', $contact) }}" class="hover:bg-amber-800!">
                                 <i class="fa-solid fa-edit"></i>
                                 <span class="sr-only">Edit</span>
-                            </x-primary-link-button> --}}
+                            </x-primary-link-button>
                             {{-- <form action="{{ route('admin.topics.delete-confirm', $contact) }}" method="post">
                                 @csrf
                                 <x-secondary-button class="hover:bg-red-800! hover:text-white!" type="submit">
