@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Auth;
 
 final class Contact extends Model
 {
@@ -68,5 +69,13 @@ final class Contact extends Model
     public function scopeActive(Builder $query): Builder
     {
         return $query->where("archived", 0);
+    }
+
+    /**
+     * Scope a query to only include contacts belonging to the authenticated user.
+     */
+    public function scopeForCurrentUser(Builder $query): Builder
+    {
+        return $query->where("user_id", Auth::id());
     }
 }
