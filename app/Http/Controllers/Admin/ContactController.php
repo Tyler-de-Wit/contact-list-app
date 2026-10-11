@@ -107,7 +107,7 @@ final class ContactController extends Controller
     public function destroy(Contact $contact)
     {
         // Update archived field to true in the database
-        $contact->update(["archived" => 1]);
+        $contact->archive();
 
         // Redirect the user
         return redirect(route("admin.contacts.index"));
