@@ -69,4 +69,10 @@ Route::middleware(["auth", "verified"])
             ContactController::class,
             "update",
         ])->name("contacts.update");
+
+        // Delete a contact
+        Route::delete("/contacts/{contact}", [
+            ContactController::class,
+            "destroy",
+        ])->name("contacts.destroy");
     });
