@@ -60,7 +60,7 @@
                 </tbody>
                 <tfoot>
                 <tr>
-                    <td colspan="4" class="px-3 py-2 whitespace-nowrap">
+                    <td colspan="5" class="px-3 py-2 whitespace-nowrap">
                         {{ $contacts->links() }}
                     </td>
                 </tr>
