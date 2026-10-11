@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 final class Contact extends Model
 {
@@ -59,5 +60,13 @@ final class Contact extends Model
     public function restore()
     {
         $this->update(["archived" => 0]);
+    }
+
+    /**
+     * Scope a query to only include unarchived contacts.
+     */
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->where('archived', 0);
     }
 }
