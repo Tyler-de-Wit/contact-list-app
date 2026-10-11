@@ -17,8 +17,10 @@ final class ContactController extends Controller
      */
     public function index()
     {
-        // Eager load and paginate all the contacts from the database that aren't archived
+        // Eager load and paginate all the contacts from the database
+        // that aren't archived and that also belong to the current user
         $contacts = Contact::active()
+            ->forCurrentUser()
             ->with(["user", "company"])
             ->paginate(3);
 
@@ -66,8 +68,9 @@ final class ContactController extends Controller
      */
     public function show(string $id)
     {
-        // Query database for current contact and return 404 if it is archived
-        $contact = Contact::active()->findOrFail($id);
+        // Query database for current contact and return 404
+        // if it is archived or doesn't belong to the current user
+        $contact = Contact::active()->forCurrentUser()->findOrFail($id);
 
         // Eager load the contact and their company from the database
         $contact->load("company");
