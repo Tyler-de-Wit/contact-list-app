@@ -49,7 +49,7 @@ final class Contact extends Model
     /**
      * Set the contact as archived in the database.
      */
-    public function archive()
+    public function archive(): void
     {
         $this->update(["archived" => 1]);
     }
@@ -57,7 +57,7 @@ final class Contact extends Model
     /**
      * Restore the contact from being archived in the database.
      */
-    public function restore()
+    public function restore(): void
     {
         $this->update(["archived" => 0]);
     }
@@ -67,6 +67,6 @@ final class Contact extends Model
      */
     public function scopeActive(Builder $query): Builder
     {
-        return $query->where('archived', 0);
+        return $query->where("archived", 0);
     }
 }
