@@ -21,15 +21,24 @@ final class ContactFactory extends Factory
      */
     public function definition(): array
     {
+        // Get a random user's id to assign the contact to
+        $randomUserId = User::inRandomOrder()->first()?->id;
+
+        // Get a random company's id to assign the contact to
+        $randomCompanyId = Company::inRandomOrder()->first()?->id;
+
         return [
-            'user_id' => User::factory(),
-            'companies_id' => Company::factory(),
-            'first_name' => fake()->firstName(),
-            'last_name' => fake()->lastName(),
-            'email' => fake()->unique()->safeEmail(),
-            'phone_number' => fake()->unique()->optional(0.7)->numerify('04########'),
-            'notes' => fake()->optional(0.7)->text(),
-            'archived' => fake()->boolean(20),
+            "user_id" => $randomUserId ?? User::factory(),
+            "companies_id" => $randomCompanyId ?? Company::factory(),
+            "first_name" => fake()->firstName(),
+            "last_name" => fake()->lastName(),
+            "email" => fake()->unique()->safeEmail(),
+            "phone_number" => fake()
+                ->unique()
+                ->optional(0.7)
+                ->numerify("04########"),
+            "notes" => fake()->optional(0.7)->text(),
+            "archived" => fake()->boolean(20),
         ];
     }
 }

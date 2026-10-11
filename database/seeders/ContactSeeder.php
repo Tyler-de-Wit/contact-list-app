@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Models\Contact;
 use Illuminate\Database\Seeder;
 
 final class ContactSeeder extends Seeder
@@ -13,16 +14,6 @@ final class ContactSeeder extends Seeder
      */
     public function run(): void
     {
-        $seedContacts = [
-            [
-                'title' => '',
-                'given_name' => '',
-                'family_name' => '',
-                'nick_name' => '',
-                'email' => '',
-                'user_id' => 000,
-            ],
-        ];
-
+        Contact::factory()->count(12)->create();
     }
 }
