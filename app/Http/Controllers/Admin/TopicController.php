@@ -60,8 +60,16 @@ final class TopicController extends Controller
     /**
      * Show the form for editing the specified topic.
      */
-    public function edit(Topic $topic)
+    public function edit(string $id)
     {
+        $topic = Topic::find($id);
+
+        if (!$topic) {
+            return redirect()
+                ->route("admin.topics.index")
+                ->with("error", "Topic not found.");
+        }
+
         return view("admin.topics.edit")
             ->with("topic", $topic)
             ->with("messages");
