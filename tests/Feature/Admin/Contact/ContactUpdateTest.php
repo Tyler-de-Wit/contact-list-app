@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -35,4 +36,15 @@ describe("Unauthenticated Update Action", function (): void {
     );
 });
 
-describe("Authenticated Update Action", function (): void {});
+describe("Authenticated Update Action", function (): void {
+    it("redirects when contact is missing", function (): void {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->get(
+            route("admin.contacts.edit", 999),
+        );
+
+        $response->assertRedirect(route("admin.contacts.index"));
+        $response->assertSessionHas("error");
+    });
+});

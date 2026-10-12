@@ -84,13 +84,18 @@ final class ContactController extends Controller
     /**
      * Show the form for editing the specified contact.
      */
-    public function edit(Contact $contact)
+    public function edit(string $id)
     {
         // Query database for current contact and return 404
         // if it is archived or doesn't belong to the current user
-        $contact = Contact::active()
-            ->forCurrentUser()
-            ->findOrFail($contact->id);
+        $contact = Contact::active()->forCurrentUser()->find($id);
+
+        // Redirect to index route if contact isn't found
+        if (!$contact) {
+            return redirect()
+                ->route("admin.contacts.index")
+                ->with("error", "Contact not found.");
+        }
 
         // Get all the companies to fill the company dropdown in the view
         $companies = Company::pluck("name", "id");
