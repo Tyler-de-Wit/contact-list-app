@@ -42,7 +42,7 @@ it('shows no topics message when none exist', function () {
 });
 
 it('shows topic when topic exists', function () {
-    $topic = Topic::factory()->count(1)->create();
+    $topic = Topic::factory()->create();
 
     $user = User::factory()->create();
 
