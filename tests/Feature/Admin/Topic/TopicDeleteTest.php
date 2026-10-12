@@ -45,7 +45,7 @@ describe('Authenticated Delete Action', function (): void {
         $user = User::factory()->create();
 
         $response = $this->actingAs($user)
-            ->get(route('admin.topics.delete', 999));
+            ->get(route('admin.topics.delete-confirm', 999));
 
         $response->assertRedirect(route('admin.topics.index'));
         $response->assertSessionHas('error');

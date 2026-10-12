@@ -24,10 +24,13 @@ Route::middleware(["auth", "verified"])
             "delete",
         ])->name("topics.delete-confirm");
 
-        Route::get("/topics/{topic}/delete", [
-            TopicController::class,
-            "delete",
-        ])->name("topics.delete-confirm");
+        Route::get("/topics/{topic}/delete", [TopicController::class, "delete"])
+            ->name("topics.delete-confirm")
+            ->missing(function () {
+                return redirect()
+                    ->route("admin.topics.index")
+                    ->with("error", "Topic not found.");
+            });
 
         Route::resource("topics", TopicController::class);
 
