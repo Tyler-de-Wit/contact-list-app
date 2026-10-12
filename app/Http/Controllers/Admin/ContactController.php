@@ -131,13 +131,18 @@ final class ContactController extends Controller
     /**
      * Remove the specified contact from storage.
      */
-    public function destroy(Contact $contact)
+    public function destroy(string $id)
     {
         // Query database for current contact and return 404
         // if it is archived or doesn't belong to the current user
-        $contact = Contact::active()
-            ->forCurrentUser()
-            ->findOrFail($contact->id);
+        $contact = Contact::active()->forCurrentUser()->find($id);
+
+        // Redirect to index route if contact isn't found
+        if (!$contact) {
+            return redirect()
+                ->route("admin.contacts.index")
+                ->with("error", "Contact not found.");
+        }
 
         // Update archived field to true in the database
         $contact->archive();

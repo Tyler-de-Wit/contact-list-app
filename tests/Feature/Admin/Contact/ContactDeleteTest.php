@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -15,4 +16,17 @@ describe("Unauthenticated Delete Action", function (): void {
             $response->assertRedirect(route("login"));
         },
     );
+});
+
+describe("Authenticated Delete Action", function (): void {
+    it("redirects when deleting missing contact", function (): void {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->delete(
+            route("admin.contacts.destroy", 999),
+        );
+
+        $response->assertRedirect(route("admin.contacts.index"));
+        $response->assertSessionHas("error");
+    });
 });
