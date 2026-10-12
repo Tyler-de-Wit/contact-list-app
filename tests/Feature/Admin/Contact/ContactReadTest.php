@@ -39,4 +39,13 @@ describe("Authenticated Read Action", function (): void {
         $response->assertStatus(200);
         $response->assertSee(Contact::first()->name);
     });
+
+    it("shows no contacts message when none exist", function () {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->get(route("admin.contacts.index"));
+
+        $response->assertStatus(200);
+        $response->assertSee("No contacts available");
+    });
 });
