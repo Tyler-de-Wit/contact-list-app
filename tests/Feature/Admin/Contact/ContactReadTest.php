@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Models\Contact;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -26,4 +28,15 @@ describe("Unauthenticated Read Action", function (): void {
     );
 });
 
-describe("Authenticated Read Action", function (): void {});
+describe("Authenticated Read Action", function (): void {
+    it("shows contacts when seeded", function () {
+        Contact::factory()->count(3)->create();
+
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->get(route("admin.contacts.index"));
+
+        $response->assertStatus(200);
+        $response->assertSee(Contact::first()->name);
+    });
+});
