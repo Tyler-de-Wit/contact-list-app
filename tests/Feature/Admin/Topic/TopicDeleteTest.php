@@ -80,7 +80,7 @@ describe('Authenticated Delete Action', function (): void {
 
         $response = $this->actingAs($user)
             ->delete(route('admin.topics.destroy', $topic), [
-                'confirm' => true,
+                'name_confirmation' => $topic->name,
             ]);
 
         $this->assertDatabaseMissing('topics', [
