@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\Company;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
@@ -34,5 +35,25 @@ describe("Authenticated Create Action", function (): void {
         $response = $this->actingAs($user)->get(route("admin.contacts.create"));
 
         $response->assertStatus(200);
+    });
+
+    it("fails when contact first name is missing", function (): void {
+        $user = User::factory()->create();
+        $company = Company::factory()->create();
+
+        $response = $this->actingAs($user)->post(
+            route("admin.contacts.store"),
+            [
+                "companies_id" => $company->id,
+                "first_name" => "",
+                "last_name" => "Doe",
+                "email" => "test@email.com",
+            ],
+        );
+
+        $response->assertSessionHasErrors("first_name");
+        $response->assertSessionHasInput("companies_id", $company->id);
+        $response->assertSessionHasInput("last_name", "Doe");
+        $response->assertSessionHasInput("email", "test@email.com");
     });
 });
