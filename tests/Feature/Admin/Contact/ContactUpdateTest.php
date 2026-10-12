@@ -15,6 +15,15 @@ describe("Unauthenticated Update Action", function (): void {
             $response->assertRedirect(route("login"));
         },
     );
+
+    it(
+        "denies unauthenticated users from updating a contact via PUT",
+        function (): void {
+            $response = $this->put(route("admin.contacts.update", 1));
+
+            $response->assertRedirect(route("login"));
+        },
+    );
 });
 
 describe("Authenticated Update Action", function (): void {});
