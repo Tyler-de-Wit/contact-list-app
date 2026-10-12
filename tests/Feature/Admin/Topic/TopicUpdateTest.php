@@ -8,85 +8,103 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
-it('denies unauthenticated users from editing a topic', function (): void {
-    $response = $this->get(route('admin.topics.edit', 1));
+describe("Unauthenticated Update Action", function (): void {
+    it("denies unauthenticated users from editing a topic", function (): void {
+        $response = $this->get(route("admin.topics.edit", 1));
 
-    $response->assertRedirect(route('login'));
+        $response->assertRedirect(route("login"));
+    });
+
+    it(
+        "denies unauthenticated users from updating a topic via PUT",
+        function (): void {
+            $response = $this->put(route("admin.topics.update", 1));
+
+            $response->assertRedirect(route("login"));
+        },
+    );
+
+    it(
+        "denies unauthenticated users from updating a topic via PATCH",
+        function (): void {
+            $response = $this->patch(route("admin.topics.update", 1));
+
+            $response->assertRedirect(route("login"));
+        },
+    );
 });
 
-it('denies unauthenticated users from updating a topic via PUT', function (): void {
-    $response = $this->put(route('admin.topics.update', 1));
+describe("Authenticated Update Action", function (): void {
+    it("shows edit page for existing topic", function (): void {
+        $topic = Topic::factory()->create();
+        $user = User::factory()->create();
 
-    $response->assertRedirect(route('login'));
-});
+        $response = $this->actingAs($user)->get(
+            route("admin.topics.edit", $topic),
+        );
 
-it('denies unauthenticated users from updating a topic via PATCH', function (): void {
-    $response = $this->patch(route('admin.topics.update', 1));
+        $response->assertStatus(200);
+        $response->assertSee($topic->name);
+    });
 
-    $response->assertRedirect(route('login'));
-});
+    it("redirects when topic is missing", function (): void {
+        $user = User::factory()->create();
 
-it('shows edit page for existing topic', function (): void {
-    $topic = Topic::factory()->create();
-    $user = User::factory()->create();
+        $response = $this->actingAs($user)->get(
+            route("admin.topics.edit", 999),
+        );
 
-    $response = $this->actingAs($user)
-        ->get(route('admin.topics.edit', $topic));
+        $response->assertRedirect(route("admin.topics.index"));
+        $response->assertSessionHas("error");
+    });
 
-    $response->assertStatus(200);
-    $response->assertSee($topic->name);
-});
+    it("fails update when name is missing", function (): void {
+        $topic = Topic::factory()->create();
+        $user = User::factory()->create();
 
-it('redirects when topic is missing', function (): void {
-    $user = User::factory()->create();
+        $response = $this->actingAs($user)->put(
+            route("admin.topics.update", $topic),
+            [
+                "name" => "",
+                "description" => "Updated",
+                "available" => true,
+            ],
+        );
 
-    $response = $this->actingAs($user)
-        ->get(route('admin.topics.edit', 999));
+        $response->assertSessionHasErrors("name");
+    });
 
-    $response->assertRedirect(route('admin.topics.index'));
-    $response->assertSessionHas('error');
-});
+    it("updates topic when valid", function (): void {
+        $topic = Topic::factory()->create();
+        $user = User::factory()->create();
 
-it('fails update when name is missing', function (): void {
-    $topic = Topic::factory()->create();
-    $user = User::factory()->create();
+        $response = $this->actingAs($user)->put(
+            route("admin.topics.update", $topic),
+            [
+                "name" => "Updated Name",
+                "description" => "Updated",
+                "available" => true,
+            ],
+        );
 
-    $response = $this->actingAs($user)
-        ->put(route('admin.topics.update', $topic), [
-            'name' => '',
-            'description' => 'Updated',
-            'available' => true,
+        $this->assertDatabaseHas("topics", [
+            "name" => "Updated Name",
         ]);
+    });
 
-    $response->assertSessionHasErrors('name');
-});
+    it("fails update when topic name already exists", function (): void {
+        Topic::factory()->create(["name" => "Existing"]);
 
-it('updates topic when valid', function (): void {
-    $topic = Topic::factory()->create();
-    $user = User::factory()->create();
+        $topic = Topic::factory()->create(["name" => "Original"]);
+        $user = User::factory()->create();
 
-    $response = $this->actingAs($user)
-        ->put(route('admin.topics.update', $topic), [
-            'name' => 'Updated Name',
-            'description' => 'Updated',
-            'available' => true,
-        ]);
+        $response = $this->actingAs($user)->put(
+            route("admin.topics.update", $topic),
+            [
+                "name" => "Existing",
+            ],
+        );
 
-    $this->assertDatabaseHas('topics', [
-        'name' => 'Updated Name',
-    ]);
-});
-
-it('fails update when topic name already exists', function (): void {
-    Topic::factory()->create(['name' => 'Existing']);
-
-    $topic = Topic::factory()->create(['name' => 'Original']);
-    $user = User::factory()->create();
-
-    $response = $this->actingAs($user)
-        ->put(route('admin.topics.update', $topic), [
-            'name' => 'Existing',
-        ]);
-
-    $response->assertSessionHasErrors('name');
+        $response->assertSessionHasErrors("name");
+    });
 });
