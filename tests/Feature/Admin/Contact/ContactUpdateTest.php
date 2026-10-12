@@ -90,4 +90,20 @@ describe("Authenticated Update Action", function (): void {
             "first_name" => "John",
         ]);
     });
+
+    it("fails update when contact already exists", function (): void {
+        Contact::factory()->create(["email" => "test@email.com"]);
+
+        $contact = Contact::factory()->create(["email" => "test2@email.com"]);
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->put(
+            route("admin.contacts.update", $contact),
+            [
+                "email" => "test@email.com",
+            ],
+        );
+
+        $response->assertSessionHasErrors("email");
+    });
 });
