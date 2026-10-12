@@ -67,4 +67,27 @@ describe("Authenticated Update Action", function (): void {
 
         $response->assertSessionHasErrors("first_name");
     });
+
+    it("updates contact when fields are valid", function (): void {
+        $user = User::factory()->create();
+        $company = Company::factory()->create();
+        $contact = Contact::factory()->create([
+            "user_id" => $user->id,
+            "archived" => 0,
+        ]);
+
+        $response = $this->actingAs($user)->put(
+            route("admin.contacts.update", $contact),
+            [
+                "companies_id" => $company->id,
+                "first_name" => "John",
+                "last_name" => "Doe",
+                "email" => "test@email.com",
+            ],
+        );
+
+        $this->assertDatabaseHas("contacts", [
+            "first_name" => "John",
+        ]);
+    });
 });
