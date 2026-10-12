@@ -70,7 +70,7 @@ describe('Authenticated Delete Action', function (): void {
                 'name_confirmation' => null,
             ]);
 
-        $response->assertRedirect(route('admin.topics.delete', $topic));
+        $response->assertRedirect(route('admin.topics.delete-confirm', $topic));
         $response->assertSessionHas('error');
     });
 

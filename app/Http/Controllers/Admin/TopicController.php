@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\DestroyTopicRequest;
 use App\Http\Requests\Admin\StoreTopicRequest;
 use App\Http\Requests\Admin\UpdateTopicRequest;
 use App\Models\Topic;
+use Illuminate\Http\Request;
 
 final class TopicController extends Controller
 {
@@ -84,14 +84,22 @@ final class TopicController extends Controller
     /**
      * Remove the specified topic from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Request $request, string $id)
     {
         $topic = Topic::find($id);
 
+        // Check if topic exists
         if (!$topic) {
             return redirect()
                 ->route("admin.topics.index")
                 ->with("error", "Topic not found.");
+        }
+
+        // Require confirmation before deleting topic
+        if ($request->input("name_confirmation") !== $topic->name) {
+            return redirect()
+                ->route("admin.topics.delete-confirm", $topic)
+                ->with("error", "Topic name confirmation does not match.");
         }
 
         $topic->delete();
