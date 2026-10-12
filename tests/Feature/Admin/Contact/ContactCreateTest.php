@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Models\Company;
+use App\Models\Contact;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
@@ -76,5 +77,24 @@ describe("Authenticated Create Action", function (): void {
         $this->assertDatabaseHas("contacts", [
             "first_name" => "John",
         ]);
+    });
+
+    it("fails when contact already exists", function (): void {
+        Contact::factory()->create(["email" => "test@email.com"]);
+
+        $user = User::factory()->create();
+        $company = Company::factory()->create();
+
+        $response = $this->actingAs($user)->post(
+            route("admin.contacts.store"),
+            [
+                "companies_id" => $company->id,
+                "first_name" => "John",
+                "last_name" => "Doe",
+                "email" => "test@email.com",
+            ],
+        );
+
+        $response->assertSessionHasErrors("email");
     });
 });
