@@ -29,32 +29,40 @@
                 </thead>
                 <tbody class="bg-white *:hover:bg-gray-50">
 
-                @foreach($topics as $topic)
+                {{-- {{dd($topics)}} --}}
+
+                @if($topics->isEmpty())
                     <tr class="*:text-gray-900 *:first:font-medium">
-                        <td class="px-3 py-2 whitespace-nowrap">{{ $loop->index+1 }}</td>
-                        <td class="px-3 py-2 whitespace-nowrap">{{ $topic->name }}</td>
-                        <td class="px-3 py-2 whitespace-nowrap w-full">{{ $topic->description }}</td>
-                        <td class="px-3 py-2 whitespace-nowrap flex gap-2 shrink">
-                            <x-primary-link-button href="{{ route('admin.topics.show', $topic) }}"
-                                                   class="hover:bg-green-800!">
-                                <i class="fa-solid fa-eye"></i>
-                                <span class="sr-only">Show</span>
-                            </x-primary-link-button>
-                            <x-primary-link-button href="{{ route('admin.topics.edit', $topic) }}"
-                                                   class="hover:bg-amber-800!">
-                                <i class="fa-solid fa-edit"></i>
-                                <span class="sr-only">Edit</span>
-                            </x-primary-link-button>
-                            <form action="{{ route('admin.topics.delete-confirm', $topic) }}"
-                                  method="post">
-                                @csrf
-                                <x-secondary-button class="hover:bg-red-800! hover:text-white!" type="submit">
-                                    <i class="fa-solid fa-trash"></i>
-                                    <span class="sr-only">Delete</span></x-secondary-button>
-                            </form>
-                        </td>
+                        <td class="px-3 py-2 whitespace-nowrap">No topics available</td>
                     </tr>
-                @endforeach
+                @else
+                    @foreach($topics as $topic)
+                        <tr class="*:text-gray-900 *:first:font-medium">
+                            <td class="px-3 py-2 whitespace-nowrap">{{ $loop->index+1 }}</td>
+                            <td class="px-3 py-2 whitespace-nowrap">{{ $topic->name }}</td>
+                            <td class="px-3 py-2 whitespace-nowrap w-full">{{ $topic->description }}</td>
+                            <td class="px-3 py-2 whitespace-nowrap flex gap-2 shrink">
+                                <x-primary-link-button href="{{ route('admin.topics.show', $topic) }}"
+                                                    class="hover:bg-green-800!">
+                                    <i class="fa-solid fa-eye"></i>
+                                    <span class="sr-only">Show</span>
+                                </x-primary-link-button>
+                                <x-primary-link-button href="{{ route('admin.topics.edit', $topic) }}"
+                                                    class="hover:bg-amber-800!">
+                                    <i class="fa-solid fa-edit"></i>
+                                    <span class="sr-only">Edit</span>
+                                </x-primary-link-button>
+                                <form action="{{ route('admin.topics.delete-confirm', $topic) }}"
+                                    method="post">
+                                    @csrf
+                                    <x-secondary-button class="hover:bg-red-800! hover:text-white!" type="submit">
+                                        <i class="fa-solid fa-trash"></i>
+                                        <span class="sr-only">Delete</span></x-secondary-button>
+                                </form>
+                            </td>
+                        </tr>
+                    @endforeach
+                @endif
 
                 </tbody>
                 <tfoot>
