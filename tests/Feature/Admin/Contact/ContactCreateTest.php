@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -26,4 +27,12 @@ describe("Unauthenticated Create Action", function (): void {
     );
 });
 
-describe("Authenticated Create Action", function (): void {});
+describe("Authenticated Create Action", function (): void {
+    it("shows add contact page", function (): void {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->get(route("admin.contacts.create"));
+
+        $response->assertStatus(200);
+    });
+});
