@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Models\Company;
+use App\Models\Contact;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
@@ -46,5 +48,23 @@ describe("Authenticated Update Action", function (): void {
 
         $response->assertRedirect(route("admin.contacts.index"));
         $response->assertSessionHas("error");
+    });
+
+    it("fails update when first name is missing", function (): void {
+        $company = Company::factory()->create();
+        $contact = Contact::factory()->create();
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->put(
+            route("admin.contacts.update", $contact),
+            [
+                "companies_id" => $company->id,
+                "first_name" => "",
+                "last_name" => "Doe",
+                "email" => "test@email.com",
+            ],
+        );
+
+        $response->assertSessionHasErrors("first_name");
     });
 });
