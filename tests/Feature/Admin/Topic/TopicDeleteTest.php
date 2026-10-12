@@ -35,7 +35,7 @@ describe('Authenticated Delete Action', function (): void {
         $user = User::factory()->create();
 
         $response = $this->actingAs($user)
-            ->get(route('admin.topics.delete', $topic));
+            ->get(route('admin.topics.delete-confirm', $topic));
 
         $response->assertStatus(200);
         $response->assertSee('Confirm Delete');
