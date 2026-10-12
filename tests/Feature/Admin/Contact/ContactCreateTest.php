@@ -56,4 +56,25 @@ describe("Authenticated Create Action", function (): void {
         $response->assertSessionHasInput("last_name", "Doe");
         $response->assertSessionHasInput("email", "test@email.com");
     });
+
+    it("creates contact when fields are valid and unique", function (): void {
+        $user = User::factory()->create();
+        $company = Company::factory()->create();
+
+        $response = $this->actingAs($user)->post(
+            route("admin.contacts.store"),
+            [
+                "companies_id" => $company->id,
+                "first_name" => "John",
+                "last_name" => "Doe",
+                "email" => "test@email.com",
+            ],
+        );
+
+        $response->assertRedirect(route("admin.contacts.index"));
+
+        $this->assertDatabaseHas("contacts", [
+            "first_name" => "John",
+        ]);
+    });
 });
