@@ -63,4 +63,14 @@ describe("Authenticated Read Action", function (): void {
         $response->assertStatus(200);
         $response->assertSee(Contact::first()->name);
     });
+
+    it("shows 404 when contact does not exist", function () {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->get(
+            route("admin.contacts.show", 0),
+        );
+
+        $response->assertStatus(404);
+    });
 });
