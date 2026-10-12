@@ -17,12 +17,9 @@ final class TopicController extends Controller
      */
     public function index()
     {
-        $topics = Topic::orderBy('name')
-            ->with('messages')
-            ->paginate(3);
+        $topics = Topic::orderBy("name")->with("messages")->paginate(3);
 
-        return view('admin.topics.index')
-            ->with('topics', $topics);
+        return view("admin.topics.index")->with("topics", $topics);
     }
 
     /**
@@ -32,7 +29,7 @@ final class TopicController extends Controller
      */
     public function create()
     {
-        return view('admin.topics.create');
+        return view("admin.topics.create");
     }
 
     /**
@@ -44,8 +41,10 @@ final class TopicController extends Controller
 
         Topic::create($validated);
 
-        return redirect(route('admin.topics.index'))
-            ->with('status', 'Topic Created');
+        return redirect(route("admin.topics.index"))->with(
+            "status",
+            "Topic Created",
+        );
     }
 
     /**
@@ -53,9 +52,9 @@ final class TopicController extends Controller
      */
     public function show(Topic $topic)
     {
-        return view('admin.topics.show')
-            ->with('topic', $topic)
-            ->with('messages');
+        return view("admin.topics.show")
+            ->with("topic", $topic)
+            ->with("messages");
     }
 
     /**
@@ -63,9 +62,9 @@ final class TopicController extends Controller
      */
     public function edit(Topic $topic)
     {
-        return view('admin.topics.edit')
-            ->with('topic', $topic)
-            ->with('messages');
+        return view("admin.topics.edit")
+            ->with("topic", $topic)
+            ->with("messages");
     }
 
     /**
@@ -76,20 +75,31 @@ final class TopicController extends Controller
         $validated = $request->validated();
         $topic->update($validated);
 
-        return redirect(route('admin.topics.index'))
-            ->with('message', 'updated');
+        return redirect(route("admin.topics.index"))->with(
+            "message",
+            "updated",
+        );
     }
 
     /**
      * Remove the specified topic from storage.
      */
-    public function destroy(DestroyTopicRequest $request, Topic $topic)
+    public function destroy(string $id)
     {
-        $oldTopic = $topic;
+        $topic = Topic::find($id);
+
+        if (!$topic) {
+            return redirect()
+                ->route("admin.topics.index")
+                ->with("error", "Topic not found.");
+        }
+
         $topic->delete();
 
-        return redirect(route('admin.topics.index'))
-            ->with('message', 'deleted');
+        return redirect(route("admin.topics.index"))->with(
+            "message",
+            "deleted",
+        );
     }
 
     /**
@@ -97,8 +107,8 @@ final class TopicController extends Controller
      */
     public function delete(Topic $topic)
     {
-        return view('admin.topics.delete')
-            ->with('topic', $topic)
-            ->with('messages');
+        return view("admin.topics.delete")
+            ->with("topic", $topic)
+            ->with("messages");
     }
 }
