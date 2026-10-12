@@ -56,7 +56,7 @@ it('shows topic when topic exists', function () {
 it('shows 404 when topic does not exist', function () {
     $user = User::factory()->create();
 
-    $response = $this->actingAs($user)->get(route('admin.topics.index',0));
+    $response = $this->actingAs($user)->get(route('admin.topics.show' ,0));
 
     $response->assertStatus(404);
 });
