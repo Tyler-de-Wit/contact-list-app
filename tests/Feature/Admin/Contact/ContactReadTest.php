@@ -15,6 +15,15 @@ describe("Unauthenticated Read Action", function (): void {
             $response->assertRedirect(route("login"));
         },
     );
+
+    it(
+        "denies unauthenticated users from reading a contact",
+        function (): void {
+            $response = $this->get(route("admin.contacts.show", 1));
+
+            $response->assertRedirect(route("login"));
+        },
+    );
 });
 
 describe("Authenticated Read Action", function (): void {});
