@@ -1,140 +1,158 @@
-# Contact List 2026 S1
+# Contact List Application
 
-Laravel 13 application for the FED contact list project. The codebase includes authentication, admin topic management, user management scaffolding, client profile/dashboard pages, and database-backed session, cache, and queue configuration.
+## 1. Purpose
 
-## Assessment Requirement
+This application is a Laravel-based web application which provides users with a place to manage their contacts as well as other data related to them.
 
-The assessment requires extending the supplied Laravel Contact List scaffold into a database-driven feature using MariaDB. Authenticated users must be able to create, view, edit, and delete only their own contacts, with server-side validation and ownership controls.
+## 2. Prerequisites
 
-It also requires appropriate Laravel MVC structure: migrations, Contact and User relationships, routes, controllers, Blade views, seed/test data, and Pest tests covering CRUD, validation, authentication, and unauthorised access. Keep meaningful staged Git commits, document setup and testing in the README, and be ready to explain the implementation in an individual validation interview.
+Software required for the application to run:
 
-## Requirements
+- PHP (8.4).
+- Composer.
+- npm.
+- MariaDB.
+- Git.
 
-- PHP 8.4 or newer
-- Composer
-- Node.js 20 or newer
-- npm or pnpm
-- SQLite
+Check the installed versions:
 
-## Quick Start
+```bash
+php --version
+composer --version
+npm --version
+```
 
-1. Install PHP dependencies:
+## 3. Installation and Setup
 
-    ```bash
-    composer install
-    ```
+### Step 1: Clone the repository
 
-2. Install frontend dependencies:
+```bash
+git clone <https://github.com/NM-TAFE/at2-part-a-contact-list-application-Tyler-de-Wit.git>
+cd <at2-part-a-contact-list-application-Tyler-de-Wit>
+```
 
-    ```bash
-    npm install
-    ```
+### Step 2: Create the database
 
-3. Create the environment file if needed:
+Create the database `contact_list` using your database management tool or command line.
 
-    ```bash
-    cp .env.example .env
-    ```
+```sql
+CREATE DATABASE contact_list;
+```
 
-4. Generate the application key:
-
-    ```bash
-    php artisan key:generate
-    ```
-
-5. Create the SQLite database file:
-
-    ```bash
-    touch database/database.sqlite
-    ```
-
-6. Run the migrations and seed the database:
-
-    ```bash
-    php artisan migrate --seed
-    ```
-
-7. Start the frontend dev server:
-
-    ```bash
-    npm run dev
-    ```
-
-8. In a second terminal, start Laravel:
-
-    ```bash
-    php artisan serve
-    ```
-
-9. Optional: in a third terminal, run the queue worker because the app is configured to use the `database` queue driver:
-
-    ```bash
-    php artisan queue:listen --tries=1
-    ```
-
-The app is then available at `http://127.0.0.1:8000`.
-
-## One-Command Setup
-
-Composer includes a `setup` script:
+### Step 3: Run setup command
 
 ```bash
 composer run setup
 ```
 
-This installs Composer packages, copies `.env.example` when `.env` is missing, generates the app key, runs migrations, installs Node packages, and builds frontend assets.
+This command runs
 
-## Development Commands
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --force
+npm install
+npm run build
+```
 
-- `composer dev` runs `php artisan serve`, `php artisan queue:listen --tries=1`, and the Vite dev server together.
-- `composer dev-linux` also starts Laravel Pail and Mailpit.
-- `composer dev-win` and `composer dev-win-npm` are Windows-oriented variants.
-- `npm run dev` starts Vite only.
-- `npm run build` builds production frontend assets.
-- `composer test` clears config, runs Pint in check mode, then runs the test suite.
-- `composer phpstan` runs static analysis.
+### Step 4: Seed the database
 
-## Environment Notes
+```bash
+php artisan db:seed
+```
 
-The default `.env.example` is already configured for local SQLite development:
+## 4. Major Functionality
 
-- `DB_CONNECTION=sqlite`
-- `SESSION_DRIVER=database`
-- `CACHE_STORE=database`
-- `QUEUE_CONNECTION=database`
-- `MAIL_MAILER=log`
+The application provides the following functionality.
 
-Because sessions, cache, and queues use database drivers, you must run migrations before logging in locally.
+### Authentication
 
-If you want email testing instead of log mail, set Mailpit or another SMTP server and update `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, and `MAIL_PASSWORD`.
+- Authenticate users.
+- Only allow users to access contacts that belong to them.
 
-## Seeded Accounts
+### Contact Management
 
-Running `php artisan migrate --seed` creates these users:
+- Create and view contacts.
+- Update existing contact records.
+- Delete contact records where permitted.
+- Associate contacts with their relevant companies and users.
 
-- `supervisor@example.com` / `Password1`
-- `admin@example.com` / `Password1`
-- `staff@example.com` / `Password1`
-- `client@example.com` / `Password1`
-- `client2@example.com` / `Password1`
-- `client3@example.com` / `Password1`
-- `client4@example.com` / `Password1`
+### Data Validation and Database Operations
 
-Some client accounts are intentionally unverified, and `client4@example.com` is seeded as suspended.
+- Validate incoming requests.
+- Use Eloquent models and relationships to retrieve and update records.
+- Apply database migrations and seeders to maintain a consistent database structure.
 
-## Current Route Configuration
+## 5. Running the Application
 
-At the moment, [routes/web.php](/Users/robbozinoz/Documents/nmtafe/SaaS/FED/contact-list-2026-s1/routes/web.php:1) only loads:
+Start the Laravel development server:
 
-- [routes/web.admin.php](/Users/robbozinoz/Documents/nmtafe/SaaS/FED/contact-list-2026-s1/routes/web.admin.php:1)
-- [routes/auth.php](/Users/robbozinoz/Documents/nmtafe/SaaS/FED/contact-list-2026-s1/routes/auth.php:1)
+```bash
+php artisan serve
+```
 
-The static site routes in [routes/web.static.php](/Users/robbozinoz/Documents/nmtafe/SaaS/FED/contact-list-2026-s1/routes/web.static.php:1) and client routes in [routes/web.client.php](/Users/robbozinoz/Documents/nmtafe/SaaS/FED/contact-list-2026-s1/routes/web.client.php:1) exist, but are currently commented out in `routes/web.php`. If you expect the public pages or client dashboard routes to be live, uncomment those `require` statements.
+In another terminal build the front end assets:
 
-## Useful Paths
+```bash
+npm run dev
+```
 
-- [README.md](/Users/robbozinoz/Documents/nmtafe/SaaS/FED/contact-list-2026-s1/README.md:1)
-- [composer.json](/Users/robbozinoz/Documents/nmtafe/SaaS/FED/contact-list-2026-s1/composer.json:1)
-- [package.json](/Users/robbozinoz/Documents/nmtafe/SaaS/FED/contact-list-2026-s1/package.json:1)
-- [database/seeders](/Users/robbozinoz/Documents/nmtafe/SaaS/FED/contact-list-2026-s1/database/seeders)
-- [routes](/Users/robbozinoz/Documents/nmtafe/SaaS/FED/contact-list-2026-s1/routes)
+Open the local URL displayed in the terminal, typically:
+
+http://127.0.0.1:8000
+
+## 6. Running Tests
+
+Run the complete test suite:
+
+```bash
+php artisan test
+```
+
+### Running Individual Tests
+
+To run a specific test file:
+
+```bash
+php artisan test tests/Feature/Admin/Contact/ContactReadTest.php
+```
+
+## 7. Troubleshooting
+
+### Database Connection Errors
+
+- Confirm that the database server is running.
+- Verify the database name, username, password and port in `.env`.
+- Ensure the database exists and the configured user has the necessary permissions.
+
+### Missing Application Key
+
+Run:
+
+```bash
+php artisan key:generate
+```
+
+### Missing Dependencies
+
+Run:
+
+```bash
+composer install
+npm install
+```
+
+### Missing Database Tables Or Data
+
+Run:
+
+```bash
+php artisan migrate:refresh --seed
+```
+
+### Tests Are Failing
+
+- Review the failing test name and error message.
+- Check that required migrations and seeders have been executed where appropriate.
+- Run the affected test individually to isolate the problem.
