@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\TopicController;
 use App\Http\Controllers\Admin\ContactController;
+use App\Http\Controllers\Admin\MessageController;
 use Illuminate\Support\Facades\Route;
 
 // use App\Http\Controllers\Admin\UserManagementController;
@@ -33,6 +34,26 @@ Route::middleware(["auth", "verified"])
             });
 
         Route::resource("topics", TopicController::class);
+
+        //------------ Messages ------------//
+        // Route Names: admin.messages.*
+        Route::post("/messages/{message}/delete", [
+            MessageController::class,
+            "delete",
+        ])->name("messages.delete-confirm");
+
+        Route::get("/messages/{message}/delete", [
+            MessageController::class,
+            "delete",
+        ])
+            ->name("messages.delete-confirm")
+            ->missing(function () {
+                return redirect()
+                    ->route("admin.messages.index")
+                    ->with("error", "Message not found.");
+            });
+
+        Route::resource("messages", MessageController::class);
 
         //------------ Users ------------//
         Route::resource("users", AdminController::class);
