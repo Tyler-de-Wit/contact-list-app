@@ -24,17 +24,17 @@
                         Topic:
                     </x-input-label>
 
-                    <select id="topic" name="topics_id" class="w-full rounded-md p-2 py-1 border-zinc-300 focus:border-sky-500 focus:ring-sky-500 rounded-md shadow shadow-zinc-500/50">
+                    <select id="topic" name="topic_id" class="w-full rounded-md p-2 py-1 border-zinc-300 focus:border-sky-500 focus:ring-sky-500 rounded-md shadow shadow-zinc-500/50">
                         <option value="" disabled selected hidden>Choose a topic</option>
 
                         @foreach($topics as $id => $name)
-                            <option value="{{ $id }}" @selected((string)old('topics_id') == (string)$id)>
+                            <option value="{{ $id }}" @selected((string)old('topic_id') == (string)$id)>
                                 {{ $name }}
                             </option>
                         @endforeach
                     </select>
 
-                    <x-input-error :messages="$errors->first('topics_id')" class="my-2" />
+                    <x-input-error :messages="$errors->first('topic_id')" class="my-2" />
                 </div>
 
                 {{-- Contact --}}
