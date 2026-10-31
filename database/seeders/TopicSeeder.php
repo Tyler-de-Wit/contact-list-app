@@ -16,21 +16,25 @@ final class TopicSeeder extends Seeder
     {
         $seedTopics = [
             [
+                "id" => 100,
                 "name" => "General",
                 "description" => "General Query / Unknown Topic",
                 "available" => true,
             ],
             [
+                "id" => 101,
                 "name" => "Website Errors",
                 "description" => "Website errors",
                 "available" => true,
             ],
             [
+                "id" => 102,
                 "name" => "Contact",
                 "description" => "Message about a contact",
                 "available" => true,
             ],
             [
+                "id" => 103,
                 "name" => "Feedback",
                 "description" => "Client feedback (positive and negative)",
                 "available" => true,
