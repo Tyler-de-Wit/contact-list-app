@@ -26,10 +26,10 @@ final class MessageController extends Controller
     //  * Show the form for creating a new topic.
     //  *
     //  */
-    // public function create()
-    // {
-    //     return view("admin.topics.create");
-    // }
+    public function create()
+    {
+        return view("admin.messages.create");
+    }
 
     // /**
     //  * Store a newly created topic in storage.
