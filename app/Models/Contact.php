@@ -24,6 +24,7 @@ final class Contact extends Model
     protected $fillable = [
         "user_id",
         "companies_id",
+        "message_id",
         "first_name",
         "last_name",
         "email",
