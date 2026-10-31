@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
-use App\Models\Contact;
-use App\Models\User;
 use App\Models\Company;
+use App\Models\Contact;
+use App\Models\Message;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
@@ -28,9 +29,13 @@ final class ContactFactory extends Factory
         // Get a random company's id to assign the contact to
         $randomCompanyId = Company::inRandomOrder()->first()?->id;
 
+        // Get a random message's id to assign the contact to
+        $randomMessageId = Message::inRandomOrder()->first()?->id;
+
         return [
             "user_id" => $randomUserId ?? User::factory(),
             "companies_id" => $randomCompanyId ?? Company::factory(),
+            "message_id" => $randomMessageId ?? Message::factory(),
             "first_name" => fake()->firstName(),
             "last_name" => fake()->lastName(),
             "email" => "contact-" . Str::uuid() . "@example.com",
