@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 final class Message extends Model
 {
@@ -12,12 +13,12 @@ final class Message extends Model
      * Mass assignable attributes (table fields)
      */
     protected $fillable = [
-        'name',
-        'email',
-        'subject',
-        'topic_id',
-        'message',
-        'read_at',
+        "name",
+        "email",
+        "subject",
+        "topic_id",
+        "message",
+        "read_at",
     ];
 
     /**
@@ -41,7 +42,15 @@ final class Message extends Model
     protected function casts(): array
     {
         return [
-            'read_at' => 'datetime',
+            "read_at" => "datetime",
         ];
+    }
+
+    /**
+     * Get the contact that owns this message.
+     */
+    public function contact(): BelongsTo
+    {
+        return $this->belongsTo(Contact::class);
     }
 }
