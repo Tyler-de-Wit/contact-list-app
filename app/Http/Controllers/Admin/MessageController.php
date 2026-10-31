@@ -67,27 +67,24 @@ final class MessageController extends Controller
     //  */
     public function show(Message $message)
     {
-        return view("admin.messages.show")
-            ->with("message", $message);
+        return view("admin.messages.show")->with("message", $message);
     }
 
     // /**
-    //  * Show the form for editing the specified topic.
+    //  * Show the form for editing the specified message.
     //  */
-    // public function edit(string $id)
-    // {
-    //     $topic = Topic::find($id);
+    public function edit(string $id)
+    {
+        $message = Message::find($id);
 
-    //     if (!$topic) {
-    //         return redirect()
-    //             ->route("admin.topics.index")
-    //             ->with("error", "Topic not found.");
-    //     }
+        if (!$message) {
+            return redirect()
+                ->route("admin.messages.index")
+                ->with("error", "Message not found.");
+        }
 
-    //     return view("admin.topics.edit")
-    //         ->with("topic", $topic)
-    //         ->with("messages");
-    // }
+        return view("admin.messages.edit")->with("message", $message);
+    }
 
     // /**
     //  * Update the specified topic in storage.
