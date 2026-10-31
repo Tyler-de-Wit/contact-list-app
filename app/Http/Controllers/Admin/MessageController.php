@@ -63,14 +63,13 @@ final class MessageController extends Controller
     }
 
     // /**
-    //  * Display the specified topic.
+    //  * Display the specified message.
     //  */
-    // public function show(Topic $topic)
-    // {
-    //     return view("admin.topics.show")
-    //         ->with("topic", $topic)
-    //         ->with("messages");
-    // }
+    public function show(Message $message)
+    {
+        return view("admin.messages.show")
+            ->with("message", $message);
+    }
 
     // /**
     //  * Show the form for editing the specified topic.
