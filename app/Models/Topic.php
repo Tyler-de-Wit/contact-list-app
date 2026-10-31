@@ -6,6 +6,7 @@ namespace App\Models;
 
 use Database\Factories\TopicFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Model;
 final class Topic extends Model
 {
     /** @use HasFactory<TopicFactory> */
-    use HasFactory;
+    use HasFactory, HasUlids;
 
     public function messages()
     {
