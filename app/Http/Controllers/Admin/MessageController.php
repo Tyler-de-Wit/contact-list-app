@@ -25,7 +25,7 @@ final class MessageController extends Controller
     }
 
     // /**
-    //  * Show the form for creating a new topic.
+    //  * Show the form for creating a new message.
     //  *
     //  */
     public function create()
@@ -48,19 +48,19 @@ final class MessageController extends Controller
     }
 
     // /**
-    //  * Store a newly created topic in storage.
+    //  * Store a newly created message in storage.
     //  */
-    // public function store(StoreTopicRequest $request)
-    // {
-    //     $validated = $request->validated();
+    public function store(StoreMessageRequest $request)
+    {
+        $validated = $request->validated();
 
-    //     Topic::create($validated);
+        Message::create($validated);
 
-    //     return redirect(route("admin.topics.index"))->with(
-    //         "status",
-    //         "Topic Created",
-    //     );
-    // }
+        return redirect(route("admin.messages.index"))->with(
+            "status",
+            "Message Created",
+        );
+    }
 
     // /**
     //  * Display the specified topic.
