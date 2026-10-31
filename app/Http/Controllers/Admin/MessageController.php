@@ -24,10 +24,9 @@ final class MessageController extends Controller
         return view("admin.messages.index")->with("messages", $messages);
     }
 
-    // /**
-    //  * Show the form for creating a new message.
-    //  *
-    //  */
+    /**
+     * Show the form for creating a new message.
+     */
     public function create()
     {
         // Get all the topics to fill the topic dropdown in the view
@@ -47,9 +46,9 @@ final class MessageController extends Controller
         ]);
     }
 
-    // /**
-    //  * Store a newly created message in storage.
-    //  */
+    /**
+     * Store a newly created message in storage.
+     */
     public function store(StoreMessageRequest $request)
     {
         $validated = $request->validated();
@@ -62,17 +61,17 @@ final class MessageController extends Controller
         );
     }
 
-    // /**
-    //  * Display the specified message.
-    //  */
+    /**
+     * Display the specified message.
+     */
     public function show(Message $message)
     {
         return view("admin.messages.show")->with("message", $message);
     }
 
-    // /**
-    //  * Show the form for editing the specified message.
-    //  */
+    /**
+     * Show the form for editing the specified message.
+     */
     public function edit(string $id)
     {
         $message = Message::find($id);
@@ -101,9 +100,9 @@ final class MessageController extends Controller
         ]);
     }
 
-    // /**
-    //  * Update the specified message in storage.
-    //  */
+    /**
+     * Update the specified message in storage.
+     */
     public function update(UpdateMessageRequest $request, Message $message)
     {
         $validated = $request->validated();
@@ -112,9 +111,17 @@ final class MessageController extends Controller
         return redirect(route("admin.messages.index"));
     }
 
-    // /**
-    //  * Remove the specified topic from storage.
-    //  */
+    /**
+     * Confirm message deletion
+     */
+    public function delete(Message $message)
+    {
+        return view("admin.messages.delete")->with("message", $message);
+    }
+
+    /**
+     * Remove the specified topic from storage.
+     */
     // public function destroy(Request $request, string $id)
     // {
     //     $topic = Topic::find($id);
@@ -139,15 +146,5 @@ final class MessageController extends Controller
     //         "message",
     //         "deleted",
     //     );
-    // }
-
-    // /**
-    //  * Confirm topic deletion
-    //  */
-    // public function delete(Topic $topic)
-    // {
-    //     return view("admin.topics.delete")
-    //         ->with("topic", $topic)
-    //         ->with("messages");
     // }
 }
