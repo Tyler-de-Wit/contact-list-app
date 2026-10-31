@@ -25,6 +25,7 @@
                     <th class="px-3 py-2 whitespace-nowrap">Name</th>
                     <th class="px-3 py-2 whitespace-nowrap">Subject</th>
                     <th class="px-3 py-2 whitespace-nowrap">Message</th>
+                    <th class="px-3 py-2 whitespace-nowrap">Actions</th>
                 </tr>
                 </thead>
                 <tbody class="bg-white *:hover:bg-gray-50">
@@ -41,15 +42,15 @@
                             <td class="px-3 py-2 whitespace-nowrap">{{ $message->subject }}</td>
                             <td class="px-3 py-2 whitespace-nowrap w-full">{{ Str::substr($message->message, 0, 50) }}...</td>
                             <td class="px-3 py-2 whitespace-nowrap flex gap-2 shrink">
-                                {{-- <x-primary-link-button href="{{ route('admin.topics.show', $topic) }}" class="hover:bg-green-800!">
+                                <x-primary-link-button href="{{ route('admin.messages.show', $message) }}" class="hover:bg-green-800!">
                                     <i class="fa-solid fa-eye"></i>
                                     <span class="sr-only">Show</span>
                                 </x-primary-link-button>
-                                <x-primary-link-button href="{{ route('admin.topics.edit', $topic) }}" class="hover:bg-amber-800!">
+                                {{-- <x-primary-link-button href="{{ route('admin.messages.edit', $message) }}" class="hover:bg-amber-800!">
                                     <i class="fa-solid fa-edit"></i>
                                     <span class="sr-only">Edit</span>
                                 </x-primary-link-button>
-                                <form action="{{ route('admin.topics.delete-confirm', $topic) }}" method="post">
+                                <form action="{{ route('admin.messages.delete-confirm', $message) }}" method="post">
                                     @csrf
                                     <x-secondary-button class="hover:bg-red-800! hover:text-white!" type="submit">
                                         <i class="fa-solid fa-trash"></i>
