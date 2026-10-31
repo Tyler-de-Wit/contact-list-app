@@ -102,18 +102,15 @@ final class MessageController extends Controller
     }
 
     // /**
-    //  * Update the specified topic in storage.
+    //  * Update the specified message in storage.
     //  */
-    // public function update(UpdateTopicRequest $request, Topic $topic)
-    // {
-    //     $validated = $request->validated();
-    //     $topic->update($validated);
+    public function update(UpdateMessageRequest $request, Message $message)
+    {
+        $validated = $request->validated();
+        $message->update($validated);
 
-    //     return redirect(route("admin.topics.index"))->with(
-    //         "message",
-    //         "updated",
-    //     );
-    // }
+        return redirect(route("admin.messages.index"));
+    }
 
     // /**
     //  * Remove the specified topic from storage.
