@@ -83,7 +83,22 @@ final class MessageController extends Controller
                 ->with("error", "Message not found.");
         }
 
-        return view("admin.messages.edit")->with("message", $message);
+        // Get all the topics to fill the topic dropdown in the view
+        $topics = Topic::pluck("name", "id");
+
+        // Get all the contacts to fill the contact dropdown in the view
+        $contacts = Contact::active()
+            ->forCurrentUser()
+            ->get(["id", "first_name", "last_name"])
+            ->mapWithKeys(function ($user) {
+                return [$user->id => "{$user->first_name} {$user->last_name}"];
+            });
+
+        return view("admin.messages.edit")->with([
+            "message" => $message,
+            "topics" => $topics,
+            "contacts" => $contacts,
+        ]);
     }
 
     // /**
