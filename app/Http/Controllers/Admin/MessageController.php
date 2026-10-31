@@ -7,7 +7,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreMessageRequest;
 use App\Http\Requests\Admin\UpdateMessageRequest;
+use App\Models\Contact;
 use App\Models\Message;
+use App\Models\Topic;
 use Illuminate\Http\Request;
 
 final class MessageController extends Controller
@@ -28,7 +30,21 @@ final class MessageController extends Controller
     //  */
     public function create()
     {
-        return view("admin.messages.create");
+        // Get all the topics to fill the topic dropdown in the view
+        $topics = Topic::pluck("name", "id");
+
+        // Get all the contacts to fill the contact dropdown in the view
+        $contacts = Contact::active()
+            ->forCurrentUser()
+            ->get(["id", "first_name", "last_name"])
+            ->mapWithKeys(function ($user) {
+                return [$user->id => "{$user->first_name} {$user->last_name}"];
+            });
+
+        return view("admin.messages.create")->with([
+            "topics" => $topics,
+            "contacts" => $contacts,
+        ]);
     }
 
     // /**
