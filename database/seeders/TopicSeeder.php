@@ -45,6 +45,6 @@ final class TopicSeeder extends Seeder
         }
 
         // Seed random topics into the database
-        Topic::factory()->count(2)->create();
+        // Topic::factory()->count(2)->create();
     }
 }
