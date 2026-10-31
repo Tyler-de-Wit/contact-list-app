@@ -14,38 +14,37 @@ final class TopicSeeder extends Seeder
      */
     public function run(): void
     {
-
         $seedTopics = [
             [
-                'id' => 1,
-                'name' => 'general',
-                'description' => 'General Query / Unknown Topic',
-                'available' => true,
+                "name" => "General",
+                "description" => "General Query / Unknown Topic",
+                "available" => true,
             ],
             [
-                'id' => 100,
-                'name' => 'website errors',
-                'description' => 'Website errors',
-                'available' => true,
+                "name" => "Website Errors",
+                "description" => "Website errors",
+                "available" => true,
             ],
             [
-                'name' => 'website oopsie',
-                'description' => 'Website errors',
-                'available' => false,
+                "name" => "Website Oopsie",
+                "description" => "Website errors",
+                "available" => false,
             ],
             [
-                'name' => 'feedback',
-                'description' => 'Client feedback (positive and negative)',
-                'available' => true,
+                "name" => "Feedback",
+                "description" => "Client feedback (positive and negative)",
+                "available" => true,
             ],
-
         ];
 
+        // Seed the constant topics into the database
         foreach ($seedTopics as $seedTopic) {
-            if ( ! Topic::find($seedTopic['name'])) {
+            if (!Topic::find($seedTopic["name"])) {
                 Topic::create($seedTopic);
             }
         }
 
+        // Seed random topics into the database
+        Topic::factory()->count(2)->create();
     }
 }
