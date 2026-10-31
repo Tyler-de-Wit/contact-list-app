@@ -26,9 +26,9 @@ final class TopicSeeder extends Seeder
                 "available" => true,
             ],
             [
-                "name" => "Website Oopsie",
-                "description" => "Website errors",
-                "available" => false,
+                "name" => "Contact",
+                "description" => "Message about a contact",
+                "available" => true,
             ],
             [
                 "name" => "Feedback",
