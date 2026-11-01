@@ -119,7 +119,7 @@
                     <x-primary-button type="submit" class="px-12">
                         Save
                     </x-primary-button>
-                    <x-secondary-link-button href="{{ route('admin.contacts.index') }}" class="px-8">
+                    <x-secondary-link-button href="{{ route('admin.messages.index') }}" class="px-8">
                         Cancel
                     </x-secondary-link-button>
                 </div>
