@@ -60,4 +60,12 @@ final class Message extends Model
     {
         return $this->belongsTo(Contact::class);
     }
+
+    /**
+     * Get the topic that owns this message.
+     */
+    public function topic(): BelongsTo
+    {
+        return $this->belongsTo(Topic::class);
+    }
 }
