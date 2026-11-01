@@ -36,7 +36,7 @@
 
 
                 <div class="p-4 w-1/2 flex gap-4">
-                    <x-primary-button type="submit"class="px-12">
+                    <x-primary-button type="submit" class="px-12">
                         Delete
                     </x-primary-button>
                     <x-secondary-link-button href="{{ route('admin.messages.index') }}" class="px-8">
