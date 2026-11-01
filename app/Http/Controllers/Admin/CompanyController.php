@@ -33,17 +33,17 @@ final class CompanyController extends Controller
     /**
      * Store a newly created company in storage.
      */
-    // public function store(StoreCompanyRequest $request)
-    // {
-    //     $validated = $request->validated();
+    public function store(StoreCompanyRequest $request)
+    {
+        $validated = $request->validated();
 
-    //     Company::create($validated);
+        Company::create($validated);
 
-    //     return redirect(route("admin.companies.index"))->with(
-    //         "status",
-    //         "Company Created",
-    //     );
-    // }
+        return redirect(route("admin.companies.index"))->with(
+            "status",
+            "Company Created",
+        );
+    }
 
     /**
      * Display the specified company.
