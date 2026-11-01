@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\TopicController;
 use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\MessageController;
+use App\Http\Controllers\Admin\CompanyController;
 use Illuminate\Support\Facades\Route;
 
 // use App\Http\Controllers\Admin\UserManagementController;
@@ -49,6 +50,21 @@ Route::middleware(["auth", "verified"])
             });
 
         Route::resource("messages", MessageController::class);
+
+        //------------ Companies ------------//
+        // Route Names: admin.companies.*
+        Route::get("/companies/{company}/delete", [
+            CompanyController::class,
+            "delete",
+        ])
+            ->name("companies.delete-confirm")
+            ->missing(function () {
+                return redirect()
+                    ->route("admin.companies.index")
+                    ->with("error", "Company not found.");
+            });
+
+        Route::resource("companies", MessageController::class);
 
         //------------ Users ------------//
         Route::resource("users", AdminController::class);
