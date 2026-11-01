@@ -85,10 +85,10 @@ final class CompanyController extends Controller
     /**
      * Confirm company deletion.
      */
-    // public function delete(Company $company)
-    // {
-    //     return view("admin.companies.delete")->with("company", $company);
-    // }
+    public function delete(Company $company)
+    {
+        return view("admin.companies.delete")->with("company", $company);
+    }
 
     /**
      * Remove the specified company from storage.
