@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Admin;
 
+use App\Models\Company;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -31,7 +32,9 @@ final class UpdateCompanyRequest extends FormRequest
                 "required",
                 "string",
                 "max:255",
-                "unique:companies",
+                Rule::unique(Company::class)->ignoreModel(
+                    $this->route("company"),
+                ),
             ],
             "city" => [
                 "sometimes",
