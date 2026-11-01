@@ -14,7 +14,7 @@
                 Messages
             </h3>
 
-            {{-- <x-primary-link-button href="{{ route('admin.messages.create') }}">Add Topic</x-primary-link-button> --}}
+            <x-primary-link-button href="{{ route('admin.messages.create') }}">Add Message</x-primary-link-button>
         </header>
 
         <div class="overflow-x-auto rounded border border-gray-300 shadow-sm">
