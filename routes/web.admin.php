@@ -21,11 +21,6 @@ Route::middleware(["auth", "verified"])
         //------------ Topics ------------//
         // URL base: http://HOSTNAME/admin/topics
         // Route Names: admin.topics.*
-        Route::post("/topics/{topic}/delete", [
-            TopicController::class,
-            "delete",
-        ])->name("topics.delete-confirm");
-
         Route::get("/topics/{topic}/delete", [TopicController::class, "delete"])
             ->name("topics.delete-confirm")
             ->missing(function () {
