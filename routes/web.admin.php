@@ -64,7 +64,7 @@ Route::middleware(["auth", "verified"])
                     ->with("error", "Company not found.");
             });
 
-        Route::resource("companies", MessageController::class);
+        Route::resource("companies", CompanyController::class);
 
         //------------ Users ------------//
         Route::resource("users", AdminController::class);
