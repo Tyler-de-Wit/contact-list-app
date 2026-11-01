@@ -28,7 +28,10 @@
                 </h3>
 
                 <h4 class="text-base font-medium text-pretty text-gray-900">
-                    Company: {{ $contact->company?->name }}
+                    Company:
+                    <a href="{{ route("admin.companies.show", ["company" => $contact->company->id]) }}" class="relative text-blue-600 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-bottom-right after:scale-x-0 after:bg-blue-600 after:transition-transform after:duration-300 hover:after:origin-bottom-left hover:after:scale-x-100">
+                        {{ $contact->company?->name }}
+                    </a>
                 </h4>
             </header>
 
