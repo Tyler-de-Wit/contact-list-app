@@ -56,20 +56,20 @@ final class CompanyController extends Controller
     /**
      * Show the form for editing the specified company.
      */
-    // public function edit(string $id)
-    // {
-    //     $company = Company::find($id);
+    public function edit(string $id)
+    {
+        $company = Company::find($id);
 
-    //     if (!$company) {
-    //         return redirect()
-    //             ->route("admin.companies.index")
-    //             ->with("error", "Company not found.");
-    //     }
+        if (!$company) {
+            return redirect()
+                ->route("admin.companies.index")
+                ->with("error", "Company not found.");
+        }
 
-    //     return view("admin.companies.edit")->with([
-    //         "company" => $company,
-    //     ]);
-    // }
+        return view("admin.companies.edit")->with([
+            "company" => $company,
+        ]);
+    }
 
     /**
      * Update the specified company in storage.
