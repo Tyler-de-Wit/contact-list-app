@@ -25,6 +25,7 @@ final class StoreMessageRequest extends FormRequest
     public function rules(): array
     {
         return [
+            "contact_id" => ["sometimes", "required", "exists:contacts,id"],
             "topic_id" => ["required"],
             "name" => ["required", "string", "max:16", "unique:messages"],
             "email" => [

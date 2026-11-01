@@ -28,6 +28,7 @@ final class UpdateMessageRequest extends FormRequest
     public function rules(): array
     {
         return [
+            "contact_id" => ["sometimes", "required", "exists:contacts,id"],
             "topic_id" => ["sometimes", "required"],
             "name" => [
                 "sometimes",
