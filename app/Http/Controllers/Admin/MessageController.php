@@ -66,6 +66,12 @@ final class MessageController extends Controller
      */
     public function show(Message $message)
     {
+        $message->load(["contact" => function ($query) {
+            $query->active()->forCurrentUser();
+        }]);
+
+        $message->load("topic");
+
         return view("admin.messages.show")->with("message", $message);
     }
 
