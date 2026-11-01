@@ -35,7 +35,7 @@
                 {{ __('Contacts') }}
             </x-side-nav-link>
 
-            <x-side-nav-link :href="route('admin.index')" :active="request()->routeIs('admin.messages.*')">
+            <x-side-nav-link :href="route('admin.messages.index')" :active="request()->routeIs('admin.messages.*')">
                 <i class="fa-solid fa-message group-hover:text-zinc-500 text-lg!"></i>
                 {{ __('Messages') }}
             </x-side-nav-link>
