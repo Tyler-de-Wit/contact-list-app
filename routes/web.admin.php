@@ -37,11 +37,6 @@ Route::middleware(["auth", "verified"])
 
         //------------ Messages ------------//
         // Route Names: admin.messages.*
-        Route::post("/messages/{message}/delete", [
-            MessageController::class,
-            "delete",
-        ])->name("messages.delete-confirm");
-
         Route::get("/messages/{message}/delete", [
             MessageController::class,
             "delete",
