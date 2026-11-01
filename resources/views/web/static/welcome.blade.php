@@ -22,7 +22,7 @@
                             Go to dashboard
                             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                         </x-primary-link-button>
-                        <x-secondary-link-button :href="route('topics.index')">
+                        <x-secondary-link-button :href="route('admin.topics.index')">
                             View your topics
                         </x-secondary-link-button>
                     @else
