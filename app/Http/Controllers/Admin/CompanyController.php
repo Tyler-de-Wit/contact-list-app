@@ -74,13 +74,13 @@ final class CompanyController extends Controller
     /**
      * Update the specified company in storage.
      */
-    // public function update(UpdateCompanyRequest $request, Company $company)
-    // {
-    //     $validated = $request->validated();
-    //     $company->update($validated);
+    public function update(UpdateCompanyRequest $request, Company $company)
+    {
+        $validated = $request->validated();
+        $company->update($validated);
 
-    //     return redirect(route("admin.companies.index"));
-    // }
+        return redirect(route("admin.companies.index"));
+    }
 
     /**
      * Confirm company deletion.
