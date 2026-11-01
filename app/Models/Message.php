@@ -23,6 +23,7 @@ final class Message extends Model
         "email",
         "subject",
         "topic_id",
+        "contact_id",
         "message",
         "read_at",
     ];
