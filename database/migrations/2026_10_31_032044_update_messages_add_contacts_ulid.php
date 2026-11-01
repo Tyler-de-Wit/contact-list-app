@@ -10,8 +10,8 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::table("contacts", function (Blueprint $table): void {
-            $table->foreignUlid("message_id")->index()->constrained();
+        Schema::table("messages", function (Blueprint $table): void {
+            $table->foreignUlid("contact_id")->index()->constrained();
         });
     }
 
@@ -20,8 +20,8 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::table("contacts", function (Blueprint $table): void {
-            $table->dropConstrainedForeignId("message_id");
+        Schema::table("messages", function (Blueprint $table): void {
+            $table->dropConstrainedForeignId("contact_id");
         });
     }
 };
