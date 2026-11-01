@@ -104,7 +104,7 @@ final class TopicController extends Controller
         }
 
         // Require confirmation before deleting topic
-        if ($request->input("name_confirmation") !== $topic->name) {
+        if ($request->input("confirmation_name") !== $topic->name) {
             return redirect()
                 ->route("admin.topics.delete-confirm", $topic)
                 ->with("error", "Topic name confirmation does not match.");
