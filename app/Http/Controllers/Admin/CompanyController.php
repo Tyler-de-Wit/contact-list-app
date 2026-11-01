@@ -93,29 +93,29 @@ final class CompanyController extends Controller
     /**
      * Remove the specified company from storage.
      */
-    // public function destroy(Request $request, string $id)
-    // {
-    //     $company = Company::find($id);
+    public function destroy(Request $request, string $id)
+    {
+        $company = Company::find($id);
 
-    //     // Check if company exists
-    //     if (!$company) {
-    //         return redirect()
-    //             ->route("admin.companies.index")
-    //             ->with("error", "Company not found.");
-    //     }
+        // Check if company exists
+        if (!$company) {
+            return redirect()
+                ->route("admin.companies.index")
+                ->with("error", "Company not found.");
+        }
 
-    //     // Require confirmation before deleting company
-    //     if ($request->input("confirmation_name") !== $company->name) {
-    //         return redirect()
-    //             ->route("admin.companies.delete-confirm", $company)
-    //             ->with("error", "Company name confirmation does not match.");
-    //     }
+        // Require confirmation before deleting company
+        if ($request->input("confirmation_name") !== $company->name) {
+            return redirect()
+                ->route("admin.companies.delete-confirm", $company)
+                ->with("error", "Company name confirmation does not match.");
+        }
 
-    //     $company->delete();
+        $company->delete();
 
-    //     return redirect(route("admin.companies.index"))->with(
-    //         "message",
-    //         "deleted",
-    //     );
-    // }
+        return redirect(route("admin.companies.index"))->with(
+            "message",
+            "deleted",
+        );
+    }
 }
