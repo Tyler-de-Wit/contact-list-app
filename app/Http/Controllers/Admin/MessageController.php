@@ -122,29 +122,29 @@ final class MessageController extends Controller
     /**
      * Remove the specified topic from storage.
      */
-    // public function destroy(Request $request, string $id)
-    // {
-    //     $topic = Topic::find($id);
+    public function destroy(Request $request, string $id)
+    {
+        $message = Message::find($id);
 
-    //     // Check if topic exists
-    //     if (!$topic) {
-    //         return redirect()
-    //             ->route("admin.topics.index")
-    //             ->with("error", "Topic not found.");
-    //     }
+        // Check if message exists
+        if (!$message) {
+            return redirect()
+                ->route("admin.messages.index")
+                ->with("error", "Message not found.");
+        }
 
-    //     // Require confirmation before deleting topic
-    //     if ($request->input("name_confirmation") !== $topic->name) {
-    //         return redirect()
-    //             ->route("admin.topics.delete-confirm", $topic)
-    //             ->with("error", "Topic name confirmation does not match.");
-    //     }
+        // Require confirmation before deleting topic
+        if ($request->input("confirmation_name") !== $message->name) {
+            return redirect()
+                ->route("admin.messages.delete-confirm", $message)
+                ->with("error", "Message name confirmation does not match.");
+        }
 
-    //     $topic->delete();
+        $message->delete();
 
-    //     return redirect(route("admin.topics.index"))->with(
-    //         "message",
-    //         "deleted",
-    //     );
-    // }
+        return redirect(route("admin.messages.index"))->with(
+            "message",
+            "deleted",
+        );
+    }
 }
