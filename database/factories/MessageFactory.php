@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
+use App\Models\Contact;
 use App\Models\Message;
 use App\Models\Topic;
 use App\Models\User;
@@ -24,11 +25,15 @@ final class MessageFactory extends Factory
         // Get a random topic's id to assign the message to
         $randomTopicId = Topic::inRandomOrder()->first()?->id;
 
+        // Get a random contact's id to assign the message to
+        $randomContactId = Contact::inRandomOrder()->first()?->id;
+
         // Get a random user's email to assign the message to
         $randomUserEmail = User::inRandomOrder()->first()?->email;
 
         return [
             "topic_id" => $randomTopicId ?? Topic::factory(),
+            "contact_id" => $randomContactId ?? Contact::factory(),
             "name" => fake()->word(),
             "email" => $randomUserEmail,
             "subject" => fake()->sentence(3),

@@ -19,9 +19,9 @@ final class DatabaseSeeder extends Seeder
         $this->call([
             UserSeeder::class,
             TopicSeeder::class,
-            MessageSeeder::class,
             CompanySeeder::class,
             ContactSeeder::class,
+            MessageSeeder::class,
         ]);
     }
 }
