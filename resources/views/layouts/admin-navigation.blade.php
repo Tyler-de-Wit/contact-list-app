@@ -30,9 +30,14 @@
 
             <hr class="text-zinc-300">
 
-            <x-side-nav-link :href="route('admin.contacts.index')" :active="request()->routeIs('home')">
+            <x-side-nav-link :href="route('admin.contacts.index')" :active="request()->routeIs('admin.contacts.*')">
                 <i class="fa-solid fa-contact-card group-hover:text-zinc-500 text-lg!"></i>
                 {{ __('Contacts') }}
+            </x-side-nav-link>
+
+            <x-side-nav-link :href="route('admin.companies.index')" :active="request()->routeIs('admin.companies.*')">
+                <i class="fa-solid fa-building group-hover:text-zinc-500 text-lg!"></i>
+                {{ __('Companies') }}
             </x-side-nav-link>
 
             <x-side-nav-link :href="route('admin.messages.index')" :active="request()->routeIs('admin.messages.*')">
@@ -44,17 +49,6 @@
                 <i class="fa-solid fa-tag group-hover:text-zinc-500 text-lg! text-lg!"></i>
                 {{ __('Topics') }}
             </x-side-nav-link>
-
-            <x-side-nav-link :href="route('home')" :active="request()->routeIs('home')">
-                <i class="fa-solid fa-plane-arrival group-hover:text-zinc-500 text-lg!"></i>
-                {{ __('Another Link') }}
-            </x-side-nav-link>
-
-            <x-side-nav-link :href="route('home')" :active="request()->routeIs('home')">
-                <i class="fa-solid fa-plane-departure group-hover:text-zinc-500 text-lg!"></i>
-                {{ __('Another Link') }}
-            </x-side-nav-link>
-
 
             <hr class="text-zinc-300">
 
