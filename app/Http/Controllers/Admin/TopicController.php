@@ -52,9 +52,9 @@ final class TopicController extends Controller
      */
     public function show(Topic $topic)
     {
-        return view("admin.topics.show")
-            ->with("topic", $topic)
-            ->with("messages");
+        $topic->load("messages");
+
+        return view("admin.topics.show")->with("topic", $topic);
     }
 
     /**
