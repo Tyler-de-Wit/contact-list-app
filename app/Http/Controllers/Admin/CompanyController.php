@@ -50,6 +50,10 @@ final class CompanyController extends Controller
      */
     public function show(Company $company)
     {
+        $company->load(["contacts" => function ($query) {
+            $query->active()->forCurrentUser();
+        }]);
+
         return view("admin.companies.show")->with("company", $company);
     }
 
