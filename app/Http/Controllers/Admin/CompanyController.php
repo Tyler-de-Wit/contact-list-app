@@ -48,10 +48,10 @@ final class CompanyController extends Controller
     /**
      * Display the specified company.
      */
-    // public function show(Company $company)
-    // {
-    //     return view("admin.companies.show")->with("company", $company);
-    // }
+    public function show(Company $company)
+    {
+        return view("admin.companies.show")->with("company", $company);
+    }
 
     /**
      * Show the form for editing the specified company.
