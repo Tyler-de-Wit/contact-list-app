@@ -25,10 +25,10 @@ final class CompanyController extends Controller
     /**
      * Show the form for creating a new company.
      */
-    // public function create()
-    // {
-    //     return view("admin.companies.create");
-    // }
+    public function create()
+    {
+        return view("admin.companies.create");
+    }
 
     /**
      * Store a newly created company in storage.
