@@ -9,8 +9,9 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
-#[Fillable(['name', 'description', 'available'])]
+#[Fillable(["name", "description", "available"])]
 final class Topic extends Model
 {
     /** @use HasFactory<TopicFactory> */
@@ -36,5 +37,24 @@ final class Topic extends Model
     protected function casts(): array
     {
         return [];
+    }
+
+    /**
+     * Retrieve the model for a bound value using either id or ulid.
+     */
+    public function resolveRouteBinding($value, $field = null)
+    {
+        // If a specific field was requested via the route syntax (e.g., {project:slug})
+        if ($field) {
+            return $this->where($field, $value)->firstOrFail();
+        }
+
+        // Check for ULID and return model that matches it
+        if (is_string($value) && Str::isUlid($value)) {
+            return $this->where("id", $value)->firstOrFail();
+        }
+
+        // Return model for generic id
+        return $this->where($this->getKeyName(), $value)->firstOrFail();
     }
 }
