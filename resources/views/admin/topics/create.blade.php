@@ -34,7 +34,7 @@
 
                 <div class="p-4 w-1/2 flex gap-4">
                     <x-primary-button type="submit" class="px-12">Save</x-primary-button>
-                    <x-secondary-link-button href="{{ route('admin.topics.index') }}"class="px-8">Cancel</x-secondary-link-button>
+                    <x-secondary-link-button href="{{ route('admin.topics.index') }}" class="px-8">Cancel</x-secondary-link-button>
                 </div>
             </form>
         </div>
