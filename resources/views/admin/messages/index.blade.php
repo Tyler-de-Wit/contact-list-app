@@ -1,20 +1,14 @@
 <x-admin-layout>
-
-    {{-- Header indicating the area of administration --}}
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-white leading-tight">
-            {{ __('Messages Admin') }}
-        </h2>
+        <h2 class="font-semibold text-xl text-white leading-tight">{{ __('Messages Admin') }}</h2>
     </x-slot>
 
-    {{-- Main body section showing the table of messages --}}
     <section class="py-4 mx-8 space-y-4 ">
         <header class="flex justify-between">
-            <h3 class="text-2xl font-bold text-zinc-700">
-                Messages
-            </h3>
-
-            <x-primary-link-button href="{{ route('admin.messages.create') }}">Add Message</x-primary-link-button>
+            <h3 class="text-2xl font-bold text-zinc-700">Messages</h3>
+            @can("create", \App\Models\Message::class)
+                <x-primary-link-button href="{{ route('admin.messages.create') }}">Add Message</x-primary-link-button>
+            @endcan
         </header>
 
         <div class="overflow-x-auto rounded border border-gray-300 shadow-sm">
@@ -42,22 +36,28 @@
                             <td class="px-3 py-2 whitespace-nowrap">{{ $message->subject }}</td>
                             <td class="px-3 py-2 whitespace-nowrap w-full">{{ Str::substr($message->message, 0, 50) }}...</td>
                             <td class="px-3 py-2 whitespace-nowrap flex gap-2 shrink">
-                                <x-primary-link-button href="{{ route('admin.messages.show', $message) }}" class="hover:bg-green-800!">
-                                    <i class="fa-solid fa-eye"></i>
-                                    <span class="sr-only">Show</span>
-                                </x-primary-link-button>
-                                <x-primary-link-button href="{{ route('admin.messages.edit', $message) }}" class="hover:bg-amber-800!">
-                                    <i class="fa-solid fa-edit"></i>
-                                    <span class="sr-only">Edit</span>
-                                </x-primary-link-button>
-                                <form action="{{ route('admin.messages.destroy', $message) }}" method="post">
-                                    @csrf
-                                    @method('delete')
-                                    <x-secondary-button class="hover:bg-red-800! hover:text-white!" type="submit">
-                                        <i class="fa-solid fa-trash"></i>
-                                        <span class="sr-only">Delete</span>
-                                    </x-secondary-button>
-                                </form>
+                                @can("view", $message)
+                                    <x-primary-link-button href="{{ route('admin.messages.show', $message) }}" class="hover:bg-green-800!">
+                                        <i class="fa-solid fa-eye"></i>
+                                        <span class="sr-only">Show</span>
+                                    </x-primary-link-button>
+                                @endcan
+                                @can("update", $message)
+                                    <x-primary-link-button href="{{ route('admin.messages.edit', $message) }}" class="hover:bg-amber-800!">
+                                        <i class="fa-solid fa-edit"></i>
+                                        <span class="sr-only">Edit</span>
+                                    </x-primary-link-button>
+                                @endcan
+                                @can("delete", $message)
+                                    <form action="{{ route('admin.messages.destroy', $message) }}" method="post">
+                                        @csrf
+                                        @method('delete')
+                                        <x-secondary-button class="hover:bg-red-800! hover:text-white!" type="submit">
+                                            <i class="fa-solid fa-trash"></i>
+                                            <span class="sr-only">Delete</span>
+                                        </x-secondary-button>
+                                    </form>
+                                @endcan
                             </td>
                         </tr>
                     @endforeach
@@ -72,8 +72,6 @@
                 </tr>
                 </tfoot>
             </table>
-
         </div>
     </section>
-
 </x-admin-layout>
