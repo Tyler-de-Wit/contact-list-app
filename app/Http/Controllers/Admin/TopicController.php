@@ -9,6 +9,7 @@ use App\Http\Requests\Admin\StoreTopicRequest;
 use App\Http\Requests\Admin\UpdateTopicRequest;
 use App\Models\Topic;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 final class TopicController extends Controller
 {
@@ -17,6 +18,8 @@ final class TopicController extends Controller
      */
     public function index()
     {
+        Gate::authorize("viewAny", Topic::class);
+
         $topics = Topic::orderBy("name")->with("messages")->paginate(3);
 
         return view("admin.topics.index")->with("topics", $topics);
@@ -24,11 +27,11 @@ final class TopicController extends Controller
 
     /**
      * Show the form for creating a new topic.
-     *
-     * http://DOMAIN/admin/topics/create
      */
     public function create()
     {
+        Gate::authorize("create", Topic::class);
+
         return view("admin.topics.create");
     }
 
@@ -37,6 +40,8 @@ final class TopicController extends Controller
      */
     public function store(StoreTopicRequest $request)
     {
+        Gate::authorize("create", Topic::class);
+
         $validated = $request->validated();
 
         Topic::create($validated);
@@ -52,6 +57,8 @@ final class TopicController extends Controller
      */
     public function show(Topic $topic)
     {
+        Gate::authorize("view", $topic);
+
         $topic->load("messages");
 
         return view("admin.topics.show")->with("topic", $topic);
@@ -63,6 +70,7 @@ final class TopicController extends Controller
     public function edit(string $id)
     {
         $topic = Topic::find($id);
+        Gate::authorize("update", $topic);
 
         if (!$topic) {
             return redirect()
@@ -80,6 +88,8 @@ final class TopicController extends Controller
      */
     public function update(UpdateTopicRequest $request, Topic $topic)
     {
+        Gate::authorize("update", $topic);
+
         $validated = $request->validated();
         $topic->update($validated);
 
@@ -95,6 +105,7 @@ final class TopicController extends Controller
     public function destroy(Request $request, string $id)
     {
         $topic = Topic::find($id);
+        Gate::authorize("delete", $topic);
 
         // Check if topic exists
         if (!$topic) {
@@ -123,6 +134,8 @@ final class TopicController extends Controller
      */
     public function delete(Topic $topic)
     {
+        Gate::authorize("delete", $topic);
+
         return view("admin.topics.delete")
             ->with("topic", $topic)
             ->with("messages");
