@@ -1,0 +1,147 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers\Client;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Client\StoreCompanyRequest;
+use App\Http\Requests\Client\UpdateCompanyRequest;
+use App\Models\Company;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+
+final class CompanyController extends Controller
+{
+    /**
+     * Display a listing of the company.
+     */
+    public function index()
+    {
+        Gate::authorize("viewAny", Company::class);
+
+        $companies = Company::orderBy("name")->paginate(3);
+
+        return view("companies.index")->with("companies", $companies);
+    }
+
+    /**
+     * Show the form for creating a new company.
+     */
+    public function create()
+    {
+        Gate::authorize("create", Company::class);
+
+        return view("companies.create");
+    }
+
+    /**
+     * Store a newly created company in storage.
+     */
+    public function store(StoreCompanyRequest $request)
+    {
+        Gate::authorize("create", Company::class);
+
+        $validated = $request->validated();
+
+        // Get the current authenticated user to add to the request
+        $data = [
+            "user_id" => $request->user()->id(),
+        ];
+
+        // Add the user and archived data to the request
+        $validated = array_merge($validated, $data);
+
+        Company::create($validated);
+
+        return redirect(route("companies.index"))->with(
+            "status",
+            "Company Created",
+        );
+    }
+
+    /**
+     * Display the specified company.
+     */
+    public function show(Company $company)
+    {
+        Gate::authorize("view", $company);
+
+        $company->load([
+            "contacts" => function ($query) {
+                $query->active()->forCurrentUser();
+            },
+        ]);
+
+        return view("companies.show")->with("company", $company);
+    }
+
+    /**
+     * Show the form for editing the specified company.
+     */
+    public function edit(string $id)
+    {
+        $company = Company::find($id);
+        Gate::authorize("update", $company);
+
+        if (!$company) {
+            return redirect()
+                ->route("companies.index")
+                ->with("error", "Company not found.");
+        }
+
+        return view("companies.edit")->with([
+            "company" => $company,
+        ]);
+    }
+
+    /**
+     * Update the specified company in storage.
+     */
+    public function update(UpdateCompanyRequest $request, Company $company)
+    {
+        Gate::authorize("update", $company);
+
+        $validated = $request->validated();
+        $company->update($validated);
+
+        return redirect(route("companies.index"));
+    }
+
+    /**
+     * Confirm company deletion.
+     */
+    public function delete(Company $company)
+    {
+        Gate::authorize("delete", $company);
+
+        return view("companies.delete")->with("company", $company);
+    }
+
+    /**
+     * Remove the specified company from storage.
+     */
+    public function destroy(Request $request, string $id)
+    {
+        $company = Company::find($id);
+        Gate::authorize("delete", $company);
+
+        // Check if company exists
+        if (!$company) {
+            return redirect()
+                ->route("companies.index")
+                ->with("error", "Company not found.");
+        }
+
+        // Require confirmation before deleting company
+        if ($request->input("confirmation_name") !== $company->name) {
+            return redirect()
+                ->route("companies.delete-confirm", $company)
+                ->with("error", "Company name confirmation does not match.");
+        }
+
+        $company->delete();
+
+        return redirect(route("companies.index"))->with("message", "deleted");
+    }
+}
