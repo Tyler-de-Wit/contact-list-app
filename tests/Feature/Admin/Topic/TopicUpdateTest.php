@@ -4,9 +4,17 @@ declare(strict_types=1);
 
 use App\Models\Topic;
 use App\Models\User;
+use Database\Seeders\TopicAccessSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
+
+beforeEach(function (): void {
+    $this->seed(TopicAccessSeeder::class);
+
+    $this->user = User::factory()->create(["email_verified_at" => now()]);
+    $this->user->assignRole("admin");
+});
 
 describe("Unauthenticated Update Action", function (): void {
     it("denies unauthenticated users from editing a topic", function (): void {
@@ -37,9 +45,8 @@ describe("Unauthenticated Update Action", function (): void {
 describe("Authenticated Update Action", function (): void {
     it("shows edit page for existing topic", function (): void {
         $topic = Topic::factory()->create();
-        $user = User::factory()->create();
 
-        $response = $this->actingAs($user)->get(
+        $response = $this->actingAs($this->user)->get(
             route("admin.topics.edit", $topic),
         );
 
@@ -48,9 +55,7 @@ describe("Authenticated Update Action", function (): void {
     });
 
     it("redirects when topic is missing", function (): void {
-        $user = User::factory()->create();
-
-        $response = $this->actingAs($user)->get(
+        $response = $this->actingAs($this->user)->get(
             route("admin.topics.edit", 999),
         );
 
@@ -60,9 +65,8 @@ describe("Authenticated Update Action", function (): void {
 
     it("fails update when name is missing", function (): void {
         $topic = Topic::factory()->create();
-        $user = User::factory()->create();
 
-        $response = $this->actingAs($user)->put(
+        $response = $this->actingAs($this->user)->put(
             route("admin.topics.update", $topic),
             [
                 "name" => "",
@@ -76,9 +80,8 @@ describe("Authenticated Update Action", function (): void {
 
     it("updates topic when valid", function (): void {
         $topic = Topic::factory()->create();
-        $user = User::factory()->create();
 
-        $response = $this->actingAs($user)->put(
+        $response = $this->actingAs($this->user)->put(
             route("admin.topics.update", $topic),
             [
                 "name" => "Updated Name",
@@ -96,9 +99,8 @@ describe("Authenticated Update Action", function (): void {
         Topic::factory()->create(["name" => "Existing"]);
 
         $topic = Topic::factory()->create(["name" => "Original"]);
-        $user = User::factory()->create();
 
-        $response = $this->actingAs($user)->put(
+        $response = $this->actingAs($this->user)->put(
             route("admin.topics.update", $topic),
             [
                 "name" => "Existing",
