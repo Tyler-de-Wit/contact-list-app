@@ -22,7 +22,7 @@ final class TopicController extends Controller
 
         $topics = Topic::orderBy("name")->with("messages")->paginate(3);
 
-        return view("topics.index")->with("topics", $topics);
+        return view("client.topics.index")->with("topics", $topics);
     }
 
     /**
@@ -32,7 +32,7 @@ final class TopicController extends Controller
     {
         Gate::authorize("create", Topic::class);
 
-        return view("topics.create");
+        return view("client.topics.create");
     }
 
     /**
@@ -66,7 +66,7 @@ final class TopicController extends Controller
 
         $topic->load("messages");
 
-        return view("topics.show")->with("topic", $topic);
+        return view("client.topics.show")->with("topic", $topic);
     }
 
     /**
@@ -84,7 +84,9 @@ final class TopicController extends Controller
 
         Gate::authorize("update", $topic);
 
-        return view("topics.edit")->with("topic", $topic)->with("messages");
+        return view("client.topics.edit")
+            ->with("topic", $topic)
+            ->with("messages");
     }
 
     /**
@@ -135,6 +137,8 @@ final class TopicController extends Controller
     {
         Gate::authorize("delete", $topic);
 
-        return view("topics.delete")->with("topic", $topic)->with("messages");
+        return view("client.topics.delete")
+            ->with("topic", $topic)
+            ->with("messages");
     }
 }

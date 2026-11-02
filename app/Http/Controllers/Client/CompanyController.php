@@ -22,7 +22,7 @@ final class CompanyController extends Controller
 
         $companies = Company::orderBy("name")->paginate(3);
 
-        return view("companies.index")->with("companies", $companies);
+        return view("client.companies.index")->with("companies", $companies);
     }
 
     /**
@@ -32,7 +32,7 @@ final class CompanyController extends Controller
     {
         Gate::authorize("create", Company::class);
 
-        return view("companies.create");
+        return view("client.companies.create");
     }
 
     /**
@@ -73,7 +73,7 @@ final class CompanyController extends Controller
             },
         ]);
 
-        return view("companies.show")->with("company", $company);
+        return view("client.companies.show")->with("company", $company);
     }
 
     /**
@@ -91,7 +91,7 @@ final class CompanyController extends Controller
 
         Gate::authorize("update", $company);
 
-        return view("companies.edit")->with([
+        return view("client.companies.edit")->with([
             "company" => $company,
         ]);
     }
@@ -116,7 +116,7 @@ final class CompanyController extends Controller
     {
         Gate::authorize("delete", $company);
 
-        return view("companies.delete")->with("company", $company);
+        return view("client.companies.delete")->with("company", $company);
     }
 
     /**

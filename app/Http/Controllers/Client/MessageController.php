@@ -24,7 +24,7 @@ final class MessageController extends Controller
 
         $messages = Message::orderBy("name")->paginate(3);
 
-        return view("messages.index")->with("messages", $messages);
+        return view("client.messages.index")->with("messages", $messages);
     }
 
     /**
@@ -45,7 +45,7 @@ final class MessageController extends Controller
                 return [$user->id => "{$user->first_name} {$user->last_name}"];
             });
 
-        return view("messages.create")->with([
+        return view("client.messages.create")->with([
             "topics" => $topics,
             "contacts" => $contacts,
         ]);
@@ -91,7 +91,7 @@ final class MessageController extends Controller
 
         $message->load("topic");
 
-        return view("messages.show")->with("message", $message);
+        return view("client.messages.show")->with("message", $message);
     }
 
     /**
@@ -120,7 +120,7 @@ final class MessageController extends Controller
                 return [$user->id => "{$user->first_name} {$user->last_name}"];
             });
 
-        return view("messages.edit")->with([
+        return view("client.messages.edit")->with([
             "message" => $message,
             "topics" => $topics,
             "contacts" => $contacts,
@@ -147,7 +147,7 @@ final class MessageController extends Controller
     {
         Gate::authorize("delete", $message);
 
-        return view("messages.delete")->with("message", $message);
+        return view("client.messages.delete")->with("message", $message);
     }
 
     /**

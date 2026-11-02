@@ -28,7 +28,7 @@ final class ContactController extends Controller
             ->paginate(3);
 
         // Return the index view with the contacts from the query
-        return view("contacts.index")->with("contacts", $contacts);
+        return view("client.contacts.index")->with("contacts", $contacts);
     }
 
     /**
@@ -41,7 +41,7 @@ final class ContactController extends Controller
         // Get all the companies to fill the company dropdown in the view
         $companies = Company::pluck("name", "id");
 
-        return view("contacts.create")->with("companies", $companies);
+        return view("client.contacts.create")->with("companies", $companies);
     }
 
     /**
@@ -87,7 +87,7 @@ final class ContactController extends Controller
         $contact->load("company");
 
         // Return the show view with the contact from the query
-        return view("contacts.show", compact("contact"));
+        return view("client.contacts.show", compact("contact"));
     }
 
     /**
@@ -112,7 +112,7 @@ final class ContactController extends Controller
         $companies = Company::pluck("name", "id");
 
         // Return the edit view with the contact and companies from the query
-        return view("contacts.edit")->with([
+        return view("client.contacts.edit")->with([
             "contact" => $contact,
             "companies" => $companies,
         ]);
