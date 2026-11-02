@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Company;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,9 +18,20 @@ class CompanyFactory extends Factory
      */
     public function definition(): array
     {
+        // Get a random user's id to assign the company to
+        $randomUserId = User::inRandomOrder()->first()?->id;
+
         return [
+            "user_id" => $randomUserId ?? User::factory(),
             "name" => fake()->company(),
-            "city" => fake()->randomElement(["Perth", "Adelaide", "Brisbane", "Melbourne", "Sydney", "Hobart"]),
+            "city" => fake()->randomElement([
+                "Perth",
+                "Adelaide",
+                "Brisbane",
+                "Melbourne",
+                "Sydney",
+                "Hobart",
+            ]),
         ];
     }
 }

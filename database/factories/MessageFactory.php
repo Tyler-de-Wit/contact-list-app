@@ -22,6 +22,9 @@ final class MessageFactory extends Factory
      */
     public function definition(): array
     {
+        // Get a random user's id to assign the company to
+        $randomUserId = User::inRandomOrder()->first()?->id;
+
         // Get a random topic's id to assign the message to
         $randomTopicId = Topic::inRandomOrder()->first()?->id;
 
@@ -32,6 +35,7 @@ final class MessageFactory extends Factory
         $randomUserEmail = User::inRandomOrder()->first()?->email;
 
         return [
+            "user_id" => $randomUserId ?? User::factory(),
             "topic_id" => $randomTopicId ?? Topic::factory(),
             "contact_id" => $randomContactId ?? Contact::factory(),
             "name" => fake()->word(),
