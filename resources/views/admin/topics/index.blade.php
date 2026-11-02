@@ -1,20 +1,14 @@
 <x-admin-layout>
-
-    {{-- Header indicating the area of administration --}}
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-white leading-tight">
-            {{ __('Topics Admin') }}
-        </h2>
+        <h2 class="font-semibold text-xl text-white leading-tight">{{ __('Topics Admin') }}</h2>
     </x-slot>
 
-    {{-- Main body section showing the table of topics --}}
     <section class="py-4 mx-8 space-y-4 ">
         <header class="flex justify-between">
-            <h3 class="text-2xl font-bold text-zinc-700">
-                Topics
-            </h3>
-
-            <x-primary-link-button href="{{ route('admin.topics.create') }}">Add Topic</x-primary-link-button>
+            <h3 class="text-2xl font-bold text-zinc-700">Topics</h3>
+            @can("create", \App\Models\Topic::class)
+                <x-primary-link-button href="{{ route('admin.topics.create') }}">Add Topic</x-primary-link-button>
+            @endcan
         </header>
 
         <div class="overflow-x-auto rounded border border-gray-300 shadow-sm">
@@ -29,8 +23,6 @@
                 </thead>
                 <tbody class="bg-white *:hover:bg-gray-50">
 
-                {{-- {{dd($topics)}} --}}
-
                 @if($topics->isEmpty())
                     <tr class="*:text-gray-900 *:first:font-medium">
                         <td class="px-3 py-2 whitespace-nowrap">No topics available</td>
@@ -42,24 +34,28 @@
                             <td class="px-3 py-2 whitespace-nowrap">{{ $topic->name }}</td>
                             <td class="px-3 py-2 whitespace-nowrap w-full">{{ $topic->description }}</td>
                             <td class="px-3 py-2 whitespace-nowrap flex gap-2 shrink">
-                                <x-primary-link-button href="{{ route('admin.topics.show', $topic) }}"
-                                                    class="hover:bg-green-800!">
-                                    <i class="fa-solid fa-eye"></i>
-                                    <span class="sr-only">Show</span>
-                                </x-primary-link-button>
-                                <x-primary-link-button href="{{ route('admin.topics.edit', $topic) }}"
-                                                    class="hover:bg-amber-800!">
-                                    <i class="fa-solid fa-edit"></i>
-                                    <span class="sr-only">Edit</span>
-                                </x-primary-link-button>
-                                <form action="{{ route('admin.topics.destroy', $topic) }}" method="post">
-                                    @csrf
-                                    @method('delete')
-                                    <x-secondary-button class="hover:bg-red-800! hover:text-white!" type="submit">
-                                        <i class="fa-solid fa-trash"></i>
-                                        <span class="sr-only">Delete</span>
-                                    </x-secondary-button>
-                                </form>
+                                @can("view", $topic)
+                                    <x-primary-link-button href="{{ route('admin.topics.show', $topic) }}" class="hover:bg-green-800!">
+                                        <i class="fa-solid fa-eye"></i>
+                                        <span class="sr-only">Show</span>
+                                    </x-primary-link-button>
+                                @endcan
+                                @can("update", $topic)
+                                    <x-primary-link-button href="{{ route('admin.topics.edit', $topic) }}" class="hover:bg-amber-800!">
+                                        <i class="fa-solid fa-edit"></i>
+                                        <span class="sr-only">Edit</span>
+                                    </x-primary-link-button>
+                                @endcan
+                                @can("delete", $topic)
+                                    <form action="{{ route('admin.topics.destroy', $topic) }}" method="post">
+                                        @csrf
+                                        @method('delete')
+                                        <x-secondary-button class="hover:bg-red-800! hover:text-white!" type="submit">
+                                            <i class="fa-solid fa-trash"></i>
+                                            <span class="sr-only">Delete</span>
+                                        </x-secondary-button>
+                                    </form>
+                                @endcan
                             </td>
                         </tr>
                     @endforeach
@@ -68,14 +64,10 @@
                 </tbody>
                 <tfoot>
                 <tr>
-                    <td colspan="4" class="px-3 py-2 whitespace-nowrap">
-                        {{ $topics->links() }}
-                    </td>
+                    <td colspan="4" class="px-3 py-2 whitespace-nowrap">{{ $topics->links() }}</td>
                 </tr>
                 </tfoot>
             </table>
-
         </div>
     </section>
-
 </x-admin-layout>
