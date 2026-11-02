@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('contacts', function (Blueprint $table): void {
-            $table->foreignUlid('companies_id')->index()->constrained();
+            $table->foreignUlid('companies_id')->index()->constrained()->cascadeOnDelete();
         });
     }
 };
