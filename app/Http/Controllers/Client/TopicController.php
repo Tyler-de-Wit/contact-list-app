@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
-use App\Http\Request\Client\StoreTopicRequest;
+use App\Http\Requests\Client\StoreTopicRequest;
 use App\Http\Requests\Client\UpdateTopicRequest;
 use App\Models\Topic;
 use Illuminate\Http\Request;
