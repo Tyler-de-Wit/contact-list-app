@@ -9,6 +9,7 @@ use App\Http\Requests\Admin\StoreContactRequest;
 use App\Http\Requests\Admin\UpdateContactRequest;
 use App\Models\Company;
 use App\Models\Contact;
+use Illuminate\Support\Facades\Gate;
 
 final class ContactController extends Controller
 {
@@ -17,6 +18,8 @@ final class ContactController extends Controller
      */
     public function index()
     {
+        Gate::authorize("viewAny", Contact::class);
+
         // Eager load and paginate all the contacts from the database
         // that aren't archived and that also belong to the current user
         $contacts = Contact::active()
@@ -33,6 +36,8 @@ final class ContactController extends Controller
      */
     public function create()
     {
+        Gate::authorize("create", Contact::class);
+
         // Get all the companies to fill the company dropdown in the view
         $companies = Company::pluck("name", "id");
 
@@ -44,6 +49,8 @@ final class ContactController extends Controller
      */
     public function store(StoreContactRequest $request)
     {
+        Gate::authorize("create", Contact::class);
+
         // Validate the request
         $validated = $request->validated();
 
@@ -68,6 +75,8 @@ final class ContactController extends Controller
      */
     public function show(Contact $contact)
     {
+        Gate::authorize("view", $contact);
+
         // Query database for current contact and return 404
         // if it is archived or doesn't belong to the current user
         $contact = Contact::active()
@@ -89,6 +98,7 @@ final class ContactController extends Controller
         // Query database for current contact and return 404
         // if it is archived or doesn't belong to the current user
         $contact = Contact::active()->forCurrentUser()->find($id);
+        Gate::authorize("update", $contact);
 
         // Redirect to index route if contact isn't found
         if (!$contact) {
@@ -112,6 +122,8 @@ final class ContactController extends Controller
      */
     public function update(UpdateContactRequest $request, Contact $contact)
     {
+        Gate::authorize("update", $contact);
+
         // Query database for current contact and return 404
         // if it is archived or doesn't belong to the current user
         $contact = Contact::active()
@@ -136,6 +148,7 @@ final class ContactController extends Controller
         // Query database for current contact and return 404
         // if it is archived or doesn't belong to the current user
         $contact = Contact::active()->forCurrentUser()->find($id);
+        Gate::authorize("delete", $contact);
 
         // Redirect to index route if contact isn't found
         if (!$contact) {

@@ -9,6 +9,7 @@ use App\Http\Requests\Admin\StoreCompanyRequest;
 use App\Http\Requests\Admin\UpdateCompanyRequest;
 use App\Models\Company;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 final class CompanyController extends Controller
 {
@@ -17,6 +18,8 @@ final class CompanyController extends Controller
      */
     public function index()
     {
+        Gate::authorize("viewAny", Company::class);
+
         $companies = Company::orderBy("name")->paginate(3);
 
         return view("admin.companies.index")->with("companies", $companies);
@@ -27,6 +30,8 @@ final class CompanyController extends Controller
      */
     public function create()
     {
+        Gate::authorize("create", Company::class);
+
         return view("admin.companies.create");
     }
 
@@ -35,6 +40,8 @@ final class CompanyController extends Controller
      */
     public function store(StoreCompanyRequest $request)
     {
+        Gate::authorize("create", Company::class);
+
         $validated = $request->validated();
 
         Company::create($validated);
@@ -50,6 +57,8 @@ final class CompanyController extends Controller
      */
     public function show(Company $company)
     {
+        Gate::authorize("view", $company);
+
         $company->load(["contacts" => function ($query) {
             $query->active()->forCurrentUser();
         }]);
@@ -63,6 +72,7 @@ final class CompanyController extends Controller
     public function edit(string $id)
     {
         $company = Company::find($id);
+        Gate::authorize("update", $company);
 
         if (!$company) {
             return redirect()
@@ -80,6 +90,8 @@ final class CompanyController extends Controller
      */
     public function update(UpdateCompanyRequest $request, Company $company)
     {
+        Gate::authorize("update", $company);
+
         $validated = $request->validated();
         $company->update($validated);
 
@@ -91,6 +103,8 @@ final class CompanyController extends Controller
      */
     public function delete(Company $company)
     {
+        Gate::authorize("delete", $company);
+
         return view("admin.companies.delete")->with("company", $company);
     }
 
@@ -100,6 +114,7 @@ final class CompanyController extends Controller
     public function destroy(Request $request, string $id)
     {
         $company = Company::find($id);
+        Gate::authorize("delete", $company);
 
         // Check if company exists
         if (!$company) {

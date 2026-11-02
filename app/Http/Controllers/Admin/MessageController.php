@@ -11,6 +11,7 @@ use App\Models\Contact;
 use App\Models\Message;
 use App\Models\Topic;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 final class MessageController extends Controller
 {
@@ -19,6 +20,8 @@ final class MessageController extends Controller
      */
     public function index()
     {
+        Gate::authorize("viewAny", Message::class);
+
         $messages = Message::orderBy("name")->paginate(3);
 
         return view("admin.messages.index")->with("messages", $messages);
@@ -29,6 +32,8 @@ final class MessageController extends Controller
      */
     public function create()
     {
+        Gate::authorize("create", Message::class);
+
         // Get all the topics to fill the topic dropdown in the view
         $topics = Topic::pluck("name", "id");
 
@@ -51,6 +56,8 @@ final class MessageController extends Controller
      */
     public function store(StoreMessageRequest $request)
     {
+        Gate::authorize("create", Message::class);
+
         $validated = $request->validated();
 
         Message::create($validated);
@@ -66,6 +73,8 @@ final class MessageController extends Controller
      */
     public function show(Message $message)
     {
+        Gate::authorize("view", $message);
+
         $message->load(["contact" => function ($query) {
             $query->active()->forCurrentUser();
         }]);
@@ -81,6 +90,7 @@ final class MessageController extends Controller
     public function edit(string $id)
     {
         $message = Message::find($id);
+        Gate::authorize("update", $message);
 
         if (!$message) {
             return redirect()
@@ -111,6 +121,8 @@ final class MessageController extends Controller
      */
     public function update(UpdateMessageRequest $request, Message $message)
     {
+        Gate::authorize("update", $message);
+
         $validated = $request->validated();
         $message->update($validated);
 
@@ -122,6 +134,8 @@ final class MessageController extends Controller
      */
     public function delete(Message $message)
     {
+        Gate::authorize("delete", $message);
+
         return view("admin.messages.delete")->with("message", $message);
     }
 
@@ -131,6 +145,7 @@ final class MessageController extends Controller
     public function destroy(Request $request, string $id)
     {
         $message = Message::find($id);
+        Gate::authorize("delete", $message);
 
         // Check if message exists
         if (!$message) {
