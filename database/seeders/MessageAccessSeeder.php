@@ -49,7 +49,7 @@ final class MessageAccessSeeder extends Seeder
         ];
 
         foreach ($roles as $name => $grants) {
-            Role::findOrCreate($name, "web")->syncPermissions($grants);
+            Role::findOrCreate($name, "web")->givePermissionTo($grants);
         }
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();
