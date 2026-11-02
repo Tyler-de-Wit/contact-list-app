@@ -68,4 +68,12 @@ final class Message extends Model
     {
         return $this->belongsTo(Topic::class);
     }
+
+    /**
+     * Get the user that owns this message.
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 }
