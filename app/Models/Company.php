@@ -21,7 +21,7 @@ final class Company extends Model
      *
      * @var list<string>
      */
-    protected $fillable = ["name", "city"];
+    protected $fillable = ["user_id", "name", "city"];
 
     /**
      * Get the contacts for the company.

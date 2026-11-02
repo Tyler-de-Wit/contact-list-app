@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
-#[Fillable(["name", "description", "available"])]
+#[Fillable(["user_id", "name", "description", "available"])]
 final class Topic extends Model
 {
     /** @use HasFactory<TopicFactory> */
