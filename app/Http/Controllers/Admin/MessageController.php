@@ -60,6 +60,14 @@ final class MessageController extends Controller
 
         $validated = $request->validated();
 
+        // Get the current authenticated user to add to the request
+        $data = [
+            "user_id" => $request->user()->id(),
+        ];
+
+        // Add the user and archived data to the request
+        $validated = array_merge($validated, $data);
+
         Message::create($validated);
 
         return redirect(route("admin.messages.index"))->with(
@@ -75,9 +83,11 @@ final class MessageController extends Controller
     {
         Gate::authorize("view", $message);
 
-        $message->load(["contact" => function ($query) {
-            $query->active()->forCurrentUser();
-        }]);
+        $message->load([
+            "contact" => function ($query) {
+                $query->active()->forCurrentUser();
+            },
+        ]);
 
         $message->load("topic");
 

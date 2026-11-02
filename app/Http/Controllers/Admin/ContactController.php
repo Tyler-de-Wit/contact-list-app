@@ -56,7 +56,7 @@ final class ContactController extends Controller
 
         // Get the current authenticated user and the default archived status
         $data = [
-            "user_id" => auth()->id(),
+            "user_id" => $request->user()->id(),
             "archived" => 0,
         ];
 

@@ -44,6 +44,14 @@ final class TopicController extends Controller
 
         $validated = $request->validated();
 
+        // Get the current authenticated user to add to the request
+        $data = [
+            "user_id" => $request->user()->id(),
+        ];
+
+        // Add the user and archived data to the request
+        $validated = array_merge($validated, $data);
+
         Topic::create($validated);
 
         return redirect(route("admin.topics.index"))->with(

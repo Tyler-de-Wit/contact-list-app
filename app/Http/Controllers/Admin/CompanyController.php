@@ -44,6 +44,14 @@ final class CompanyController extends Controller
 
         $validated = $request->validated();
 
+        // Get the current authenticated user to add to the request
+        $data = [
+            "user_id" => $request->user()->id(),
+        ];
+
+        // Add the user and archived data to the request
+        $validated = array_merge($validated, $data);
+
         Company::create($validated);
 
         return redirect(route("admin.companies.index"))->with(
@@ -59,9 +67,11 @@ final class CompanyController extends Controller
     {
         Gate::authorize("view", $company);
 
-        $company->load(["contacts" => function ($query) {
-            $query->active()->forCurrentUser();
-        }]);
+        $company->load([
+            "contacts" => function ($query) {
+                $query->active()->forCurrentUser();
+            },
+        ]);
 
         return view("admin.companies.show")->with("company", $company);
     }
