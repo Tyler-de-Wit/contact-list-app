@@ -1,0 +1,75 @@
+<x-admin-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-white leading-tight">{{ __('Companies') }}</h2>
+    </x-slot>
+
+    <section class="py-4 mx-8 space-y-4 ">
+        <header class="flex justify-between">
+            <h3 class="text-2xl font-bold text-zinc-700">Companies</h3>
+            @can("create", \App\Models\Company::class)
+                <x-primary-link-button href="{{ route('companies.create') }}">Add Company</x-primary-link-button>
+            @endcan
+        </header>
+
+        <div class="overflow-x-auto rounded border border-gray-300 shadow-sm">
+            <table class="min-w-full divide-y-2 divide-gray-200 bg-white">
+                <thead class="ltr:text-left rtl:text-right bg-gray-700 dark:bg-gray-800">
+                <tr class="*:font-medium  text-gray-200 dark:text-gray-300 ">
+                    <th class="px-3 py-2 whitespace-nowrap">#</th>
+                    <th class="px-3 py-2 whitespace-nowrap">Name</th>
+                    <th class="px-3 py-2 whitespace-nowrap">City</th>
+                    <th class="px-3 py-2 whitespace-nowrap">Actions</th>
+                </tr>
+                </thead>
+                <tbody class="bg-white *:hover:bg-gray-50">
+
+                @if($companies->isEmpty())
+                    <tr class="*:text-gray-900 *:first:font-medium">
+                        <td class="px-3 py-2 whitespace-nowrap">No companies available</td>
+                    </tr>
+                @else
+                    @foreach($companies as $company)
+                        <tr class="*:text-gray-900 *:first:font-medium">
+                            <td class="px-3 py-2 whitespace-nowrap">{{ $loop->index+1 }}</td>
+                            <td class="px-3 py-2 whitespace-nowrap">{{ $company->name }}</td>
+                            <td class="px-3 py-2 whitespace-nowrap w-full">{{ $company->city }}</td>
+                            <td class="px-3 py-2 whitespace-nowrap flex gap-2 shrink">
+                                @can("view", $company)
+                                    <x-primary-link-button href="{{ route('companies.show', $company) }}" class="hover:bg-green-800!">
+                                        <i class="fa-solid fa-eye"></i>
+                                        <span class="sr-only">Show</span>
+                                    </x-primary-link-button>
+                                @endcan
+                                @can("update", $company)
+                                    <x-primary-link-button href="{{ route('companies.edit', $company) }}" class="hover:bg-amber-800!">
+                                        <i class="fa-solid fa-edit"></i>
+                                        <span class="sr-only">Edit</span>
+                                    </x-primary-link-button>
+                                @endcan
+                                @can("delete", $company)
+                                    <form action="{{ route('companies.destroy', $company) }}" method="post">
+                                        @csrf
+                                        @method('delete')
+                                        <x-secondary-button class="hover:bg-red-800! hover:text-white!" type="submit">
+                                            <i class="fa-solid fa-trash"></i>
+                                            <span class="sr-only">Delete</span>
+                                        </x-secondary-button>
+                                    </form>
+                                @endcan
+                            </td>
+                        </tr>
+                    @endforeach
+                @endif
+
+                </tbody>
+                <tfoot>
+                <tr>
+                    <td colspan="4" class="px-3 py-2 whitespace-nowrap">
+                        {{ $companies->links() }}
+                    </td>
+                </tr>
+                </tfoot>
+            </table>
+        </div>
+    </section>
+</x-admin-layout>
