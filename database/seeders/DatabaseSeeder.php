@@ -19,6 +19,8 @@ final class DatabaseSeeder extends Seeder
         $this->call([
             // Resource roles and permissions
             TopicAccessSeeder::class,
+            CompanyAccessSeeder::class,
+            ContactAccessSeeder::class,
             MessageAccessSeeder::class,
 
             // Resources
