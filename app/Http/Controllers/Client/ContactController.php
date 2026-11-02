@@ -98,7 +98,6 @@ final class ContactController extends Controller
         // Query database for current contact and return 404
         // if it is archived or doesn't belong to the current user
         $contact = Contact::active()->forCurrentUser()->find($id);
-        Gate::authorize("update", $contact);
 
         // Redirect to index route if contact isn't found
         if (!$contact) {
@@ -106,6 +105,8 @@ final class ContactController extends Controller
                 ->route("contacts.index")
                 ->with("error", "Contact not found.");
         }
+
+        Gate::authorize("update", $contact);
 
         // Get all the companies to fill the company dropdown in the view
         $companies = Company::pluck("name", "id");

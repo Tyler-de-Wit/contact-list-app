@@ -75,13 +75,14 @@ final class TopicController extends Controller
     public function edit(string $id)
     {
         $topic = Topic::find($id);
-        Gate::authorize("update", $topic);
 
         if (!$topic) {
             return redirect()
                 ->route("topics.index")
                 ->with("error", "Topic not found.");
         }
+
+        Gate::authorize("update", $topic);
 
         return view("topics.edit")->with("topic", $topic)->with("messages");
     }

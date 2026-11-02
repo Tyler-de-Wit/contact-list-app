@@ -100,13 +100,14 @@ final class MessageController extends Controller
     public function edit(string $id)
     {
         $message = Message::find($id);
-        Gate::authorize("update", $message);
 
         if (!$message) {
             return redirect()
                 ->route("admin.messages.index")
                 ->with("error", "Message not found.");
         }
+
+        Gate::authorize("update", $message);
 
         // Get all the topics to fill the topic dropdown in the view
         $topics = Topic::pluck("name", "id");

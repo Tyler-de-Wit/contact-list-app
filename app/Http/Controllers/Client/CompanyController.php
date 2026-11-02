@@ -82,13 +82,14 @@ final class CompanyController extends Controller
     public function edit(string $id)
     {
         $company = Company::find($id);
-        Gate::authorize("update", $company);
 
         if (!$company) {
             return redirect()
                 ->route("companies.index")
                 ->with("error", "Company not found.");
         }
+
+        Gate::authorize("update", $company);
 
         return view("companies.edit")->with([
             "company" => $company,
