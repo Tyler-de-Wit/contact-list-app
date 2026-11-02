@@ -46,7 +46,7 @@ final class CompanyController extends Controller
 
         // Get the current authenticated user to add to the request
         $data = [
-            "user_id" => $request->user()->id(),
+            "user_id" => auth()->id(),
         ];
 
         // Add the user and archived data to the request
