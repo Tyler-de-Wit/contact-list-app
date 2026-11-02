@@ -1,8 +1,6 @@
 <x-admin-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-white leading-tight">
-            {{ __('Topics Admin') }}
-        </h2>
+        <h2 class="font-semibold text-xl text-white leading-tight">{{ __('Topics Admin') }}</h2>
     </x-slot>
 
     <section class="py-4 mx-8 space-y-4 ">
