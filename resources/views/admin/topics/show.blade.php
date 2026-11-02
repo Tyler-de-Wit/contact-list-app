@@ -34,18 +34,20 @@
                 <p class="text-gray-700">{{ $topic->created_at }}</p>
             </div>
 
-            <hr class="border-t border-gray-300">
-            <ul>
-                <p class="font-bold">Messages:</p>
-                @foreach ($topic->messages as $message)
-                    <li class="text-gray-700 my-2">
-                        <a href="{{ route("admin.messages.show", ["message" => $message->id]) }}" class="relative text-blue-600 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-bottom-right after:scale-x-0 after:bg-blue-600 after:transition-transform after:duration-300 hover:after:origin-bottom-left hover:after:scale-x-100">
-                            {{ $message->name }}
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
-            </dl>
+            @can("view", $topic->messages)
+                <hr class="border-t border-gray-300">
+                <ul>
+                    <p class="font-bold">Messages:</p>
+                    @foreach ($topic->messages as $message)
+                        <li class="text-gray-700 my-2">
+                            <a href="{{ route("admin.messages.show", ["message" => $message->id]) }}" class="relative text-blue-600 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-bottom-right after:scale-x-0 after:bg-blue-600 after:transition-transform after:duration-300 hover:after:origin-bottom-left hover:after:scale-x-100">
+                                {{ $message->name }}
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+                </dl>
+            @endcan
 
             <footer class="mt-2 gap-2 flex justify-end content-between">
                 <x-primary-link-button href="{{ route('admin.topics.index') }}" class="hover:bg-green-800!">
