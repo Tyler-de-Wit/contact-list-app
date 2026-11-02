@@ -17,7 +17,11 @@ final class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
+            // Resource roles and permissions
             TopicAccessSeeder::class,
+            MessageAccessSeeder::class,
+
+            // Resources
             UserSeeder::class,
             TopicSeeder::class,
             CompanySeeder::class,
