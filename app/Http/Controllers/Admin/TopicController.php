@@ -113,7 +113,6 @@ final class TopicController extends Controller
     public function destroy(Request $request, string $id)
     {
         $topic = Topic::find($id);
-        Gate::authorize("delete", $topic);
 
         // Check if topic exists
         if (!$topic) {
@@ -121,6 +120,8 @@ final class TopicController extends Controller
                 ->route("admin.topics.index")
                 ->with("error", "Topic not found.");
         }
+
+        Gate::authorize("delete", $topic);
 
         // Require confirmation before deleting topic
         if ($request->input("confirmation_name") !== $topic->name) {

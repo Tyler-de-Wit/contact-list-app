@@ -54,10 +54,7 @@ final class TopicController extends Controller
 
         Topic::create($validated);
 
-        return redirect(route("topics.index"))->with(
-            "status",
-            "Topic Created",
-        );
+        return redirect(route("topics.index"))->with("status", "Topic Created");
     }
 
     /**
@@ -86,9 +83,7 @@ final class TopicController extends Controller
                 ->with("error", "Topic not found.");
         }
 
-        return view("topics.edit")
-            ->with("topic", $topic)
-            ->with("messages");
+        return view("topics.edit")->with("topic", $topic)->with("messages");
     }
 
     /**
@@ -101,10 +96,7 @@ final class TopicController extends Controller
         $validated = $request->validated();
         $topic->update($validated);
 
-        return redirect(route("topics.index"))->with(
-            "message",
-            "updated",
-        );
+        return redirect(route("topics.index"))->with("message", "updated");
     }
 
     /**
@@ -113,7 +105,6 @@ final class TopicController extends Controller
     public function destroy(Request $request, string $id)
     {
         $topic = Topic::find($id);
-        Gate::authorize("delete", $topic);
 
         // Check if topic exists
         if (!$topic) {
@@ -121,6 +112,8 @@ final class TopicController extends Controller
                 ->route("topics.index")
                 ->with("error", "Topic not found.");
         }
+
+        Gate::authorize("delete", $topic);
 
         // Require confirmation before deleting topic
         if ($request->input("confirmation_name") !== $topic->name) {
@@ -131,10 +124,7 @@ final class TopicController extends Controller
 
         $topic->delete();
 
-        return redirect(route("topics.index"))->with(
-            "message",
-            "deleted",
-        );
+        return redirect(route("topics.index"))->with("message", "deleted");
     }
 
     /**
@@ -144,8 +134,6 @@ final class TopicController extends Controller
     {
         Gate::authorize("delete", $topic);
 
-        return view("topics.delete")
-            ->with("topic", $topic)
-            ->with("messages");
+        return view("topics.delete")->with("topic", $topic)->with("messages");
     }
 }

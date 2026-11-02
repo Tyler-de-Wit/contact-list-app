@@ -155,7 +155,6 @@ final class MessageController extends Controller
     public function destroy(Request $request, string $id)
     {
         $message = Message::find($id);
-        Gate::authorize("delete", $message);
 
         // Check if message exists
         if (!$message) {
@@ -163,6 +162,8 @@ final class MessageController extends Controller
                 ->route("admin.messages.index")
                 ->with("error", "Message not found.");
         }
+
+        Gate::authorize("delete", $message);
 
         // Require confirmation before deleting topic
         if ($request->input("confirmation_name") !== $message->name) {

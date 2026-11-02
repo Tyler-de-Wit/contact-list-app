@@ -148,7 +148,6 @@ final class ContactController extends Controller
         // Query database for current contact and return 404
         // if it is archived or doesn't belong to the current user
         $contact = Contact::active()->forCurrentUser()->find($id);
-        Gate::authorize("delete", $contact);
 
         // Redirect to index route if contact isn't found
         if (!$contact) {
@@ -156,6 +155,8 @@ final class ContactController extends Controller
                 ->route("contacts.index")
                 ->with("error", "Contact not found.");
         }
+
+        Gate::authorize("delete", $contact);
 
         // Update archived field to true in the database
         $contact->archive();

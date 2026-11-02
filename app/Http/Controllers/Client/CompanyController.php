@@ -124,7 +124,6 @@ final class CompanyController extends Controller
     public function destroy(Request $request, string $id)
     {
         $company = Company::find($id);
-        Gate::authorize("delete", $company);
 
         // Check if company exists
         if (!$company) {
@@ -132,6 +131,8 @@ final class CompanyController extends Controller
                 ->route("companies.index")
                 ->with("error", "Company not found.");
         }
+
+        Gate::authorize("delete", $company);
 
         // Require confirmation before deleting company
         if ($request->input("confirmation_name") !== $company->name) {
