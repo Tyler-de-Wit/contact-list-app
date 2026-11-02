@@ -18,7 +18,10 @@ final class UserSeeder extends Seeder
             [
                 "id" => 99,
                 "name" => "Super Admin",
-                "email" => env("SEEDER_SUPERADMIN_EMAIL", "supervisor@example.com"),
+                "email" => env(
+                    "SEEDER_SUPERADMIN_EMAIL",
+                    "supervisor@example.com",
+                ),
                 "password" => env("SEEDER_SUPERADMIN_PASSWORD", "Password1"),
                 "email_verified_at" => now(),
                 "roles" => ["super-user", "admin"],
@@ -92,9 +95,11 @@ final class UserSeeder extends Seeder
             // Create or update the seed users in the database
             $user = User::updateOrCreate(["id" => $newUser["id"]], $newUser);
 
-            // Uncomment this line when using Spatie Permissions
-            // $user->assignRole($roles);
-            // $user->assignPermissions($permissions);
+            $user->syncRoles(
+                array_values(
+                    array_intersect($roles, ["client", "staff", "admin"]),
+                ),
+            );
         }
     }
 }
