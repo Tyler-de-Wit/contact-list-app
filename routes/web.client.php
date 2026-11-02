@@ -23,30 +23,16 @@ Route::middleware("auth")->group(function (): void {
     Route::delete("/profile", [ProfileController::class, "destroy"])->name(
         "profile.destroy",
     );
-    Route::get("/topics", [TopicController::class, "index"])->name(
-        "topics.index",
-    );
-    Route::get("/topics/create", [TopicController::class, "create"])->name(
-        "topics.create",
-    );
-    Route::post("/topics", [TopicController::class, "store"])->name(
-        "topics.store",
-    );
-    Route::get("/topics/{topic}", [TopicController::class, "show"])->name(
-        "topics.show",
-    );
-    Route::get("/topics/{topic}/edit", [TopicController::class, "edit"])->name(
-        "topics.edit",
-    );
-    Route::put("/topics/{topic}", [TopicController::class, "update"])->name(
-        "topics.update",
-    );
-    Route::get("/topics/{topic}/delete", [
-        TopicController::class,
-        "delete",
-    ])->name("topics.delete-confirm");
 
-    Route::delete("/topics/{topic}", [TopicController::class, "destroy"])->name(
-        "topics.destroy",
-    );
+    //------------ Topics ------------//
+    // Route Names: topics.*
+    Route::get("/topics/{topic}/delete", [TopicController::class, "delete"])
+        ->name("topics.delete-confirm")
+        ->missing(function () {
+            return redirect()
+                ->route("topics.index")
+                ->with("error", "Topic not found.");
+        });
+
+    Route::resource("topics", TopicController::class);
 });
