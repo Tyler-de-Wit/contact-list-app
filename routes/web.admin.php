@@ -16,7 +16,9 @@ Route::middleware(["auth", "verified", "role:admin"])
     ->name("admin.")
     ->group(function (): void {
         //------------ Admin ------------//
-        Route::get("/", [AdminController::class, "index"])->name("index");
+        Route::get("/", [AdminController::class, "dashboard"])->name(
+            "dashboard",
+        );
 
         //------------ Topics ------------//
         // URL base: http://HOSTNAME/admin/topics

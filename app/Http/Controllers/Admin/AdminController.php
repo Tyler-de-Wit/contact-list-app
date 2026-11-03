@@ -16,7 +16,7 @@ final class AdminController extends Controller
      *
      * @return View
      */
-    public function index()
+    public function dashboard()
     {
         $topic_count = Topic::count();
         $contact_count = 1;
@@ -28,7 +28,7 @@ final class AdminController extends Controller
         $user_unverified_count = 0;
         $user_count = User::count();
 
-        return view('admin.index')
+        return view('admin.dashboard')
             ->with('topic_count', $topic_count)
             ->with('contact_count', $contact_count)
             ->with('message_count', $message_count)
