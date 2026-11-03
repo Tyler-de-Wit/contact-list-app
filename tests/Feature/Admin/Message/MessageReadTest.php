@@ -4,9 +4,17 @@ declare(strict_types=1);
 
 use App\Models\Message;
 use App\Models\User;
+use Database\Seeders\MessageAccessSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
+
+beforeEach(function (): void {
+    $this->seed(MessageAccessSeeder::class);
+
+    $this->user = User::factory()->create(["email_verified_at" => now()]);
+    $this->user->assignRole("admin");
+});
 
 describe("Unauthenticated Read Action", function (): void {
     it(
@@ -41,18 +49,19 @@ describe("Authenticated Read Action", function (): void {
                 "name" => "unique name",
                 "email" => "admin@example.com",
             ]);
-        $user = User::factory()->create(["email" => "admin@example.com"]);
 
-        $response = $this->actingAs($user)->get(route("admin.messages.index"));
+        $response = $this->actingAs($this->user)->get(
+            route("admin.messages.index"),
+        );
 
         $response->assertStatus(200);
         $response->assertSee(Message::first()->name);
     });
 
     it("shows no messages message when none exist", function () {
-        $user = User::factory()->create(["email" => "admin@example.com"]);
-
-        $response = $this->actingAs($user)->get(route("admin.messages.index"));
+        $response = $this->actingAs($this->user)->get(
+            route("admin.messages.index"),
+        );
 
         $response->assertStatus(200);
         $response->assertSee("No messages available");
@@ -63,9 +72,8 @@ describe("Authenticated Read Action", function (): void {
             "name" => "unique name",
             "email" => "admin@example.com",
         ]);
-        $user = User::factory()->create(["email" => "admin@example.com"]);
 
-        $response = $this->actingAs($user)->get(
+        $response = $this->actingAs($this->user)->get(
             route("admin.messages.show", $message->id),
         );
 
@@ -74,9 +82,7 @@ describe("Authenticated Read Action", function (): void {
     });
 
     it("shows 404 when message does not exist", function () {
-        $user = User::factory()->create(["email" => "admin@example.com"]);
-
-        $response = $this->actingAs($user)->get(
+        $response = $this->actingAs($this->user)->get(
             route("admin.messages.show", 0),
         );
 

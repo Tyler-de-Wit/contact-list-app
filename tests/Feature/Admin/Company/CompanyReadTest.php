@@ -4,9 +4,17 @@ declare(strict_types=1);
 
 use App\Models\Company;
 use App\Models\User;
+use Database\Seeders\CompanyAccessSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
+
+beforeEach(function (): void {
+    $this->seed(CompanyAccessSeeder::class);
+
+    $this->user = User::factory()->create(["email_verified_at" => now()]);
+    $this->user->assignRole("admin");
+});
 
 describe("Unauthenticated Read Action", function (): void {
     it(
@@ -33,18 +41,19 @@ describe("Unauthenticated Read Action", function (): void {
 describe("Authenticated Read Action", function (): void {
     it("shows companies when seeded", function () {
         Company::factory()->count(3)->create();
-        $user = User::factory()->create(["email" => "admin@example.com"]);
 
-        $response = $this->actingAs($user)->get(route("admin.companies.index"));
+        $response = $this->actingAs($this->user)->get(
+            route("admin.companies.index"),
+        );
 
         $response->assertStatus(200);
         $response->assertSee(Company::first()->name);
     });
 
     it("shows no companies message when none exist", function () {
-        $user = User::factory()->create(["email" => "admin@example.com"]);
-
-        $response = $this->actingAs($user)->get(route("admin.companies.index"));
+        $response = $this->actingAs($this->user)->get(
+            route("admin.companies.index"),
+        );
 
         $response->assertStatus(200);
         $response->assertSee("No companies available");
@@ -52,9 +61,8 @@ describe("Authenticated Read Action", function (): void {
 
     it("shows company when company exists", function () {
         $company = Company::factory()->create(["name" => "unique name"]);
-        $user = User::factory()->create(["email" => "admin@example.com"]);
 
-        $response = $this->actingAs($user)->get(
+        $response = $this->actingAs($this->user)->get(
             route("admin.companies.show", $company->id),
         );
 
@@ -63,9 +71,7 @@ describe("Authenticated Read Action", function (): void {
     });
 
     it("shows 404 when company does not exist", function () {
-        $user = User::factory()->create(["email" => "admin@example.com"]);
-
-        $response = $this->actingAs($user)->get(
+        $response = $this->actingAs($this->user)->get(
             route("admin.companies.show", 0),
         );
 

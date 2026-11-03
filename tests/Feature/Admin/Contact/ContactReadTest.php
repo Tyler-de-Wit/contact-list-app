@@ -4,9 +4,17 @@ declare(strict_types=1);
 
 use App\Models\Contact;
 use App\Models\User;
+use Database\Seeders\ContactAccessSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
+
+beforeEach(function (): void {
+    $this->seed(ContactAccessSeeder::class);
+
+    $this->user = User::factory()->create(["email_verified_at" => now()]);
+    $this->user->assignRole("admin");
+});
 
 describe("Unauthenticated Read Action", function (): void {
     it(
@@ -32,31 +40,30 @@ describe("Authenticated Read Action", function (): void {
     it("shows contacts when seeded", function () {
         Contact::factory()->count(3)->create();
 
-        $user = User::factory()->create();
-
-        $response = $this->actingAs($user)->get(route("admin.contacts.index"));
+        $response = $this->actingAs($this->user)->get(
+            route("admin.contacts.index"),
+        );
 
         $response->assertStatus(200);
         $response->assertSee(Contact::first()->name);
     });
 
     it("shows no contacts message when none exist", function () {
-        $user = User::factory()->create();
-
-        $response = $this->actingAs($user)->get(route("admin.contacts.index"));
+        $response = $this->actingAs($this->user)->get(
+            route("admin.contacts.index"),
+        );
 
         $response->assertStatus(200);
         $response->assertSee("No contacts available");
     });
 
     it("shows contact when contact exists and belongs to user", function () {
-        $user = User::factory()->create();
         $contact = Contact::factory()->create([
-            "user_id" => $user->id,
+            "user_id" => $this->user->id,
             "archived" => 0,
         ]);
 
-        $response = $this->actingAs($user)->get(
+        $response = $this->actingAs($this->user)->get(
             route("admin.contacts.show", $contact->id),
         );
 
@@ -65,9 +72,7 @@ describe("Authenticated Read Action", function (): void {
     });
 
     it("shows 404 when contact does not exist", function () {
-        $user = User::factory()->create();
-
-        $response = $this->actingAs($user)->get(
+        $response = $this->actingAs($this->user)->get(
             route("admin.contacts.show", 0),
         );
 
