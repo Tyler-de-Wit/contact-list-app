@@ -1,4 +1,4 @@
-<x-admin-layout>
+<x-client-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-white leading-tight">{{ __('Messages') }}</h2>
     </x-slot>
@@ -71,7 +71,7 @@
             </form>
         </div>
     </section>
-</x-admin-layout>
+</x-client-layout>
 
 {{-- Show the contacts dropdown if the "Contact" topic is selected --}}
 <script>

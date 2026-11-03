@@ -1,4 +1,4 @@
-<x-admin-layout>
+<x-client-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-white leading-tight">{{ __('Companies') }}</h2>
     </x-slot>
@@ -72,4 +72,4 @@
             </table>
         </div>
     </section>
-</x-admin-layout>
+</x-client-layout>
