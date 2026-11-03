@@ -23,9 +23,9 @@
                 {{ __('Dashboard') }}
             </x-side-nav-link>
 
-            <x-side-nav-link :href="route('admin.index')" :active="request()->routeIs('admin.index')">
+            <x-side-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">
                 <i class="fa-solid fa-cog group-hover:text-zinc-500 text-lg!"></i>
-                {{ __('Admin Home') }}
+                {{ __('Admin Dashboard') }}
             </x-side-nav-link>
 
             <hr class="text-zinc-300">
