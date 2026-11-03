@@ -4,9 +4,17 @@ declare(strict_types=1);
 
 use App\Models\Company;
 use App\Models\User;
+use Database\Seeders\CompanyAccessSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
+
+beforeEach(function (): void {
+    $this->seed(CompanyAccessSeeder::class);
+
+    $this->user = User::factory()->create(["email_verified_at" => now()]);
+    $this->user->assignRole("admin");
+});
 
 describe("Unauthenticated Create Action", function (): void {
     it(
@@ -30,9 +38,7 @@ describe("Unauthenticated Create Action", function (): void {
 
 describe("Authenticated Create Action", function (): void {
     it("shows add company page", function (): void {
-        $user = User::factory()->create(["email" => "admin@example.com"]);
-
-        $response = $this->actingAs($user)->get(
+        $response = $this->actingAs($this->user)->get(
             route("admin.companies.create"),
         );
 
@@ -40,9 +46,7 @@ describe("Authenticated Create Action", function (): void {
     });
 
     it("fails when company name is missing", function (): void {
-        $user = User::factory()->create(["email" => "admin@example.com"]);
-
-        $response = $this->actingAs($user)->post(
+        $response = $this->actingAs($this->user)->post(
             route("admin.companies.store"),
             [
                 "name" => "",
@@ -55,9 +59,7 @@ describe("Authenticated Create Action", function (): void {
     });
 
     it("creates company when fields are valid and unique", function (): void {
-        $user = User::factory()->create(["email" => "admin@example.com"]);
-
-        $response = $this->actingAs($user)->post(
+        $response = $this->actingAs($this->user)->post(
             route("admin.companies.store"),
             [
                 "name" => "test name",
@@ -75,9 +77,7 @@ describe("Authenticated Create Action", function (): void {
     it("fails when company already exists", function (): void {
         Company::factory()->create(["name" => "unique name"]);
 
-        $user = User::factory()->create(["email" => "admin@example.com"]);
-
-        $response = $this->actingAs($user)->post(
+        $response = $this->actingAs($this->user)->post(
             route("admin.companies.store"),
             [
                 "name" => "unique name",
