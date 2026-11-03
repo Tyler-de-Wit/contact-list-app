@@ -20,10 +20,8 @@ final class ContactController extends Controller
     {
         Gate::authorize("viewAny", Contact::class);
 
-        // Eager load and paginate all the contacts from the database
-        // that aren't archived and that also belong to the current user
+        // Eager load and paginate all the contacts from the database that aren't archived
         $contacts = Contact::active()
-            ->forCurrentUser()
             ->with(["user", "company"])
             ->paginate(3);
 
@@ -77,11 +75,8 @@ final class ContactController extends Controller
     {
         Gate::authorize("view", $contact);
 
-        // Query database for current contact and return 404
-        // if it is archived or doesn't belong to the current user
-        $contact = Contact::active()
-            ->forCurrentUser()
-            ->findOrFail($contact->id);
+        // Query database for current contact and return 404 if it is archived
+        $contact = Contact::active()->findOrFail($contact->id);
 
         // Eager load the contact and their company from the database
         $contact->load("company");
@@ -95,9 +90,8 @@ final class ContactController extends Controller
      */
     public function edit(string $id)
     {
-        // Query database for current contact and return 404
-        // if it is archived or doesn't belong to the current user
-        $contact = Contact::active()->forCurrentUser()->find($id);
+        // Query database for current contact and return 404 if it is archived
+        $contact = Contact::active()->find($id);
 
         // Redirect to index route if contact isn't found
         if (!$contact) {
@@ -125,11 +119,8 @@ final class ContactController extends Controller
     {
         Gate::authorize("update", $contact);
 
-        // Query database for current contact and return 404
-        // if it is archived or doesn't belong to the current user
-        $contact = Contact::active()
-            ->forCurrentUser()
-            ->findOrFail($contact->id);
+        // Query database for current contact and return 404 if it is archived
+        $contact = Contact::active()->findOrFail($contact->id);
 
         // Validate the request
         $validated = $request->validated();
@@ -146,9 +137,8 @@ final class ContactController extends Controller
      */
     public function destroy(string $id)
     {
-        // Query database for current contact and return 404
-        // if it is archived or doesn't belong to the current user
-        $contact = Contact::active()->forCurrentUser()->find($id);
+        // Query database for current contact and return 404 if it is archived
+        $contact = Contact::active()->find($id);
 
         // Redirect to index route if contact isn't found
         if (!$contact) {
