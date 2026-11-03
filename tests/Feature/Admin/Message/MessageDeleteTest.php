@@ -4,9 +4,22 @@ declare(strict_types=1);
 
 use App\Models\Message;
 use App\Models\User;
+use Database\Seeders\MessageAccessSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
+
+beforeEach(function (): void {
+    $this->seed(MessageAccessSeeder::class);
+
+    $this->user = User::factory()->create(["email_verified_at" => now()]);
+    $this->user->assignRole("admin");
+
+    $this->message = Message::factory()->create([
+        "name" => "unique name",
+        "email" => "admin@example.com",
+    ]);
+});
 
 describe("Unauthenticated Delete Action", function (): void {
     it(
@@ -30,14 +43,8 @@ describe("Unauthenticated Delete Action", function (): void {
 
 describe("Authenticated Delete Action", function (): void {
     it("shows delete confirmation for existing message", function (): void {
-        $message = Message::factory()->create([
-            "name" => "unique name",
-            "email" => "admin@example.com",
-        ]);
-        $user = User::factory()->create(["email" => "admin@example.com"]);
-
-        $response = $this->actingAs($user)->get(
-            route("admin.messages.delete-confirm", $message),
+        $response = $this->actingAs($this->user)->get(
+            route("admin.messages.delete-confirm", $this->message),
         );
 
         $response->assertStatus(200);
@@ -45,9 +52,7 @@ describe("Authenticated Delete Action", function (): void {
     });
 
     it("redirects when deleting missing message", function (): void {
-        $user = User::factory()->create(["email" => "admin@example.com"]);
-
-        $response = $this->actingAs($user)->get(
+        $response = $this->actingAs($this->user)->get(
             route("admin.messages.delete-confirm", 0),
         );
 
@@ -56,9 +61,7 @@ describe("Authenticated Delete Action", function (): void {
     });
 
     it("fails destroy when message missing", function (): void {
-        $user = User::factory()->create(["email" => "admin@example.com"]);
-
-        $response = $this->actingAs($user)->delete(
+        $response = $this->actingAs($this->user)->delete(
             route("admin.messages.destroy", 0),
         );
 
@@ -67,41 +70,29 @@ describe("Authenticated Delete Action", function (): void {
     });
 
     it("requires confirmation before deleting", function (): void {
-        $message = Message::factory()->create([
-            "name" => "unique name",
-            "email" => "admin@example.com",
-        ]);
-        $user = User::factory()->create(["email" => "admin@example.com"]);
-
-        $response = $this->actingAs($user)->delete(
-            route("admin.messages.destroy", $message),
+        $response = $this->actingAs($this->user)->delete(
+            route("admin.messages.destroy", $this->message),
             [
                 "confirmation_name" => null,
             ],
         );
 
         $response->assertRedirect(
-            route("admin.messages.delete-confirm", $message),
+            route("admin.messages.delete-confirm", $this->message),
         );
         $response->assertSessionHas("error");
     });
 
     it("deletes message with valid confirmation", function (): void {
-        $message = Message::factory()->create([
-            "name" => "unique name",
-            "email" => "admin@example.com",
-        ]);
-        $user = User::factory()->create(["email" => "admin@example.com"]);
-
-        $response = $this->actingAs($user)->delete(
-            route("admin.messages.destroy", $message),
+        $response = $this->actingAs($this->user)->delete(
+            route("admin.messages.destroy", $this->message),
             [
-                "confirmation_name" => $message->name,
+                "confirmation_name" => $this->message->name,
             ],
         );
 
         $this->assertDatabaseMissing("messages", [
-            "id" => $message->id,
+            "id" => $this->message->id,
         ]);
     });
 });

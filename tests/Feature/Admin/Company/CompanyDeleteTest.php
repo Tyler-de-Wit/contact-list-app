@@ -4,9 +4,19 @@ declare(strict_types=1);
 
 use App\Models\Company;
 use App\Models\User;
+use Database\Seeders\CompanyAccessSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
+
+beforeEach(function (): void {
+    $this->seed(CompanyAccessSeeder::class);
+
+    $this->user = User::factory()->create(["email_verified_at" => now()]);
+    $this->user->assignRole("admin");
+
+    $this->company = Company::factory()->create(["name" => "unique name"]);
+});
 
 describe("Unauthenticated Delete Action", function (): void {
     it(
@@ -30,11 +40,8 @@ describe("Unauthenticated Delete Action", function (): void {
 
 describe("Authenticated Delete Action", function (): void {
     it("shows delete confirmation for existing company", function (): void {
-        $company = Company::factory()->create(["name" => "unique name"]);
-        $user = User::factory()->create(["email" => "admin@example.com"]);
-
-        $response = $this->actingAs($user)->get(
-            route("admin.companies.delete-confirm", $company),
+        $response = $this->actingAs($this->user)->get(
+            route("admin.companies.delete-confirm", $this->company),
         );
 
         $response->assertStatus(200);
@@ -42,9 +49,7 @@ describe("Authenticated Delete Action", function (): void {
     });
 
     it("redirects when deleting missing company", function (): void {
-        $user = User::factory()->create(["email" => "admin@example.com"]);
-
-        $response = $this->actingAs($user)->get(
+        $response = $this->actingAs($this->user)->get(
             route("admin.companies.delete-confirm", 0),
         );
 
@@ -53,9 +58,7 @@ describe("Authenticated Delete Action", function (): void {
     });
 
     it("fails destroy when company missing", function (): void {
-        $user = User::factory()->create(["email" => "admin@example.com"]);
-
-        $response = $this->actingAs($user)->delete(
+        $response = $this->actingAs($this->user)->delete(
             route("admin.companies.destroy", 0),
         );
 
@@ -64,35 +67,29 @@ describe("Authenticated Delete Action", function (): void {
     });
 
     it("requires confirmation before deleting", function (): void {
-        $company = Company::factory()->create(["name" => "unique name"]);
-        $user = User::factory()->create(["email" => "admin@example.com"]);
-
-        $response = $this->actingAs($user)->delete(
-            route("admin.companies.destroy", $company),
+        $response = $this->actingAs($this->user)->delete(
+            route("admin.companies.destroy", $this->company),
             [
                 "confirmation_name" => null,
             ],
         );
 
         $response->assertRedirect(
-            route("admin.companies.delete-confirm", $company),
+            route("admin.companies.delete-confirm", $this->company),
         );
         $response->assertSessionHas("error");
     });
 
     it("deletes company with valid confirmation", function (): void {
-        $company = Company::factory()->create(["name" => "unique name"]);
-        $user = User::factory()->create(["email" => "admin@example.com"]);
-
-        $response = $this->actingAs($user)->delete(
-            route("admin.companies.destroy", $company),
+        $response = $this->actingAs($this->user)->delete(
+            route("admin.companies.destroy", $this->company),
             [
-                "confirmation_name" => $company->name,
+                "confirmation_name" => $this->company->name,
             ],
         );
 
         $this->assertDatabaseMissing("companies", [
-            "id" => $company->id,
+            "id" => $this->company->id,
         ]);
     });
 });
