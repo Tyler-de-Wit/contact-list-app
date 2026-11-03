@@ -64,8 +64,9 @@ Route::middleware(["auth", "verified", "role:admin"])
         Route::resource("companies", CompanyController::class);
 
         //------------ Users ------------//
-        Route::resource("users", AdminController::class);
-        // Route::resource('users', UserManagementController::class);
+        Route::get("/users", [AdminController::class, "index"])->name(
+            "users.index",
+        );
 
         //------------ Contacts ------------//
         // Show all contacts
