@@ -39,4 +39,14 @@ final class AdminController extends Controller
             ->with('user_unverified_count', $user_unverified_count)
             ->with('user_count', $user_count);
     }
+
+    /**
+     * List all the users.
+     */
+    public function index()
+    {
+        $users = User::orderBy("name")->paginate(10);
+
+        return view("admin.users.index")->with("users", $users);
+    }
 }
