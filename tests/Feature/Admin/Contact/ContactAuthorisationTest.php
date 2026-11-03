@@ -103,9 +103,7 @@ describe("Authorised Update Action", function (): void {
 describe("Authorised Delete Action", function (): void {
     test("staff cannot delete any contact", function (): void {
         $this->actingAs($this->staff)
-            ->delete(route("contacts.destroy", $this->contact), [
-                "confirmation_name" => $this->contact->name,
-            ])
+            ->delete(route("contacts.destroy", $this->contact))
             ->assertForbidden();
         $this->assertDatabaseHas("contacts", ["id" => $this->contact->id]);
     });
