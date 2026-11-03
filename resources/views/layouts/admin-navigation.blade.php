@@ -52,50 +52,9 @@
 
             <hr class="text-zinc-300">
 
-            <details class="group [&_summary::-webkit-details-marker]:hidden">
-                <summary
-                    class="flex cursor-pointer items-center justify-between px-4 py-2
-                         text-zinc-500 hover:text-zinc-700
-                         hover:bg-zinc-200
-                          border-0 border-l-4 border-transparent hover:border-zinc-400
-                         transition duration-250"
-                >
-                        <span class="text-sm font-medium hover:text-zinc-500 transition duration-250">
-                            <i class="fa-solid fa-users text-lg!"></i>
-                            {{ __('Users') }}
-                        </span>
-
-                    <span class="shrink-0 transition duration-300 group-open:-rotate-180">
-                          <i class="fa-solid fa-chevron-down text-sm text-lg!"></i>
-                        </span>
-                </summary>
-
-                <section class="mt-2 space-y-1">
-
-                    <x-side-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')"
-                                     class="px-10 py-2">
-                        {{ __('Accounts') }}
-                    </x-side-nav-link>
-
-                    <x-side-nav-link :href="route('home')" :active="request()->routeIs('home')" class="px-10 py-2">
-                        {{ __('Unverified') }}
-                    </x-side-nav-link>
-
-                    <x-side-nav-link :href="route('home')" :active="request()->routeIs('home')" class="px-10 py-2">
-                        {{ __('Suspended') }}
-                    </x-side-nav-link>
-
-                    <x-side-nav-link :href="route('home')" :active="request()->routeIs('home')" class="px-10 py-2">
-                        {{ __('Banned') }}
-                    </x-side-nav-link>
-
-                </section>
-
-            </details>
-
-            <x-side-nav-link :href="route('home')" :active="request()->routeIs('home')">
-                <i class="fa-solid fa-user-secret group-hover:text-zinc-500 text-lg!"></i>
-                {{ __('Roles') }}
+            <x-side-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')" class="px-10 py-2">
+                <i class="fa-solid fa-users text-lg!"></i>
+                {{ __('Users') }}
             </x-side-nav-link>
 
         </section>
