@@ -4,9 +4,17 @@ declare(strict_types=1);
 
 use App\Models\Company;
 use App\Models\User;
+use Database\Seeders\CompanyAccessSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
+
+beforeEach(function (): void {
+    $this->seed(CompanyAccessSeeder::class);
+
+    $this->user = User::factory()->create(["email_verified_at" => now()]);
+    $this->user->assignRole("admin");
+});
 
 describe("Unauthenticated Update Action", function (): void {
     it(
@@ -40,9 +48,8 @@ describe("Unauthenticated Update Action", function (): void {
 describe("Authenticated Update Action", function (): void {
     it("shows edit page for existing company", function (): void {
         $company = Company::factory()->create(["name" => "unique name"]);
-        $user = User::factory()->create(["email" => "admin@example.com"]);
 
-        $response = $this->actingAs($user)->get(
+        $response = $this->actingAs($this->user)->get(
             route("admin.companies.edit", $company),
         );
 
@@ -51,9 +58,7 @@ describe("Authenticated Update Action", function (): void {
     });
 
     it("redirects when company is missing", function (): void {
-        $user = User::factory()->create(["email" => "admin@example.com"]);
-
-        $response = $this->actingAs($user)->get(
+        $response = $this->actingAs($this->user)->get(
             route("admin.companies.edit", 0),
         );
 
@@ -63,9 +68,8 @@ describe("Authenticated Update Action", function (): void {
 
     it("fails update when name is missing", function (): void {
         $company = Company::factory()->create(["name" => "unique name"]);
-        $user = User::factory()->create(["email" => "admin@example.com"]);
 
-        $response = $this->actingAs($user)->put(
+        $response = $this->actingAs($this->user)->put(
             route("admin.companies.update", $company),
             [
                 "name" => "",
@@ -78,9 +82,8 @@ describe("Authenticated Update Action", function (): void {
 
     it("updates company when valid", function (): void {
         $company = Company::factory()->create(["name" => "unique name"]);
-        $user = User::factory()->create(["email" => "admin@example.com"]);
 
-        $response = $this->actingAs($user)->put(
+        $response = $this->actingAs($this->user)->put(
             route("admin.companies.update", $company),
             [
                 "name" => "test name",
@@ -97,9 +100,8 @@ describe("Authenticated Update Action", function (): void {
         Company::factory()->create(["name" => "existing name"]);
 
         $company = Company::factory()->create(["name" => "original name"]);
-        $user = User::factory()->create(["email" => "admin@example.com"]);
 
-        $response = $this->actingAs($user)->put(
+        $response = $this->actingAs($this->user)->put(
             route("admin.companies.update", $company),
             [
                 "name" => "existing name",

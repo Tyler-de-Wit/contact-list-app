@@ -5,9 +5,17 @@ declare(strict_types=1);
 use App\Models\Company;
 use App\Models\Contact;
 use App\Models\User;
+use Database\Seeders\ContactAccessSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
+
+beforeEach(function (): void {
+    $this->seed(ContactAccessSeeder::class);
+
+    $this->user = User::factory()->create(["email_verified_at" => now()]);
+    $this->user->assignRole("admin");
+});
 
 describe("Unauthenticated Update Action", function (): void {
     it(
@@ -40,9 +48,7 @@ describe("Unauthenticated Update Action", function (): void {
 
 describe("Authenticated Update Action", function (): void {
     it("redirects when contact is missing", function (): void {
-        $user = User::factory()->create();
-
-        $response = $this->actingAs($user)->get(
+        $response = $this->actingAs($this->user)->get(
             route("admin.contacts.edit", 999),
         );
 
@@ -53,9 +59,8 @@ describe("Authenticated Update Action", function (): void {
     it("fails update when first name is missing", function (): void {
         $company = Company::factory()->create();
         $contact = Contact::factory()->create();
-        $user = User::factory()->create();
 
-        $response = $this->actingAs($user)->put(
+        $response = $this->actingAs($this->user)->put(
             route("admin.contacts.update", $contact),
             [
                 "companies_id" => $company->id,
@@ -69,14 +74,13 @@ describe("Authenticated Update Action", function (): void {
     });
 
     it("updates contact when fields are valid", function (): void {
-        $user = User::factory()->create();
         $company = Company::factory()->create();
         $contact = Contact::factory()->create([
-            "user_id" => $user->id,
+            "user_id" => $this->user->id,
             "archived" => 0,
         ]);
 
-        $response = $this->actingAs($user)->put(
+        $response = $this->actingAs($this->user)->put(
             route("admin.contacts.update", $contact),
             [
                 "companies_id" => $company->id,
@@ -95,9 +99,8 @@ describe("Authenticated Update Action", function (): void {
         Contact::factory()->create(["email" => "test@email.com"]);
 
         $contact = Contact::factory()->create(["email" => "test2@email.com"]);
-        $user = User::factory()->create();
 
-        $response = $this->actingAs($user)->put(
+        $response = $this->actingAs($this->user)->put(
             route("admin.contacts.update", $contact),
             [
                 "email" => "test@email.com",

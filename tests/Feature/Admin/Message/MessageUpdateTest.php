@@ -6,9 +6,17 @@ use App\Models\Contact;
 use App\Models\Message;
 use App\Models\Topic;
 use App\Models\User;
+use Database\Seeders\MessageAccessSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
+
+beforeEach(function (): void {
+    $this->seed(MessageAccessSeeder::class);
+
+    $this->user = User::factory()->create(["email_verified_at" => now()]);
+    $this->user->assignRole("admin");
+});
 
 describe("Unauthenticated Update Action", function (): void {
     it(
@@ -45,9 +53,8 @@ describe("Authenticated Update Action", function (): void {
             "name" => "unique name",
             "email" => "admin@example.com",
         ]);
-        $user = User::factory()->create(["email" => "admin@example.com"]);
 
-        $response = $this->actingAs($user)->get(
+        $response = $this->actingAs($this->user)->get(
             route("admin.messages.edit", $message),
         );
 
@@ -56,9 +63,7 @@ describe("Authenticated Update Action", function (): void {
     });
 
     it("redirects when message is missing", function (): void {
-        $user = User::factory()->create(["email" => "admin@example.com"]);
-
-        $response = $this->actingAs($user)->get(
+        $response = $this->actingAs($this->user)->get(
             route("admin.messages.edit", 0),
         );
 
@@ -71,11 +76,10 @@ describe("Authenticated Update Action", function (): void {
             "name" => "unique name",
             "email" => "admin@example.com",
         ]);
-        $user = User::factory()->create(["email" => "admin@example.com"]);
         $topic = Topic::factory()->create();
         $contact = Contact::factory()->create();
 
-        $response = $this->actingAs($user)->put(
+        $response = $this->actingAs($this->user)->put(
             route("admin.messages.update", $message),
             [
                 "topic_id" => $topic->id,
@@ -95,17 +99,16 @@ describe("Authenticated Update Action", function (): void {
             "name" => "unique name",
             "email" => "admin@example.com",
         ]);
-        $user = User::factory()->create(["email" => "admin@example.com"]);
         $topic = Topic::factory()->create();
         $contact = Contact::factory()->create();
 
-        $response = $this->actingAs($user)->put(
+        $response = $this->actingAs($this->user)->put(
             route("admin.messages.update", $message),
             [
                 "topic_id" => $topic->id,
                 "contact_id" => $contact->id,
                 "name" => "test name",
-                "email" => "admin@example.com",
+                "email" => $this->user->email,
                 "subject" => "test subject",
                 "message" => "test message",
             ],
@@ -123,9 +126,8 @@ describe("Authenticated Update Action", function (): void {
         ]);
 
         $message = Message::factory()->create(["name" => "original name"]);
-        $user = User::factory()->create(["email" => "admin@example.com"]);
 
-        $response = $this->actingAs($user)->put(
+        $response = $this->actingAs($this->user)->put(
             route("admin.messages.update", $message),
             [
                 "name" => "existing name",
