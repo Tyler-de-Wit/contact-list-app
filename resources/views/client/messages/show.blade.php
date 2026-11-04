@@ -41,23 +41,27 @@
             </div>
 
             <hr class="border-t border-gray-300">
-            <div class="flex items-center gap-2">
-                <p class="font-bold">Topic:</p>
-                <a href="{{ route("topics.show", ["topic" => $message->topic->id]) }}" class="relative text-blue-600 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-bottom-right after:scale-x-0 after:bg-blue-600 after:transition-transform after:duration-300 hover:after:origin-bottom-left hover:after:scale-x-100">
-                    {{ $message->topic->name }}
-                </a>
-            </div>
+            @can("view", $message->topic)
+                <div class="flex items-center gap-2">
+                    <p class="font-bold">Topic:</p>
+                    <a href="{{ route("topics.show", ["topic" => $message->topic->id]) }}" class="relative text-blue-600 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-bottom-right after:scale-x-0 after:bg-blue-600 after:transition-transform after:duration-300 hover:after:origin-bottom-left hover:after:scale-x-100">
+                        {{ $message->topic->name }}
+                    </a>
+                </div>
+            @endcan
 
             @empty($message->contact)
 
             @else
-                <hr class="border-t border-gray-300">
-                <div class="flex items-center gap-2">
-                    <p class="font-bold">Contact:</p>
-                    <a href="{{ route("contacts.show", ["contact" => $message->contact->id]) }}" class="relative text-blue-600 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-bottom-right after:scale-x-0 after:bg-blue-600 after:transition-transform after:duration-300 hover:after:origin-bottom-left hover:after:scale-x-100">
-                        {{ $message->contact->first_name }}  {{ $message->contact->last_name }}
-                    </a>
-                </div>
+                @can("view", $message->contact)
+                    <hr class="border-t border-gray-300">
+                    <div class="flex items-center gap-2">
+                        <p class="font-bold">Contact:</p>
+                        <a href="{{ route("contacts.show", ["contact" => $message->contact->id]) }}" class="relative text-blue-600 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-bottom-right after:scale-x-0 after:bg-blue-600 after:transition-transform after:duration-300 hover:after:origin-bottom-left hover:after:scale-x-100">
+                            {{ $message->contact->first_name }}  {{ $message->contact->last_name }}
+                        </a>
+                    </div>
+                @endcan
             @endempty
             </dl>
 
