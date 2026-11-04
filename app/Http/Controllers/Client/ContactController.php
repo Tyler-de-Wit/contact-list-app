@@ -9,6 +9,7 @@ use App\Http\Requests\Client\StoreContactRequest;
 use App\Http\Requests\Client\UpdateContactRequest;
 use App\Models\Company;
 use App\Models\Contact;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
 final class ContactController extends Controller
@@ -16,14 +17,24 @@ final class ContactController extends Controller
     /**
      * Display a listing of the contact.
      */
-    public function index()
+    public function index(Request $request)
     {
         Gate::authorize("viewAny", Contact::class);
 
-        // Eager load and paginate all the contacts from the database that aren't archived
-        $contacts = Contact::active()
-            ->with(["user", "company"])
-            ->paginate(3);
+        $user = $request->user();
+
+        if ($user->hasRole("admin") | $user->hasRole("staff")) {
+            // Eager load and paginate all the contacts from the database that aren't archived
+            $contacts = Contact::active()
+                ->with(["user", "company"])
+                ->paginate(3);
+        } else {
+            // Eager load and paginate all the contacts from the database that aren't archived and belong to the current user
+            $contacts = Contact::active()
+                ->forCurrentUser()
+                ->with(["user", "company"])
+                ->paginate(3);
+        }
 
         // Return the index view with the contacts from the query
         return view("client.contacts.index")->with("contacts", $contacts);
@@ -71,14 +82,22 @@ final class ContactController extends Controller
     /**
      * Display the specified contact.
      */
-    public function show(Contact $contact)
+    public function show(Request $request, Contact $contact)
     {
         Gate::authorize("view", $contact);
 
-        // Query database for current contact and return 404 if it is archived
-        $contact = Contact::active()->findOrFail($contact->id);
+        $user = $request->user();
 
-        // Eager load the contact and their company from the database
+        // Get all contacts for admin and staff and only assigned to contacts for clients
+        if ($user->hasRole("admin") | $user->hasRole("staff")) {
+            $contact = Contact::active()->findOrFail($contact->id);
+        } else {
+            $contact = Contact::active()
+                ->forCurrentUser()
+                ->findOrFail($contact->id);
+        }
+
+        // Eager load the contact's company from the database
         $contact->load("company");
 
         // Return the show view with the contact from the query
@@ -88,10 +107,16 @@ final class ContactController extends Controller
     /**
      * Show the form for editing the specified contact.
      */
-    public function edit(string $id)
+    public function edit(Request $request, string $id)
     {
-        // Query database for current contact and return 404 if it is archived
-        $contact = Contact::active()->find($id);
+        $user = $request->user();
+
+        // Get all contacts for admin and staff and only assigned to contacts for clients
+        if ($user->hasRole("admin") | $user->hasRole("staff")) {
+            $contact = Contact::active()->find($id);
+        } else {
+            $contact = Contact::active()->forCurrentUser()->find($id);
+        }
 
         // Redirect to index route if contact isn't found
         if (!$contact) {
@@ -119,8 +144,16 @@ final class ContactController extends Controller
     {
         Gate::authorize("update", $contact);
 
-        // Query database for current contact and return 404 if it is archived
-        $contact = Contact::active()->findOrFail($contact->id);
+        $user = $request->user();
+
+        // Get all contacts for admin and staff and only assigned to contacts for clients
+        if ($user->hasRole("admin") | $user->hasRole("staff")) {
+            $contact = Contact::active()->findOrFail($contact->id);
+        } else {
+            $contact = Contact::active()
+                ->forCurrentUser()
+                ->findOrFail($contact->id);
+        }
 
         // Validate the request
         $validated = $request->validated();
@@ -135,10 +168,16 @@ final class ContactController extends Controller
     /**
      * Remove the specified contact from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Request $request, string $id)
     {
-        // Query database for current contact and return 404 if it is archived
-        $contact = Contact::active()->find($id);
+        $user = $request->user();
+
+        // Get all contacts for admin and staff and only assigned to contacts for clients
+        if ($user->hasRole("admin") | $user->hasRole("staff")) {
+            $contact = Contact::active()->find($id);
+        } else {
+            $contact = Contact::active()->forCurrentUser()->find($id);
+        }
 
         // Redirect to index route if contact isn't found
         if (!$contact) {
