@@ -81,6 +81,14 @@ final class Contact extends Model
     }
 
     /**
+     * Scope a query to only include archived contacts.
+     */
+    public function scopeArchived(Builder $query): Builder
+    {
+        return $query->where("archived", 1);
+    }
+
+    /**
      * Scope a query to only include contacts belonging to the authenticated user.
      */
     public function scopeForCurrentUser(Builder $query): Builder
