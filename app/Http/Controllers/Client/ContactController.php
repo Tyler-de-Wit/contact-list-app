@@ -194,4 +194,60 @@ final class ContactController extends Controller
         // Redirect the user
         return redirect(route("contacts.index"));
     }
+
+    /**
+     * Display a listing of the archived contacts.
+     */
+    public function archived(Request $request)
+    {
+        Gate::authorize("viewAny", Contact::class);
+
+        $user = $request->user();
+
+        if ($user->hasRole("admin") | $user->hasRole("staff")) {
+            // Eager load and paginate all the contacts from the database that aren't archived
+            $contacts = Contact::archived()
+                ->with(["user", "company"])
+                ->paginate(3);
+        } else {
+            // Eager load and paginate all the contacts from the database that aren't archived and belong to the current user
+            $contacts = Contact::archived()
+                ->forCurrentUser()
+                ->with(["user", "company"])
+                ->paginate(3);
+        }
+
+        // Return the archived view with the archived contacts from the query
+        return view("client.contacts.archived")->with("contacts", $contacts);
+    }
+
+    /**
+     * Restore the specified contact from storage.
+     */
+    public function restore(Request $request, string $id)
+    {
+        $user = $request->user();
+
+        // Get all contacts for admin and staff and only assigned to contacts for clients
+        if ($user->hasRole("admin") | $user->hasRole("staff")) {
+            $contact = Contact::archived()->find($id);
+        } else {
+            $contact = Contact::archived()->forCurrentUser()->find($id);
+        }
+
+        // Redirect to index route if contact isn't found
+        if (!$contact) {
+            return redirect()
+                ->route("contacts.index")
+                ->with("error", "Contact not found.");
+        }
+
+        Gate::authorize("update", $contact);
+
+        // Update archived field to false in the database
+        $contact->restore();
+
+        // Redirect the user
+        return redirect(route("contacts.index"));
+    }
 }
