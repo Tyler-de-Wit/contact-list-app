@@ -28,10 +28,10 @@ final class AdminController extends Controller
         $messagesCount = Message::count();
 
         $resourceStatisticsLabels = [
-            "contacts",
-            "companies",
-            "topics",
-            "messages",
+            'contacts',
+            'companies',
+            'topics',
+            'messages',
         ];
         $resourceStatisticsValues = [
             $contactsCount,
@@ -42,21 +42,21 @@ final class AdminController extends Controller
 
         // User statistics totals
         $usersCount = User::count();
-        $usersVerifiedCount = User::whereNotNull("email_verified_at")->count();
-        $usersUnverifiedCount = User::whereNull("email_verified_at")->count();
-        $usersSuspendedCount = User::whereNotNull("suspended_at")->count();
-        $usersBannedCount = User::whereNotNull("banned_at")->count();
+        $usersVerifiedCount = User::whereNotNull('email_verified_at')->count();
+        $usersUnverifiedCount = User::whereNull('email_verified_at')->count();
+        $usersSuspendedCount = User::whereNotNull('suspended_at')->count();
+        $usersBannedCount = User::whereNotNull('banned_at')->count();
         $usersSignedInCount = 1;
 
-        return view("admin.dashboard")
-            ->with("resourceStatisticsLabels", $resourceStatisticsLabels)
-            ->with("resourceStatisticsValues", $resourceStatisticsValues)
-            ->with("usersCount", $usersCount)
-            ->with("usersVerifiedCount", $usersVerifiedCount)
-            ->with("usersUnverifiedCount", $usersUnverifiedCount)
-            ->with("usersSuspendedCount", $usersSuspendedCount)
-            ->with("usersBannedCount", $usersBannedCount)
-            ->with("usersSignedInCount", $usersSignedInCount);
+        return view('admin.dashboard')
+            ->with('resourceStatisticsLabels', $resourceStatisticsLabels)
+            ->with('resourceStatisticsValues', $resourceStatisticsValues)
+            ->with('usersCount', $usersCount)
+            ->with('usersVerifiedCount', $usersVerifiedCount)
+            ->with('usersUnverifiedCount', $usersUnverifiedCount)
+            ->with('usersSuspendedCount', $usersSuspendedCount)
+            ->with('usersBannedCount', $usersBannedCount)
+            ->with('usersSignedInCount', $usersSignedInCount);
     }
 
     /**
@@ -64,8 +64,8 @@ final class AdminController extends Controller
      */
     public function index()
     {
-        $users = User::orderBy("name")->paginate(10);
+        $users = User::orderBy('name')->paginate(10);
 
-        return view("admin.users.index")->with("users", $users);
+        return view('admin.users.index')->with('users', $users);
     }
 }

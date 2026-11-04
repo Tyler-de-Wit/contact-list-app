@@ -12,79 +12,79 @@ uses(RefreshDatabase::class);
 beforeEach(function (): void {
     $this->seed(CompanyAccessSeeder::class);
 
-    $this->user = User::factory()->create(["email_verified_at" => now()]);
-    $this->user->assignRole("admin");
+    $this->user = User::factory()->create(['email_verified_at' => now()]);
+    $this->user->assignRole('admin');
 });
 
-describe("Unauthenticated Create Action", function (): void {
+describe('Unauthenticated Create Action', function (): void {
     it(
-        "denies unauthenticated users from creating a company",
+        'denies unauthenticated users from creating a company',
         function (): void {
-            $response = $this->get(route("admin.companies.create", 1));
+            $response = $this->get(route('admin.companies.create', 1));
 
-            $response->assertRedirect(route("login"));
+            $response->assertRedirect(route('login'));
         },
     );
 
     it(
-        "denies unauthenticated users from storing a new company",
+        'denies unauthenticated users from storing a new company',
         function (): void {
-            $response = $this->post(route("admin.companies.store", 1));
+            $response = $this->post(route('admin.companies.store', 1));
 
-            $response->assertRedirect(route("login"));
+            $response->assertRedirect(route('login'));
         },
     );
 });
 
-describe("Authenticated Create Action", function (): void {
-    it("shows add company page", function (): void {
+describe('Authenticated Create Action', function (): void {
+    it('shows add company page', function (): void {
         $response = $this->actingAs($this->user)->get(
-            route("admin.companies.create"),
+            route('admin.companies.create'),
         );
 
         $response->assertStatus(200);
     });
 
-    it("fails when company name is missing", function (): void {
+    it('fails when company name is missing', function (): void {
         $response = $this->actingAs($this->user)->post(
-            route("admin.companies.store"),
+            route('admin.companies.store'),
             [
-                "name" => "",
-                "city" => "Perth",
+                'name' => '',
+                'city' => 'Perth',
             ],
         );
 
-        $response->assertSessionHasErrors("name");
-        $response->assertSessionHasInput("city", "Perth");
+        $response->assertSessionHasErrors('name');
+        $response->assertSessionHasInput('city', 'Perth');
     });
 
-    it("creates company when fields are valid and unique", function (): void {
+    it('creates company when fields are valid and unique', function (): void {
         $response = $this->actingAs($this->user)->post(
-            route("admin.companies.store"),
+            route('admin.companies.store'),
             [
-                "name" => "test name",
-                "city" => "Perth",
+                'name' => 'test name',
+                'city' => 'Perth',
             ],
         );
 
-        $response->assertRedirect(route("admin.companies.index"));
+        $response->assertRedirect(route('admin.companies.index'));
 
-        $this->assertDatabaseHas("companies", [
-            "name" => "test name",
+        $this->assertDatabaseHas('companies', [
+            'name' => 'test name',
         ]);
     });
 
-    it("fails when company already exists", function (): void {
-        Company::factory()->create(["name" => "unique name"]);
+    it('fails when company already exists', function (): void {
+        Company::factory()->create(['name' => 'unique name']);
 
         $response = $this->actingAs($this->user)->post(
-            route("admin.companies.store"),
+            route('admin.companies.store'),
             [
-                "name" => "unique name",
-                "city" => "Perth",
+                'name' => 'unique name',
+                'city' => 'Perth',
             ],
         );
 
-        $response->assertSessionHasErrors("name");
+        $response->assertSessionHasErrors('name');
     });
 });

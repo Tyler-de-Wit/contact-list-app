@@ -14,7 +14,7 @@ final class ContactPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->can("contacts.view") || $user->can("contacts.view-any");
+        return $user->can('contacts.view') || $user->can('contacts.view-any');
     }
 
     /**
@@ -22,8 +22,8 @@ final class ContactPolicy
      */
     public function view(User $user, Contact $contact): bool
     {
-        return $user->can("contacts.view-any") ||
-            ($contact->user_id === $user->id && $user->can("contacts.view"));
+        return $user->can('contacts.view-any') ||
+            ($contact->user_id === $user->id && $user->can('contacts.view'));
     }
 
     /**
@@ -31,7 +31,7 @@ final class ContactPolicy
      */
     public function create(User $user): bool
     {
-        return $user->can("contacts.create");
+        return $user->can('contacts.create');
     }
 
     /**
@@ -39,8 +39,8 @@ final class ContactPolicy
      */
     public function update(User $user, Contact $contact): bool
     {
-        return $user->can("contacts.update-any") ||
-            ($contact->user_id === $user->id && $user->can("contacts.update"));
+        return $user->can('contacts.update-any') ||
+            ($contact->user_id === $user->id && $user->can('contacts.update'));
     }
 
     /**
@@ -48,7 +48,7 @@ final class ContactPolicy
      */
     public function delete(User $user, Contact $contact): bool
     {
-        return $user->can("contacts.delete-any") ||
-            ($contact->user_id === $user->id && $user->can("contacts.delete"));
+        return $user->can('contacts.delete-any') ||
+            ($contact->user_id === $user->id && $user->can('contacts.delete'));
     }
 }

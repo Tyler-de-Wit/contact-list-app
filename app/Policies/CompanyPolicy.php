@@ -14,7 +14,7 @@ final class CompanyPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->can("companies.view") || $user->can("companies.view-any");
+        return $user->can('companies.view') || $user->can('companies.view-any');
     }
 
     /**
@@ -22,8 +22,8 @@ final class CompanyPolicy
      */
     public function view(User $user, Company $company): bool
     {
-        return $user->can("companies.view-any") ||
-            ($company->user_id === $user->id && $user->can("companies.view"));
+        return $user->can('companies.view-any') ||
+            ($company->user_id === $user->id && $user->can('companies.view'));
     }
 
     /**
@@ -31,7 +31,7 @@ final class CompanyPolicy
      */
     public function create(User $user): bool
     {
-        return $user->can("companies.create");
+        return $user->can('companies.create');
     }
 
     /**
@@ -39,8 +39,8 @@ final class CompanyPolicy
      */
     public function update(User $user, Company $company): bool
     {
-        return $user->can("companies.update-any") ||
-            ($company->user_id === $user->id && $user->can("companies.update"));
+        return $user->can('companies.update-any') ||
+            ($company->user_id === $user->id && $user->can('companies.update'));
     }
 
     /**
@@ -48,7 +48,7 @@ final class CompanyPolicy
      */
     public function delete(User $user, Company $company): bool
     {
-        return $user->can("companies.delete-any") ||
-            ($company->user_id === $user->id && $user->can("companies.delete"));
+        return $user->can('companies.delete-any') ||
+            ($company->user_id === $user->id && $user->can('companies.delete'));
     }
 }

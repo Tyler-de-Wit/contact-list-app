@@ -12,63 +12,63 @@ uses(RefreshDatabase::class);
 beforeEach(function (): void {
     $this->seed(CompanyAccessSeeder::class);
 
-    $this->user = User::factory()->create(["email_verified_at" => now()]);
-    $this->user->assignRole("client");
+    $this->user = User::factory()->create(['email_verified_at' => now()]);
+    $this->user->assignRole('client');
 });
 
-describe("Unauthenticated Read Action", function (): void {
+describe('Unauthenticated Read Action', function (): void {
     it(
-        "denies unauthenticated users from browsing companies",
+        'denies unauthenticated users from browsing companies',
         function (): void {
-            $response = $this->get(route("companies.index"));
+            $response = $this->get(route('companies.index'));
 
-            $response->assertRedirect(route("login"));
+            $response->assertRedirect(route('login'));
         },
     );
 
     it(
-        "denies unauthenticated users from reading a company",
+        'denies unauthenticated users from reading a company',
         function (): void {
-            $company = Company::factory()->create(["name" => "unique name"]);
+            $company = Company::factory()->create(['name' => 'unique name']);
 
-            $response = $this->get(route("companies.show", $company->id));
+            $response = $this->get(route('companies.show', $company->id));
 
-            $response->assertRedirect(route("login"));
+            $response->assertRedirect(route('login'));
         },
     );
 });
 
-describe("Authenticated Read Action", function (): void {
-    it("shows companies when seeded", function () {
+describe('Authenticated Read Action', function (): void {
+    it('shows companies when seeded', function (): void {
         Company::factory()->count(3)->create();
 
-        $response = $this->actingAs($this->user)->get(route("companies.index"));
+        $response = $this->actingAs($this->user)->get(route('companies.index'));
 
         $response->assertStatus(200);
         $response->assertSee(Company::first()->name);
     });
 
-    it("shows no companies message when none exist", function () {
-        $response = $this->actingAs($this->user)->get(route("companies.index"));
+    it('shows no companies message when none exist', function (): void {
+        $response = $this->actingAs($this->user)->get(route('companies.index'));
 
         $response->assertStatus(200);
-        $response->assertSee("No companies available");
+        $response->assertSee('No companies available');
     });
 
-    it("shows company when company exists", function () {
-        $company = Company::factory()->create(["name" => "unique name"]);
+    it('shows company when company exists', function (): void {
+        $company = Company::factory()->create(['name' => 'unique name']);
 
         $response = $this->actingAs($this->user)->get(
-            route("companies.show", $company->id),
+            route('companies.show', $company->id),
         );
 
         $response->assertStatus(200);
         $response->assertSee(Company::first()->name);
     });
 
-    it("shows 404 when company does not exist", function () {
+    it('shows 404 when company does not exist', function (): void {
         $response = $this->actingAs($this->user)->get(
-            route("companies.show", 0),
+            route('companies.show', 0),
         );
 
         $response->assertStatus(404);

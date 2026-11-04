@@ -14,14 +14,14 @@ final class DestroyTopicRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user() !== null;
+        return null !== $this->user();
     }
 
     public function rules(): array
     {
         return [
             // future‑proofed: confirmation input
-            "confirmation_name" => ["required", "string"],
+            'confirmation_name' => ['required', 'string'],
         ];
     }
 
@@ -34,8 +34,8 @@ final class DestroyTopicRequest extends FormRequest
     {
         parent::validateResolved();
 
-        if (!($this->route("topic") instanceof Topic)) {
-            abort(404, "Topic not found");
+        if ( ! ($this->route('topic') instanceof Topic)) {
+            abort(404, 'Topic not found');
         }
     }
 }

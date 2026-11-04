@@ -26,19 +26,19 @@ final class StoreCompanyRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "name" => ["required", "string", "max:255", "unique:companies"],
-            "city" => [
-                "sometimes",
-                "required",
-                "string",
-                "max:9",
+            'name' => ['required', 'string', 'max:255', 'unique:companies'],
+            'city' => [
+                'sometimes',
+                'required',
+                'string',
+                'max:9',
                 Rule::in([
-                    "Perth",
-                    "Adelaide",
-                    "Brisbane",
-                    "Melbourne",
-                    "Sydney",
-                    "Hobart",
+                    'Perth',
+                    'Adelaide',
+                    'Brisbane',
+                    'Melbourne',
+                    'Sydney',
+                    'Hobart',
                 ]),
             ],
         ];
@@ -47,21 +47,20 @@ final class StoreCompanyRequest extends FormRequest
     public function messages(): array
     {
         return [
-            "required" => "Please give a value for :attribute",
-            "string" => ":attribute must contain text",
-            "max" => "Maximum length of :attribute is :max",
-            "unique" => "The :attribute has already been taken.",
-            "in" =>
-                "The city must be either Perth, Adelaide, Brisbane, Melbourne, Sydney or Hobart",
+            'required' => 'Please give a value for :attribute',
+            'string' => ':attribute must contain text',
+            'max' => 'Maximum length of :attribute is :max',
+            'unique' => 'The :attribute has already been taken.',
+            'in' => 'The city must be either Perth, Adelaide, Brisbane, Melbourne, Sydney or Hobart',
         ];
     }
 
     // Capitalize the first letter of the city field
-    protected function prepareForValidation()
+    protected function prepareForValidation(): void
     {
-        if (!$this->city == null) {
+        if (null === ! $this->city) {
             $this->merge([
-                "city" => ucfirst(strtolower($this->city)),
+                'city' => ucfirst(mb_strtolower($this->city)),
             ]);
         }
     }

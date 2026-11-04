@@ -18,11 +18,11 @@ final class CompanyController extends Controller
      */
     public function index()
     {
-        Gate::authorize("viewAny", Company::class);
+        Gate::authorize('viewAny', Company::class);
 
-        $companies = Company::orderBy("name")->paginate(6);
+        $companies = Company::orderBy('name')->paginate(6);
 
-        return view("client.companies.index")->with("companies", $companies);
+        return view('client.companies.index')->with('companies', $companies);
     }
 
     /**
@@ -30,9 +30,9 @@ final class CompanyController extends Controller
      */
     public function create()
     {
-        Gate::authorize("create", Company::class);
+        Gate::authorize('create', Company::class);
 
-        return view("client.companies.create");
+        return view('client.companies.create');
     }
 
     /**
@@ -40,13 +40,13 @@ final class CompanyController extends Controller
      */
     public function store(StoreCompanyRequest $request)
     {
-        Gate::authorize("create", Company::class);
+        Gate::authorize('create', Company::class);
 
         $validated = $request->validated();
 
         // Get the current authenticated user to add to the request
         $data = [
-            "user_id" => auth()->id(),
+            'user_id' => auth()->id(),
         ];
 
         // Add the user and archived data to the request
@@ -54,9 +54,9 @@ final class CompanyController extends Controller
 
         Company::create($validated);
 
-        return redirect(route("companies.index"))->with(
-            "status",
-            "Company Created",
+        return redirect(route('companies.index'))->with(
+            'status',
+            'Company Created',
         );
     }
 
@@ -65,15 +65,15 @@ final class CompanyController extends Controller
      */
     public function show(Company $company)
     {
-        Gate::authorize("view", $company);
+        Gate::authorize('view', $company);
 
         $company->load([
-            "contacts" => function ($query) {
+            'contacts' => function ($query): void {
                 $query->active()->forCurrentUser();
             },
         ]);
 
-        return view("client.companies.show")->with("company", $company);
+        return view('client.companies.show')->with('company', $company);
     }
 
     /**
@@ -83,16 +83,16 @@ final class CompanyController extends Controller
     {
         $company = Company::find($id);
 
-        if (!$company) {
+        if ( ! $company) {
             return redirect()
-                ->route("companies.index")
-                ->with("error", "Company not found.");
+                ->route('companies.index')
+                ->with('error', 'Company not found.');
         }
 
-        Gate::authorize("update", $company);
+        Gate::authorize('update', $company);
 
-        return view("client.companies.edit")->with([
-            "company" => $company,
+        return view('client.companies.edit')->with([
+            'company' => $company,
         ]);
     }
 
@@ -101,12 +101,12 @@ final class CompanyController extends Controller
      */
     public function update(UpdateCompanyRequest $request, Company $company)
     {
-        Gate::authorize("update", $company);
+        Gate::authorize('update', $company);
 
         $validated = $request->validated();
         $company->update($validated);
 
-        return redirect(route("companies.index"));
+        return redirect(route('companies.index'));
     }
 
     /**
@@ -114,9 +114,9 @@ final class CompanyController extends Controller
      */
     public function delete(Company $company)
     {
-        Gate::authorize("delete", $company);
+        Gate::authorize('delete', $company);
 
-        return view("client.companies.delete")->with("company", $company);
+        return view('client.companies.delete')->with('company', $company);
     }
 
     /**
@@ -127,23 +127,23 @@ final class CompanyController extends Controller
         $company = Company::find($id);
 
         // Check if company exists
-        if (!$company) {
+        if ( ! $company) {
             return redirect()
-                ->route("companies.index")
-                ->with("error", "Company not found.");
+                ->route('companies.index')
+                ->with('error', 'Company not found.');
         }
 
-        Gate::authorize("delete", $company);
+        Gate::authorize('delete', $company);
 
         // Require confirmation before deleting company
-        if ($request->input("confirmation_name") !== $company->name) {
+        if ($request->input('confirmation_name') !== $company->name) {
             return redirect()
-                ->route("companies.delete-confirm", $company)
-                ->with("error", "Company name confirmation does not match.");
+                ->route('companies.delete-confirm', $company)
+                ->with('error', 'Company name confirmation does not match.');
         }
 
         $company->delete();
 
-        return redirect(route("companies.index"))->with("message", "deleted");
+        return redirect(route('companies.index'))->with('message', 'deleted');
     }
 }

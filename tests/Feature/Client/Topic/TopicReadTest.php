@@ -12,54 +12,54 @@ uses(RefreshDatabase::class);
 beforeEach(function (): void {
     $this->seed(TopicAccessSeeder::class);
 
-    $this->user = User::factory()->create(["email_verified_at" => now()]);
-    $this->user->assignRole("client");
+    $this->user = User::factory()->create(['email_verified_at' => now()]);
+    $this->user->assignRole('client');
 });
 
-describe("Unauthenticated Read Action", function (): void {
-    it("denies unauthenticated users from browsing topics", function (): void {
-        $response = $this->get(route("topics.index"));
+describe('Unauthenticated Read Action', function (): void {
+    it('denies unauthenticated users from browsing topics', function (): void {
+        $response = $this->get(route('topics.index'));
 
-        $response->assertRedirect(route("login"));
+        $response->assertRedirect(route('login'));
     });
 
-    it("denies unauthenticated users from reading a topic", function (): void {
-        $response = $this->get(route("topics.show", 1));
+    it('denies unauthenticated users from reading a topic', function (): void {
+        $response = $this->get(route('topics.show', 1));
 
-        $response->assertRedirect(route("login"));
+        $response->assertRedirect(route('login'));
     });
 });
 
-describe("Authenticated Read Action", function (): void {
-    it("shows topics when seeded", function () {
+describe('Authenticated Read Action', function (): void {
+    it('shows topics when seeded', function (): void {
         Topic::factory()->count(3)->create();
 
-        $response = $this->actingAs($this->user)->get(route("topics.index"));
+        $response = $this->actingAs($this->user)->get(route('topics.index'));
 
         $response->assertStatus(200);
         $response->assertSee(Topic::first()->name);
     });
 
-    it("shows no topics message when none exist", function () {
-        $response = $this->actingAs($this->user)->get(route("topics.index"));
+    it('shows no topics message when none exist', function (): void {
+        $response = $this->actingAs($this->user)->get(route('topics.index'));
 
         $response->assertStatus(200);
-        $response->assertSee("No topics available");
+        $response->assertSee('No topics available');
     });
 
-    it("shows topic when topic exists", function () {
+    it('shows topic when topic exists', function (): void {
         $topic = Topic::factory()->create();
 
         $response = $this->actingAs($this->user)->get(
-            route("topics.show", $topic->id),
+            route('topics.show', $topic->id),
         );
 
         $response->assertStatus(200);
         $response->assertSee(Topic::first()->name);
     });
 
-    it("shows 404 when topic does not exist", function () {
-        $response = $this->actingAs($this->user)->get(route("topics.show", 0));
+    it('shows 404 when topic does not exist', function (): void {
+        $response = $this->actingAs($this->user)->get(route('topics.show', 0));
 
         $response->assertStatus(404);
     });

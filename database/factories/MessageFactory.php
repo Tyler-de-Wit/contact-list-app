@@ -35,14 +35,14 @@ final class MessageFactory extends Factory
         $randomUserEmail = User::inRandomOrder()->first()?->email;
 
         return [
-            "user_id" => $randomUserId ?? User::factory(),
-            "topic_id" => $randomTopicId ?? Topic::factory(),
-            "contact_id" => $randomContactId ?? Contact::factory(),
-            "name" => fake()->word(),
-            "email" => $randomUserEmail,
-            "subject" => fake()->sentence(3),
-            "message" => fake()->paragraph(),
-            "read_at" => fake()->dateTime(),
+            'user_id' => $randomUserId ?? User::factory(),
+            'topic_id' => $randomTopicId ?? Topic::factory(),
+            'contact_id' => $randomContactId ?? Contact::factory(),
+            'name' => fake()->word(),
+            'email' => $randomUserEmail,
+            'subject' => fake()->sentence(3),
+            'message' => fake()->paragraph(),
+            'read_at' => fake()->dateTime(),
         ];
     }
 }

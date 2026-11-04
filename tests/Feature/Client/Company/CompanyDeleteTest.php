@@ -12,84 +12,84 @@ uses(RefreshDatabase::class);
 beforeEach(function (): void {
     $this->seed(CompanyAccessSeeder::class);
 
-    $this->user = User::factory()->create(["email_verified_at" => now()]);
-    $this->user->assignRole("client");
+    $this->user = User::factory()->create(['email_verified_at' => now()]);
+    $this->user->assignRole('client');
 
-    $this->company = Company::factory()->create(["name" => "unique name"]);
+    $this->company = Company::factory()->create(['name' => 'unique name']);
 });
 
-describe("Unauthenticated Delete Action", function (): void {
+describe('Unauthenticated Delete Action', function (): void {
     it(
-        "denies unauthenticated users from delete company confirmation",
+        'denies unauthenticated users from delete company confirmation',
         function (): void {
-            $response = $this->get(route("companies.delete-confirm", 1));
+            $response = $this->get(route('companies.delete-confirm', 1));
 
-            $response->assertRedirect(route("login"));
+            $response->assertRedirect(route('login'));
         },
     );
 
     it(
-        "denies unauthenticated users from destroying a company",
+        'denies unauthenticated users from destroying a company',
         function (): void {
-            $response = $this->delete(route("companies.destroy", 1));
+            $response = $this->delete(route('companies.destroy', 1));
 
-            $response->assertRedirect(route("login"));
+            $response->assertRedirect(route('login'));
         },
     );
 });
 
-describe("Authenticated Delete Action", function (): void {
-    it("shows delete confirmation for existing company", function (): void {
+describe('Authenticated Delete Action', function (): void {
+    it('shows delete confirmation for existing company', function (): void {
         $response = $this->actingAs($this->user)->get(
-            route("companies.delete-confirm", $this->company),
+            route('companies.delete-confirm', $this->company),
         );
 
         $response->assertStatus(200);
-        $response->assertSee("Confirm Delete");
+        $response->assertSee('Confirm Delete');
     });
 
-    it("redirects when deleting missing company", function (): void {
+    it('redirects when deleting missing company', function (): void {
         $response = $this->actingAs($this->user)->get(
-            route("companies.delete-confirm", 0),
+            route('companies.delete-confirm', 0),
         );
 
-        $response->assertRedirect(route("companies.index"));
-        $response->assertSessionHas("error");
+        $response->assertRedirect(route('companies.index'));
+        $response->assertSessionHas('error');
     });
 
-    it("fails destroy when company missing", function (): void {
+    it('fails destroy when company missing', function (): void {
         $response = $this->actingAs($this->user)->delete(
-            route("companies.destroy", 0),
+            route('companies.destroy', 0),
         );
 
-        $response->assertRedirect(route("companies.index"));
-        $response->assertSessionHas("error");
+        $response->assertRedirect(route('companies.index'));
+        $response->assertSessionHas('error');
     });
 
-    it("requires confirmation before deleting", function (): void {
+    it('requires confirmation before deleting', function (): void {
         $response = $this->actingAs($this->user)->delete(
-            route("companies.destroy", $this->company),
+            route('companies.destroy', $this->company),
             [
-                "confirmation_name" => null,
+                'confirmation_name' => null,
             ],
         );
 
         $response->assertRedirect(
-            route("companies.delete-confirm", $this->company),
+            route('companies.delete-confirm', $this->company),
         );
-        $response->assertSessionHas("error");
+        $response->assertSessionHas('error');
     });
 
-    it("deletes company with valid confirmation", function (): void {
+    it('deletes company with valid confirmation', function (): void {
         $response = $this->actingAs($this->user)->delete(
-            route("companies.destroy", $this->company),
+            route('companies.destroy', $this->company),
             [
-                "confirmation_name" => $this->company->name,
+                'confirmation_name' => $this->company->name,
             ],
         );
 
-        $this->assertDatabaseMissing("companies", [
-            "id" => $this->company->id,
+        $this->assertDatabaseMissing('companies', [
+            'id' => $this->company->id,
         ]);
     });
 });

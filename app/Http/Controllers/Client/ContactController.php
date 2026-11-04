@@ -19,25 +19,25 @@ final class ContactController extends Controller
      */
     public function index(Request $request)
     {
-        Gate::authorize("viewAny", Contact::class);
+        Gate::authorize('viewAny', Contact::class);
 
         $user = $request->user();
 
-        if ($user->hasRole("admin") | $user->hasRole("staff")) {
+        if ($user->hasRole('admin') | $user->hasRole('staff')) {
             // Eager load and paginate all the contacts from the database that aren't archived
             $contacts = Contact::active()
-                ->with(["user", "company"])
+                ->with(['user', 'company'])
                 ->paginate(6);
         } else {
             // Eager load and paginate all the contacts from the database that aren't archived and belong to the current user
             $contacts = Contact::active()
                 ->forCurrentUser()
-                ->with(["user", "company"])
+                ->with(['user', 'company'])
                 ->paginate(6);
         }
 
         // Return the index view with the contacts from the query
-        return view("client.contacts.index")->with("contacts", $contacts);
+        return view('client.contacts.index')->with('contacts', $contacts);
     }
 
     /**
@@ -45,12 +45,12 @@ final class ContactController extends Controller
      */
     public function create()
     {
-        Gate::authorize("create", Contact::class);
+        Gate::authorize('create', Contact::class);
 
         // Get all the companies to fill the company dropdown in the view
-        $companies = Company::pluck("name", "id");
+        $companies = Company::pluck('name', 'id');
 
-        return view("client.contacts.create")->with("companies", $companies);
+        return view('client.contacts.create')->with('companies', $companies);
     }
 
     /**
@@ -58,15 +58,15 @@ final class ContactController extends Controller
      */
     public function store(StoreContactRequest $request)
     {
-        Gate::authorize("create", Contact::class);
+        Gate::authorize('create', Contact::class);
 
         // Validate the request
         $validated = $request->validated();
 
         // Get the current authenticated user and the default archived status
         $data = [
-            "user_id" => auth()->id(),
-            "archived" => 0,
+            'user_id' => auth()->id(),
+            'archived' => 0,
         ];
 
         // Add the user and archived data to the request
@@ -76,7 +76,7 @@ final class ContactController extends Controller
         Contact::create($validated);
 
         // Redirect the user
-        return redirect(route("contacts.index"));
+        return redirect(route('contacts.index'));
     }
 
     /**
@@ -84,12 +84,12 @@ final class ContactController extends Controller
      */
     public function show(Request $request, Contact $contact)
     {
-        Gate::authorize("view", $contact);
+        Gate::authorize('view', $contact);
 
         $user = $request->user();
 
         // Get all contacts for admin and staff and only assigned to contacts for clients
-        if ($user->hasRole("admin") | $user->hasRole("staff")) {
+        if ($user->hasRole('admin') | $user->hasRole('staff')) {
             $contact = Contact::active()->findOrFail($contact->id);
         } else {
             $contact = Contact::active()
@@ -98,10 +98,10 @@ final class ContactController extends Controller
         }
 
         // Eager load the contact's company from the database
-        $contact->load("company");
+        $contact->load('company');
 
         // Return the show view with the contact from the query
-        return view("client.contacts.show", compact("contact"));
+        return view('client.contacts.show', compact('contact'));
     }
 
     /**
@@ -112,28 +112,28 @@ final class ContactController extends Controller
         $user = $request->user();
 
         // Get all contacts for admin and staff and only assigned to contacts for clients
-        if ($user->hasRole("admin") | $user->hasRole("staff")) {
+        if ($user->hasRole('admin') | $user->hasRole('staff')) {
             $contact = Contact::active()->find($id);
         } else {
             $contact = Contact::active()->forCurrentUser()->find($id);
         }
 
         // Redirect to index route if contact isn't found
-        if (!$contact) {
+        if ( ! $contact) {
             return redirect()
-                ->route("contacts.index")
-                ->with("error", "Contact not found.");
+                ->route('contacts.index')
+                ->with('error', 'Contact not found.');
         }
 
-        Gate::authorize("update", $contact);
+        Gate::authorize('update', $contact);
 
         // Get all the companies to fill the company dropdown in the view
-        $companies = Company::pluck("name", "id");
+        $companies = Company::pluck('name', 'id');
 
         // Return the edit view with the contact and companies from the query
-        return view("client.contacts.edit")->with([
-            "contact" => $contact,
-            "companies" => $companies,
+        return view('client.contacts.edit')->with([
+            'contact' => $contact,
+            'companies' => $companies,
         ]);
     }
 
@@ -142,12 +142,12 @@ final class ContactController extends Controller
      */
     public function update(UpdateContactRequest $request, Contact $contact)
     {
-        Gate::authorize("update", $contact);
+        Gate::authorize('update', $contact);
 
         $user = $request->user();
 
         // Get all contacts for admin and staff and only assigned to contacts for clients
-        if ($user->hasRole("admin") | $user->hasRole("staff")) {
+        if ($user->hasRole('admin') | $user->hasRole('staff')) {
             $contact = Contact::active()->findOrFail($contact->id);
         } else {
             $contact = Contact::active()
@@ -162,7 +162,7 @@ final class ContactController extends Controller
         $contact->update($validated);
 
         // Redirect the user
-        return redirect(route("contacts.index"));
+        return redirect(route('contacts.index'));
     }
 
     /**
@@ -173,26 +173,26 @@ final class ContactController extends Controller
         $user = $request->user();
 
         // Get all contacts for admin and staff and only assigned to contacts for clients
-        if ($user->hasRole("admin") | $user->hasRole("staff")) {
+        if ($user->hasRole('admin') | $user->hasRole('staff')) {
             $contact = Contact::active()->find($id);
         } else {
             $contact = Contact::active()->forCurrentUser()->find($id);
         }
 
         // Redirect to index route if contact isn't found
-        if (!$contact) {
+        if ( ! $contact) {
             return redirect()
-                ->route("contacts.index")
-                ->with("error", "Contact not found.");
+                ->route('contacts.index')
+                ->with('error', 'Contact not found.');
         }
 
-        Gate::authorize("delete", $contact);
+        Gate::authorize('delete', $contact);
 
         // Update archived field to true in the database
         $contact->archive();
 
         // Redirect the user
-        return redirect(route("contacts.index"));
+        return redirect(route('contacts.index'));
     }
 
     /**
@@ -200,25 +200,25 @@ final class ContactController extends Controller
      */
     public function archived(Request $request)
     {
-        Gate::authorize("viewAny", Contact::class);
+        Gate::authorize('viewAny', Contact::class);
 
         $user = $request->user();
 
-        if ($user->hasRole("admin") | $user->hasRole("staff")) {
+        if ($user->hasRole('admin') | $user->hasRole('staff')) {
             // Eager load and paginate all the contacts from the database that aren't archived
             $contacts = Contact::archived()
-                ->with(["user", "company"])
+                ->with(['user', 'company'])
                 ->paginate(6);
         } else {
             // Eager load and paginate all the contacts from the database that aren't archived and belong to the current user
             $contacts = Contact::archived()
                 ->forCurrentUser()
-                ->with(["user", "company"])
+                ->with(['user', 'company'])
                 ->paginate(6);
         }
 
         // Return the archived view with the archived contacts from the query
-        return view("client.contacts.archived")->with("contacts", $contacts);
+        return view('client.contacts.archived')->with('contacts', $contacts);
     }
 
     /**
@@ -229,25 +229,25 @@ final class ContactController extends Controller
         $user = $request->user();
 
         // Get all contacts for admin and staff and only assigned to contacts for clients
-        if ($user->hasRole("admin") | $user->hasRole("staff")) {
+        if ($user->hasRole('admin') | $user->hasRole('staff')) {
             $contact = Contact::archived()->find($id);
         } else {
             $contact = Contact::archived()->forCurrentUser()->find($id);
         }
 
         // Redirect to index route if contact isn't found
-        if (!$contact) {
+        if ( ! $contact) {
             return redirect()
-                ->route("contacts.index")
-                ->with("error", "Contact not found.");
+                ->route('contacts.index')
+                ->with('error', 'Contact not found.');
         }
 
-        Gate::authorize("update", $contact);
+        Gate::authorize('update', $contact);
 
         // Update archived field to false in the database
         $contact->restore();
 
         // Redirect the user
-        return redirect(route("contacts.index"));
+        return redirect(route('contacts.index'));
     }
 }

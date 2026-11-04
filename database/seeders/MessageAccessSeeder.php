@@ -16,40 +16,40 @@ final class MessageAccessSeeder extends Seeder
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
         $permissions = [
-            "messages.view",
-            "messages.view-any",
-            "messages.create",
-            "messages.update",
-            "messages.update-any",
-            "messages.delete",
-            "messages.delete-any",
+            'messages.view',
+            'messages.view-any',
+            'messages.create',
+            'messages.update',
+            'messages.update-any',
+            'messages.delete',
+            'messages.delete-any',
         ];
 
         foreach ($permissions as $name) {
-            Permission::findOrCreate($name, "web");
+            Permission::findOrCreate($name, 'web');
         }
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
         $roles = [
-            "client" => [
-                "messages.view",
-                "messages.create",
-                "messages.update",
-                "messages.delete",
+            'client' => [
+                'messages.view',
+                'messages.create',
+                'messages.update',
+                'messages.delete',
             ],
-            "staff" => [
-                "messages.view",
-                "messages.view-any",
-                "messages.create",
-                "messages.update",
-                "messages.update-any",
+            'staff' => [
+                'messages.view',
+                'messages.view-any',
+                'messages.create',
+                'messages.update',
+                'messages.update-any',
             ],
-            "admin" => $permissions,
+            'admin' => $permissions,
         ];
 
         foreach ($roles as $name => $grants) {
-            Role::findOrCreate($name, "web")->givePermissionTo($grants);
+            Role::findOrCreate($name, 'web')->givePermissionTo($grants);
         }
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();

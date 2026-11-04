@@ -16,40 +16,40 @@ final class CompanyAccessSeeder extends Seeder
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
         $permissions = [
-            "companies.view",
-            "companies.view-any",
-            "companies.create",
-            "companies.update",
-            "companies.update-any",
-            "companies.delete",
-            "companies.delete-any",
+            'companies.view',
+            'companies.view-any',
+            'companies.create',
+            'companies.update',
+            'companies.update-any',
+            'companies.delete',
+            'companies.delete-any',
         ];
 
         foreach ($permissions as $name) {
-            Permission::findOrCreate($name, "web");
+            Permission::findOrCreate($name, 'web');
         }
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
         $roles = [
-            "client" => [
-                "companies.view",
-                "companies.create",
-                "companies.update",
-                "companies.delete",
+            'client' => [
+                'companies.view',
+                'companies.create',
+                'companies.update',
+                'companies.delete',
             ],
-            "staff" => [
-                "companies.view",
-                "companies.view-any",
-                "companies.create",
-                "companies.update",
-                "companies.update-any",
+            'staff' => [
+                'companies.view',
+                'companies.view-any',
+                'companies.create',
+                'companies.update',
+                'companies.update-any',
             ],
-            "admin" => $permissions,
+            'admin' => $permissions,
         ];
 
         foreach ($roles as $name => $grants) {
-            Role::findOrCreate($name, "web")->givePermissionTo($grants);
+            Role::findOrCreate($name, 'web')->givePermissionTo($grants);
         }
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();

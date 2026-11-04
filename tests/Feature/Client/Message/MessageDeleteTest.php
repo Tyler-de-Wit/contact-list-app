@@ -12,87 +12,87 @@ uses(RefreshDatabase::class);
 beforeEach(function (): void {
     $this->seed(MessageAccessSeeder::class);
 
-    $this->user = User::factory()->create(["email_verified_at" => now()]);
-    $this->user->assignRole("client");
+    $this->user = User::factory()->create(['email_verified_at' => now()]);
+    $this->user->assignRole('client');
 
     $this->message = Message::factory()->create([
-        "name" => "unique name",
-        "email" => "client@example.com",
+        'name' => 'unique name',
+        'email' => 'client@example.com',
     ]);
 });
 
-describe("Unauthenticated Delete Action", function (): void {
+describe('Unauthenticated Delete Action', function (): void {
     it(
-        "denies unauthenticated users from delete message confirmation",
+        'denies unauthenticated users from delete message confirmation',
         function (): void {
-            $response = $this->get(route("messages.delete-confirm", 1));
+            $response = $this->get(route('messages.delete-confirm', 1));
 
-            $response->assertRedirect(route("login"));
+            $response->assertRedirect(route('login'));
         },
     );
 
     it(
-        "denies unauthenticated users from destroying a message",
+        'denies unauthenticated users from destroying a message',
         function (): void {
-            $response = $this->delete(route("messages.destroy", 1));
+            $response = $this->delete(route('messages.destroy', 1));
 
-            $response->assertRedirect(route("login"));
+            $response->assertRedirect(route('login'));
         },
     );
 });
 
-describe("Authenticated Delete Action", function (): void {
-    it("shows delete confirmation for existing message", function (): void {
+describe('Authenticated Delete Action', function (): void {
+    it('shows delete confirmation for existing message', function (): void {
         $response = $this->actingAs($this->user)->get(
-            route("messages.delete-confirm", $this->message),
+            route('messages.delete-confirm', $this->message),
         );
 
         $response->assertStatus(200);
-        $response->assertSee("Confirm Delete");
+        $response->assertSee('Confirm Delete');
     });
 
-    it("redirects when deleting missing message", function (): void {
+    it('redirects when deleting missing message', function (): void {
         $response = $this->actingAs($this->user)->get(
-            route("messages.delete-confirm", 0),
+            route('messages.delete-confirm', 0),
         );
 
-        $response->assertRedirect(route("messages.index"));
-        $response->assertSessionHas("error");
+        $response->assertRedirect(route('messages.index'));
+        $response->assertSessionHas('error');
     });
 
-    it("fails destroy when message missing", function (): void {
+    it('fails destroy when message missing', function (): void {
         $response = $this->actingAs($this->user)->delete(
-            route("messages.destroy", 0),
+            route('messages.destroy', 0),
         );
 
-        $response->assertRedirect(route("messages.index"));
-        $response->assertSessionHas("error");
+        $response->assertRedirect(route('messages.index'));
+        $response->assertSessionHas('error');
     });
 
-    it("requires confirmation before deleting", function (): void {
+    it('requires confirmation before deleting', function (): void {
         $response = $this->actingAs($this->user)->delete(
-            route("messages.destroy", $this->message),
+            route('messages.destroy', $this->message),
             [
-                "confirmation_name" => null,
+                'confirmation_name' => null,
             ],
         );
 
         $response->assertRedirect(
-            route("messages.delete-confirm", $this->message),
+            route('messages.delete-confirm', $this->message),
         );
-        $response->assertSessionHas("error");
+        $response->assertSessionHas('error');
     });
 
-    it("deletes message with valid confirmation", function (): void {
+    it('deletes message with valid confirmation', function (): void {
         $response = $this->actingAs($this->user)->delete(
-            route("messages.destroy", $this->message),
+            route('messages.destroy', $this->message),
             [
-                "confirmation_name" => $this->message->name,
+                'confirmation_name' => $this->message->name,
             ],
         );
 
-        $this->assertDatabaseMissing("messages", [
-            "id" => $this->message->id,
+        $this->assertDatabaseMissing('messages', [
+            'id' => $this->message->id,
         ]);
     });
 });

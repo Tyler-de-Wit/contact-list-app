@@ -27,27 +27,27 @@ final class UpdateMessageRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "contact_id" => ["sometimes", "required", "exists:contacts,id"],
-            "topic_id" => ["sometimes", "required"],
-            "name" => [
-                "sometimes",
-                "required",
-                "string",
-                "max:16",
+            'contact_id' => ['sometimes', 'required', 'exists:contacts,id'],
+            'topic_id' => ['sometimes', 'required'],
+            'name' => [
+                'sometimes',
+                'required',
+                'string',
+                'max:16',
                 Rule::unique(Message::class)->ignoreModel(
-                    $this->route("message"),
+                    $this->route('message'),
                 ),
             ],
-            "email" => [
-                "sometimes",
-                "required",
-                "string",
-                "max:255",
-                "email:rfc",
-                "exists:users",
+            'email' => [
+                'sometimes',
+                'required',
+                'string',
+                'max:255',
+                'email:rfc',
+                'exists:users',
             ],
-            "subject" => ["sometimes", "required", "string", "max:16"],
-            "message" => ["sometimes", "required", "string"],
+            'subject' => ['sometimes', 'required', 'string', 'max:16'],
+            'message' => ['sometimes', 'required', 'string'],
         ];
     }
 
@@ -57,12 +57,12 @@ final class UpdateMessageRequest extends FormRequest
     public function messages(): array
     {
         return [
-            "required" => "Please give a value for :attribute",
-            "nullable" => "You may leave :attribute empty",
-            "string" => ":attribute must contain text",
-            "max" => "Maximum length of :attribute is :max",
-            "unique" => "The :attribute has already been taken.",
-            "email" => "The email address must be in a valid format.",
+            'required' => 'Please give a value for :attribute',
+            'nullable' => 'You may leave :attribute empty',
+            'string' => ':attribute must contain text',
+            'max' => 'Maximum length of :attribute is :max',
+            'unique' => 'The :attribute has already been taken.',
+            'email' => 'The email address must be in a valid format.',
         ];
     }
 }

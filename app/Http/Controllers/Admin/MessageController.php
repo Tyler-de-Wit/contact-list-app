@@ -20,11 +20,11 @@ final class MessageController extends Controller
      */
     public function index()
     {
-        Gate::authorize("viewAny", Message::class);
+        Gate::authorize('viewAny', Message::class);
 
-        $messages = Message::orderBy("name")->paginate(6);
+        $messages = Message::orderBy('name')->paginate(6);
 
-        return view("admin.messages.index")->with("messages", $messages);
+        return view('admin.messages.index')->with('messages', $messages);
     }
 
     /**
@@ -32,22 +32,20 @@ final class MessageController extends Controller
      */
     public function create()
     {
-        Gate::authorize("create", Message::class);
+        Gate::authorize('create', Message::class);
 
         // Get all the topics to fill the topic dropdown in the view
-        $topics = Topic::pluck("name", "id");
+        $topics = Topic::pluck('name', 'id');
 
         // Get all the contacts to fill the contact dropdown in the view
         $contacts = Contact::active()
             ->forCurrentUser()
-            ->get(["id", "first_name", "last_name"])
-            ->mapWithKeys(function ($user) {
-                return [$user->id => "{$user->first_name} {$user->last_name}"];
-            });
+            ->get(['id', 'first_name', 'last_name'])
+            ->mapWithKeys(fn ($user) => [$user->id => "{$user->first_name} {$user->last_name}"]);
 
-        return view("admin.messages.create")->with([
-            "topics" => $topics,
-            "contacts" => $contacts,
+        return view('admin.messages.create')->with([
+            'topics' => $topics,
+            'contacts' => $contacts,
         ]);
     }
 
@@ -56,13 +54,13 @@ final class MessageController extends Controller
      */
     public function store(StoreMessageRequest $request)
     {
-        Gate::authorize("create", Message::class);
+        Gate::authorize('create', Message::class);
 
         $validated = $request->validated();
 
         // Get the current authenticated user to add to the request
         $data = [
-            "user_id" => auth()->id(),
+            'user_id' => auth()->id(),
         ];
 
         // Add the user and archived data to the request
@@ -70,9 +68,9 @@ final class MessageController extends Controller
 
         Message::create($validated);
 
-        return redirect(route("admin.messages.index"))->with(
-            "status",
-            "Message Created",
+        return redirect(route('admin.messages.index'))->with(
+            'status',
+            'Message Created',
         );
     }
 
@@ -81,17 +79,17 @@ final class MessageController extends Controller
      */
     public function show(Message $message)
     {
-        Gate::authorize("view", $message);
+        Gate::authorize('view', $message);
 
         $message->load([
-            "contact" => function ($query) {
+            'contact' => function ($query): void {
                 $query->active()->forCurrentUser();
             },
         ]);
 
-        $message->load("topic");
+        $message->load('topic');
 
-        return view("admin.messages.show")->with("message", $message);
+        return view('admin.messages.show')->with('message', $message);
     }
 
     /**
@@ -101,29 +99,27 @@ final class MessageController extends Controller
     {
         $message = Message::find($id);
 
-        if (!$message) {
+        if ( ! $message) {
             return redirect()
-                ->route("admin.messages.index")
-                ->with("error", "Message not found.");
+                ->route('admin.messages.index')
+                ->with('error', 'Message not found.');
         }
 
-        Gate::authorize("update", $message);
+        Gate::authorize('update', $message);
 
         // Get all the topics to fill the topic dropdown in the view
-        $topics = Topic::pluck("name", "id");
+        $topics = Topic::pluck('name', 'id');
 
         // Get all the contacts to fill the contact dropdown in the view
         $contacts = Contact::active()
             ->forCurrentUser()
-            ->get(["id", "first_name", "last_name"])
-            ->mapWithKeys(function ($user) {
-                return [$user->id => "{$user->first_name} {$user->last_name}"];
-            });
+            ->get(['id', 'first_name', 'last_name'])
+            ->mapWithKeys(fn ($user) => [$user->id => "{$user->first_name} {$user->last_name}"]);
 
-        return view("admin.messages.edit")->with([
-            "message" => $message,
-            "topics" => $topics,
-            "contacts" => $contacts,
+        return view('admin.messages.edit')->with([
+            'message' => $message,
+            'topics' => $topics,
+            'contacts' => $contacts,
         ]);
     }
 
@@ -132,12 +128,12 @@ final class MessageController extends Controller
      */
     public function update(UpdateMessageRequest $request, Message $message)
     {
-        Gate::authorize("update", $message);
+        Gate::authorize('update', $message);
 
         $validated = $request->validated();
         $message->update($validated);
 
-        return redirect(route("admin.messages.index"));
+        return redirect(route('admin.messages.index'));
     }
 
     /**
@@ -145,9 +141,9 @@ final class MessageController extends Controller
      */
     public function delete(Message $message)
     {
-        Gate::authorize("delete", $message);
+        Gate::authorize('delete', $message);
 
-        return view("admin.messages.delete")->with("message", $message);
+        return view('admin.messages.delete')->with('message', $message);
     }
 
     /**
@@ -158,26 +154,26 @@ final class MessageController extends Controller
         $message = Message::find($id);
 
         // Check if message exists
-        if (!$message) {
+        if ( ! $message) {
             return redirect()
-                ->route("admin.messages.index")
-                ->with("error", "Message not found.");
+                ->route('admin.messages.index')
+                ->with('error', 'Message not found.');
         }
 
-        Gate::authorize("delete", $message);
+        Gate::authorize('delete', $message);
 
         // Require confirmation before deleting topic
-        if ($request->input("confirmation_name") !== $message->name) {
+        if ($request->input('confirmation_name') !== $message->name) {
             return redirect()
-                ->route("admin.messages.delete-confirm", $message)
-                ->with("error", "Message name confirmation does not match.");
+                ->route('admin.messages.delete-confirm', $message)
+                ->with('error', 'Message name confirmation does not match.');
         }
 
         $message->delete();
 
-        return redirect(route("admin.messages.index"))->with(
-            "message",
-            "deleted",
+        return redirect(route('admin.messages.index'))->with(
+            'message',
+            'deleted',
         );
     }
 }

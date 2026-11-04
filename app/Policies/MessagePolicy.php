@@ -14,7 +14,7 @@ final class MessagePolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->can("messages.view") || $user->can("messages.view-any");
+        return $user->can('messages.view') || $user->can('messages.view-any');
     }
 
     /**
@@ -22,8 +22,8 @@ final class MessagePolicy
      */
     public function view(User $user, Message $message): bool
     {
-        return $user->can("messages.view-any") ||
-            ($message->user_id === $user->id && $user->can("messages.view"));
+        return $user->can('messages.view-any') ||
+            ($message->user_id === $user->id && $user->can('messages.view'));
     }
 
     /**
@@ -31,7 +31,7 @@ final class MessagePolicy
      */
     public function create(User $user): bool
     {
-        return $user->can("messages.create");
+        return $user->can('messages.create');
     }
 
     /**
@@ -39,8 +39,8 @@ final class MessagePolicy
      */
     public function update(User $user, Message $message): bool
     {
-        return $user->can("messages.update-any") ||
-            ($message->user_id === $user->id && $user->can("messages.update"));
+        return $user->can('messages.update-any') ||
+            ($message->user_id === $user->id && $user->can('messages.update'));
     }
 
     /**
@@ -48,7 +48,7 @@ final class MessagePolicy
      */
     public function delete(User $user, Message $message): bool
     {
-        return $user->can("messages.delete-any") ||
-            ($message->user_id === $user->id && $user->can("messages.delete"));
+        return $user->can('messages.delete-any') ||
+            ($message->user_id === $user->id && $user->can('messages.delete'));
     }
 }

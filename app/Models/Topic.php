@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
-#[Fillable(["user_id", "name", "description", "available"])]
+#[Fillable(['user_id', 'name', 'description', 'available'])]
 final class Topic extends Model
 {
     /** @use HasFactory<TopicFactory> */
@@ -32,6 +32,25 @@ final class Topic extends Model
     }
 
     /**
+     * Retrieve the model for a bound value using either id or ulid.
+     */
+    public function resolveRouteBinding($value, $field = null)
+    {
+        // If a specific field was requested via the route syntax (e.g., {project:slug})
+        if ($field) {
+            return $this->where($field, $value)->firstOrFail();
+        }
+
+        // Check for ULID and return model that matches it
+        if (is_string($value) && Str::isUlid($value)) {
+            return $this->where('id', $value)->firstOrFail();
+        }
+
+        // Return model for generic id
+        return $this->where($this->getKeyName(), $value)->firstOrFail();
+    }
+
+    /**
      * Mass assignable attributes (table fields)
      * Hidden from serialisation attributes (fields)
      *
@@ -46,24 +65,5 @@ final class Topic extends Model
     protected function casts(): array
     {
         return [];
-    }
-
-    /**
-     * Retrieve the model for a bound value using either id or ulid.
-     */
-    public function resolveRouteBinding($value, $field = null)
-    {
-        // If a specific field was requested via the route syntax (e.g., {project:slug})
-        if ($field) {
-            return $this->where($field, $value)->firstOrFail();
-        }
-
-        // Check for ULID and return model that matches it
-        if (is_string($value) && Str::isUlid($value)) {
-            return $this->where("id", $value)->firstOrFail();
-        }
-
-        // Return model for generic id
-        return $this->where($this->getKeyName(), $value)->firstOrFail();
     }
 }

@@ -16,7 +16,7 @@ final class UpdateTopicRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user() !== null;
+        return null !== $this->user();
     }
 
     /**
@@ -27,33 +27,33 @@ final class UpdateTopicRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "name" => [
-                "sometimes",
-                "string",
-                "max:16",
-                Rule::unique(Topic::class)->ignoreModel($this->route("topic")),
+            'name' => [
+                'sometimes',
+                'string',
+                'max:16',
+                Rule::unique(Topic::class)->ignoreModel($this->route('topic')),
             ],
-            "description" => ["nullable", "string"],
-            "available" => ["required", "boolean"],
+            'description' => ['nullable', 'string'],
+            'available' => ['required', 'boolean'],
         ];
     }
 
     public function messages(): array
     {
         return [
-            "required" => "Please give a value for :attribute",
-            "nullable" => "You may leave :attribute empty",
-            "string" => ":attribute must contain text",
-            "max" => "Maximum length of :attribute is :max",
-            "unique" => "The :attribute has already been taken.",
+            'required' => 'Please give a value for :attribute',
+            'nullable' => 'You may leave :attribute empty',
+            'string' => ':attribute must contain text',
+            'max' => 'Maximum length of :attribute is :max',
+            'unique' => 'The :attribute has already been taken.',
         ];
     }
 
     protected function prepareForValidation(): void
     {
-        if (!$this->filled("available")) {
+        if ( ! $this->filled('available')) {
             $this->merge([
-                "available" => false,
+                'available' => false,
             ]);
         }
     }

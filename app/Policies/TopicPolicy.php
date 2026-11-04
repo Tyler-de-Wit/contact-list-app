@@ -14,7 +14,7 @@ final class TopicPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->can("topics.view") || $user->can("topics.view-any");
+        return $user->can('topics.view') || $user->can('topics.view-any');
     }
 
     /**
@@ -22,8 +22,8 @@ final class TopicPolicy
      */
     public function view(User $user, Topic $topic): bool
     {
-        return $user->can("topics.view-any") ||
-            ($topic->user_id === $user->id && $user->can("topics.view"));
+        return $user->can('topics.view-any') ||
+            ($topic->user_id === $user->id && $user->can('topics.view'));
     }
 
     /**
@@ -31,7 +31,7 @@ final class TopicPolicy
      */
     public function create(User $user): bool
     {
-        return $user->can("topics.create");
+        return $user->can('topics.create');
     }
 
     /**
@@ -39,8 +39,8 @@ final class TopicPolicy
      */
     public function update(User $user, Topic $topic): bool
     {
-        return $user->can("topics.update-any") ||
-            ($topic->user_id === $user->id && $user->can("topics.update"));
+        return $user->can('topics.update-any') ||
+            ($topic->user_id === $user->id && $user->can('topics.update'));
     }
 
     /**
@@ -48,7 +48,7 @@ final class TopicPolicy
      */
     public function delete(User $user, Topic $topic): bool
     {
-        return $user->can("topics.delete-any") ||
-            ($topic->user_id === $user->id && $user->can("topics.delete"));
+        return $user->can('topics.delete-any') ||
+            ($topic->user_id === $user->id && $user->can('topics.delete'));
     }
 }

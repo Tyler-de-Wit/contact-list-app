@@ -24,10 +24,10 @@ final class TopicFactory extends Factory
         $randomUserId = User::inRandomOrder()->first()?->id;
 
         return [
-            "user_id" => $randomUserId ?? User::factory(),
-            "name" => fake()->unique()->word(),
-            "description" => fake()->sentence(),
-            "available" => fake()->boolean(0.5),
+            'user_id' => $randomUserId ?? User::factory(),
+            'name' => fake()->unique()->word(),
+            'description' => fake()->sentence(),
+            'available' => fake()->boolean(0.5),
         ];
     }
 }

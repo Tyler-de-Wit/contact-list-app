@@ -22,14 +22,14 @@ final class Contact extends Model
      * @var list<string>
      */
     protected $fillable = [
-        "user_id",
-        "companies_id",
-        "first_name",
-        "last_name",
-        "email",
-        "phone_number",
-        "notes",
-        "archived",
+        'user_id',
+        'companies_id',
+        'first_name',
+        'last_name',
+        'email',
+        'phone_number',
+        'notes',
+        'archived',
     ];
 
     /**
@@ -37,7 +37,7 @@ final class Contact extends Model
      */
     public function company(): BelongsTo
     {
-        return $this->belongsTo(Company::class, "companies_id");
+        return $this->belongsTo(Company::class, 'companies_id');
     }
 
     /**
@@ -61,7 +61,7 @@ final class Contact extends Model
      */
     public function archive(): void
     {
-        $this->update(["archived" => 1]);
+        $this->update(['archived' => 1]);
     }
 
     /**
@@ -69,7 +69,7 @@ final class Contact extends Model
      */
     public function restore(): void
     {
-        $this->update(["archived" => 0]);
+        $this->update(['archived' => 0]);
     }
 
     /**
@@ -77,7 +77,7 @@ final class Contact extends Model
      */
     public function scopeActive(Builder $query): Builder
     {
-        return $query->where("archived", 0);
+        return $query->where('archived', 0);
     }
 
     /**
@@ -85,7 +85,7 @@ final class Contact extends Model
      */
     public function scopeArchived(Builder $query): Builder
     {
-        return $query->where("archived", 1);
+        return $query->where('archived', 1);
     }
 
     /**
@@ -93,6 +93,6 @@ final class Contact extends Model
      */
     public function scopeForCurrentUser(Builder $query): Builder
     {
-        return $query->where("user_id", Auth::id());
+        return $query->where('user_id', Auth::id());
     }
 }

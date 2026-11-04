@@ -19,14 +19,14 @@ final class Message extends Model
      * Mass assignable attributes (table fields)
      */
     protected $fillable = [
-        "name",
-        "email",
-        "subject",
-        "topic_id",
-        "contact_id",
-        "user_id",
-        "message",
-        "read_at",
+        'name',
+        'email',
+        'subject',
+        'topic_id',
+        'contact_id',
+        'user_id',
+        'message',
+        'read_at',
     ];
 
     /**
@@ -42,16 +42,6 @@ final class Message extends Model
     public function isRead(): bool
     {
         return isset($this->read_at) && $this->read_at;
-    }
-
-    /**
-     * Attribute (type) casting
-     */
-    protected function casts(): array
-    {
-        return [
-            "read_at" => "datetime",
-        ];
     }
 
     /**
@@ -76,5 +66,15 @@ final class Message extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Attribute (type) casting
+     */
+    protected function casts(): array
+    {
+        return [
+            'read_at' => 'datetime',
+        ];
     }
 }
