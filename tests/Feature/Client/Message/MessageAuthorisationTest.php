@@ -65,12 +65,14 @@ describe("Authorised Read Action", function (): void {
 
     test("client and staff cannot enter admin routes", function (): void {
         $this->actingAs($this->client)
-            ->get(route("admin.index"))
+            ->get(route("admin.dashboard"))
             ->assertForbidden();
         $this->actingAs($this->staff)
-            ->get(route("admin.index"))
+            ->get(route("admin.dashboard"))
             ->assertForbidden();
-        $this->actingAs($this->admin)->get(route("admin.index"))->assertOk();
+        $this->actingAs($this->admin)
+            ->get(route("admin.dashboard"))
+            ->assertOk();
     });
 });
 
