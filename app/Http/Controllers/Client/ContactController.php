@@ -27,13 +27,13 @@ final class ContactController extends Controller
             // Eager load and paginate all the contacts from the database that aren't archived
             $contacts = Contact::active()
                 ->with(["user", "company"])
-                ->paginate(3);
+                ->paginate(6);
         } else {
             // Eager load and paginate all the contacts from the database that aren't archived and belong to the current user
             $contacts = Contact::active()
                 ->forCurrentUser()
                 ->with(["user", "company"])
-                ->paginate(3);
+                ->paginate(6);
         }
 
         // Return the index view with the contacts from the query
@@ -208,13 +208,13 @@ final class ContactController extends Controller
             // Eager load and paginate all the contacts from the database that aren't archived
             $contacts = Contact::archived()
                 ->with(["user", "company"])
-                ->paginate(3);
+                ->paginate(6);
         } else {
             // Eager load and paginate all the contacts from the database that aren't archived and belong to the current user
             $contacts = Contact::archived()
                 ->forCurrentUser()
                 ->with(["user", "company"])
-                ->paginate(3);
+                ->paginate(6);
         }
 
         // Return the archived view with the archived contacts from the query

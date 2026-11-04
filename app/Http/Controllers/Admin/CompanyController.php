@@ -20,7 +20,7 @@ final class CompanyController extends Controller
     {
         Gate::authorize("viewAny", Company::class);
 
-        $companies = Company::orderBy("name")->paginate(3);
+        $companies = Company::orderBy("name")->paginate(6);
 
         return view("admin.companies.index")->with("companies", $companies);
     }

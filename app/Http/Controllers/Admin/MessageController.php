@@ -22,7 +22,7 @@ final class MessageController extends Controller
     {
         Gate::authorize("viewAny", Message::class);
 
-        $messages = Message::orderBy("name")->paginate(3);
+        $messages = Message::orderBy("name")->paginate(6);
 
         return view("admin.messages.index")->with("messages", $messages);
     }

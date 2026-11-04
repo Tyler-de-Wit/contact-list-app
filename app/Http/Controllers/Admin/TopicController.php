@@ -20,7 +20,7 @@ final class TopicController extends Controller
     {
         Gate::authorize("viewAny", Topic::class);
 
-        $topics = Topic::orderBy("name")->with("messages")->paginate(3);
+        $topics = Topic::orderBy("name")->with("messages")->paginate(6);
 
         return view("admin.topics.index")->with("topics", $topics);
     }
