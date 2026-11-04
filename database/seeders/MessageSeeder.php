@@ -20,6 +20,6 @@ final class MessageSeeder extends Seeder
         // 2) A website oopsie message (unavailable topic)
         // 3) A message for another available topic
 
-        Message::factory()->count(4)->create();
+        Message::factory()->count(12)->create();
     }
 }
