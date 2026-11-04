@@ -14,6 +14,6 @@ final class ContactSeeder extends Seeder
      */
     public function run(): void
     {
-        Contact::factory()->count(100)->create();
+        Contact::factory()->count(20)->create();
     }
 }
