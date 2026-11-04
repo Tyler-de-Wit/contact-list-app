@@ -75,6 +75,18 @@ Route::middleware("auth")->group(function (): void {
         "contacts.index",
     );
 
+    // Show all archived contacts
+    Route::get("/contacts/archived", [
+        ContactController::class,
+        "archived",
+    ])->name("contacts.archived");
+
+    // Restore a contact
+    Route::put("/contacts/restore/{contact}", [
+        ContactController::class,
+        "restore",
+    ])->name("contacts.restore");
+
     // Show new contact form
     Route::get("/contacts/create", [ContactController::class, "create"])->name(
         "contacts.create",
