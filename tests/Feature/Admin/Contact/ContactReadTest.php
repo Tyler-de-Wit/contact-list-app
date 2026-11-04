@@ -34,6 +34,15 @@ describe("Unauthenticated Read Action", function (): void {
             $response->assertRedirect(route("login"));
         },
     );
+
+    it(
+        "denies unauthenticated users from browsing archived contacts",
+        function (): void {
+            $response = $this->get(route("admin.contacts.archived"));
+
+            $response->assertRedirect(route("login"));
+        },
+    );
 });
 
 describe("Authenticated Read Action", function (): void {
