@@ -44,6 +44,15 @@ describe("Unauthenticated Update Action", function (): void {
             $response->assertStatus(405);
         },
     );
+
+    it(
+        "denies unauthenticated users from restoring a contact",
+        function (): void {
+            $response = $this->put(route("admin.contacts.restore", 1));
+
+            $response->assertRedirect(route("login"));
+        },
+    );
 });
 
 describe("Authenticated Update Action", function (): void {
