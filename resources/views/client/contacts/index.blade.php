@@ -6,9 +6,14 @@
     <section class="py-4 mx-8 space-y-4 ">
         <header class="flex justify-between">
             <h3 class="text-2xl font-bold text-zinc-700">Contacts</h3>
-            @can("create", \App\Models\Contact::class)
-                <x-primary-link-button href="{{ route('contacts.create') }}">Add Contact</x-primary-link-button>
-            @endcan
+            <div>
+                @can("viewAny", \App\Models\Contact::class)
+                    <x-secondary-link-button href="{{ route('contacts.archived') }}" class="me-2">View Archived Contacts</x-secondary-link-button>
+                @endcan
+                @can("create", \App\Models\Contact::class)
+                    <x-primary-link-button href="{{ route('contacts.create') }}">Add Contact</x-primary-link-button>
+                @endcan
+            </div>
         </header>
 
         <div class="overflow-x-auto rounded border border-gray-300 shadow-sm">
