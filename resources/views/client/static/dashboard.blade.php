@@ -116,6 +116,29 @@
                     {{ __("You're logged in!") }}
                 </div>
             </div>
+            <div class="grow bg-white overflow-hidden shadow-sm sm:rounded-lg p-4 md:hidden mt-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <a href="{{ route('companies.index') }}" class="block p-6 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-50 transition duration-200">
+                        <h5 class="mb-2 text-xl font-bold tracking-tight text-gray-900">Companies</h5>
+                        <p class="font-normal text-gray-700">View the companies that the contacts belong to.</p>
+                    </a>
+
+                    <a href="{{ route('contacts.index') }}" class="block p-6 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-50 transition duration-200">
+                        <h5 class="mb-2 text-xl font-bold tracking-tight text-gray-900">Contacts</h5>
+                        <p class="font-normal text-gray-700">View all the contacts and their contact information.</p>
+                    </a>
+
+                    <a href="{{ route('topics.index') }}" class="block p-6 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-50 transition duration-200">
+                        <h5 class="mb-2 text-xl font-bold tracking-tight text-gray-900">Topics</h5>
+                        <p class="font-normal text-gray-700">View all the topics for the messages.</p>
+                    </a>
+
+                    <a href="{{ route('messages.index') }}" class="block p-6 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-50 transition duration-200">
+                        <h5 class="mb-2 text-xl font-bold tracking-tight text-gray-900">Messages</h5>
+                        <p class="font-normal text-gray-700">View all the messages for the application.</p>
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
 </x-app-layout>
