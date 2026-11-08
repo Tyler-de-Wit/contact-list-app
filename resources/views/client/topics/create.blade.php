@@ -12,19 +12,19 @@
             <form action="{{ route('topics.store') }}" method="post" class="flex flex-col p-4 bg-white">
                 @csrf
 
-                <div class="p-4 w-1/2">
+                <div class="p-4 w-full md:w-1/2">
                     <x-input-label for="name">Name:</x-input-label>
                     <x-text-input id="name" name="name" type="text" placeholder="Name of topic" value="{{ old('name')??'' }}" autocomplete="name" class="w-full"/>
                     <x-input-error :messages="$errors->first('name')" class="my-2"/>
                 </div>
 
-                <div class="p-4 w-1/2">
+                <div class="p-4 w-full md:w-1/2">
                     <x-input-label for="description">Description:</x-input-label>
                     <x-textarea id="description" name="description" type="text" :value="old('description')??''" placeholder="Topic Description" autocomplete="description"/>
                     <x-input-error :messages="$errors->first('description')" class="my-2"/>
                 </div>
 
-                <div class="p-4 w-1/2">
+                <div class="p-4 w-full md:w-1/2">
                     <x-input-label for="">Available:</x-input-label>
                     <label for="available" class="relative block h-8 w-14 rounded-full bg-gray-300 transition-colors [-webkit-tap-highlight-color:transparent] has-checked:bg-green-500">
                         <input type="checkbox" value="1" id="available" name="available" class="peer sr-only">
@@ -32,7 +32,7 @@
                     </label>
                 </div>
 
-                <div class="p-4 w-1/2 flex gap-4">
+                <div class="p-4 w-full md:w-1/2 flex gap-4">
                     <x-primary-button type="submit" class="px-12">Save</x-primary-button>
                     <x-secondary-link-button href="{{ route('topics.index') }}" class="px-8">Cancel</x-secondary-link-button>
                 </div>

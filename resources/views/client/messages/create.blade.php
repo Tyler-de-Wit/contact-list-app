@@ -13,7 +13,7 @@
                 @csrf
 
                 {{-- Topic --}}
-                <div class="p-4 w-1/2">
+                <div class="p-4 w-full md:w-1/2">
                     <x-input-label for="topic">Topic:</x-input-label>
                     <select id="topic" name="topic_id" class="w-full rounded-md p-2 py-1 border-zinc-300 focus:border-sky-500 focus:ring-sky-500 rounded-md shadow shadow-zinc-500/50">
                         <option value="" disabled selected hidden>Choose a topic</option>
@@ -25,7 +25,7 @@
                 </div>
 
                 {{-- Contact --}}
-                <div class="p-4 w-1/2" style="display: none;" id="contact-dropdown">
+                <div class="p-4 w-full md:w-1/2" style="display: none;" id="contact-dropdown">
                     <x-input-label for="contact">Contact:</x-input-label>
                     <select id="contact" name="contact_id" class="w-full rounded-md p-2 py-1 border-zinc-300 focus:border-sky-500 focus:ring-sky-500 rounded-md shadow shadow-zinc-500/50">
                         <option value="" disabled selected hidden>Choose a contact</option>
@@ -37,34 +37,34 @@
                 </div>
 
                 {{-- Name --}}
-                <div class="p-4 w-1/2">
+                <div class="p-4 w-full md:w-1/2">
                     <x-input-label for="name">Name:</x-input-label>
                     <x-text-input id="name" name="name" type="text" placeholder="Message's Name" value="{{ old('name') ?? '' }}"  class="w-full" />
                     <x-input-error :messages="$errors->first('name')" class="my-2" />
                 </div>
 
                 {{-- Email --}}
-                <div class="p-4 w-1/2">
+                <div class="p-4 w-full md:w-1/2">
                     <x-input-label for="email">Email:</x-input-label>
                     <x-text-input id="email" name="email" type="text" placeholder="Contact's Email Address" value="{{ old('email') ?? '' }}"  class="w-full" />
                     <x-input-error :messages="$errors->first('email')" class="my-2" />
                 </div>
 
                 {{-- Subject --}}
-                <div class="p-4 w-1/2">
+                <div class="p-4 w-full md:w-1/2">
                     <x-input-label for="subject">Subject:</x-input-label>
                     <x-text-input id="subject" name="subject" type="text" placeholder="Message's Subject" value="{{ old('subject') ?? '' }}"  class="w-full" />
                     <x-input-error :messages="$errors->first('subject')" class="my-2" />
                 </div>
 
                 {{-- Message --}}
-                <div class="p-4 w-1/2">
+                <div class="p-4 w-full md:w-1/2">
                     <x-input-label for="message">Message:</x-input-label>
                     <x-textarea id="message" name="message" type="text" :value="old('message') ?? ''" placeholder="The message content" />
                     <x-input-error :messages="$errors->first('message')" class="my-2" />
                 </div>
 
-                <div class="p-4 w-1/2 flex gap-4">
+                <div class="p-4 w-full md:w-1/2 flex gap-4">
                     <x-primary-button type="submit" class="px-12">Save</x-primary-button>
                     <x-secondary-link-button href="{{ route('messages.index') }}" class="px-8">Cancel</x-secondary-link-button>
                 </div>
