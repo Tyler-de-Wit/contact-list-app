@@ -17,11 +17,11 @@
 <body class="font-sans antialiased">
 <div class="min-h-screen bg-zinc-100 flex flex-row">
 
-    <nav class="basic-1/4 h-screen sticky top-0">
+    <nav class="z-40 shrink-0 md:sticky md:top-0 md:h-screen">
         @include('layouts/client-navigation')
     </nav>
 
-    <div class="grow flex flex-col">
+    <div class="flex min-w-0 grow flex-col pt-14 md:pt-0">
 
         <!-- Page Heading -->
         @isset($header)
@@ -33,7 +33,7 @@
         @endisset
 
         <!-- Page Content -->
-        <main class="h-max">
+        <main class="grow">
             {{ $slot }}
         </main>
 
