@@ -4,9 +4,9 @@
     </x-slot>
 
     <section class="py-4 mx-8 space-y-4 ">
-        <header class="flex justify-between">
+        <header class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <h3 class="text-2xl font-bold text-zinc-700">Contacts</h3>
-            <div>
+            <div class="flex flex-col gap-2 sm:flex-row">
                 @can("viewAny", \App\Models\Contact::class)
                     <x-secondary-link-button href="{{ route('contacts.archived') }}" class="me-2">View Archived Contacts</x-secondary-link-button>
                 @endcan
@@ -16,7 +16,7 @@
             </div>
         </header>
 
-        <div class="overflow-x-auto rounded border border-gray-300 shadow-sm">
+        <div class="relative overflow-x-auto rounded border border-gray-300 shadow-sm">
             <table class="min-w-full divide-y-2 divide-gray-200 bg-white">
                 <thead class="ltr:text-left rtl:text-right bg-gray-700 dark:bg-gray-800">
                 <tr class="*:font-medium  text-gray-200 dark:text-gray-300 ">
@@ -41,28 +41,30 @@
                             <td class="px-3 py-2 whitespace-nowrap">{{ $contact->last_name }}</td>
                             <td class="px-3 py-2 whitespace-nowrap w-full">{{ $contact->email }}</td>
                             <td class="px-3 py-2 whitespace-nowrap flex gap-2 shrink">
-                                @can("view", $contact)
-                                    <x-primary-link-button href="{{ route('contacts.show', $contact) }}" class="hover:bg-green-800!">
-                                        <i class="fa-solid fa-eye"></i>
-                                        <span class="sr-only">Show</span>
-                                    </x-primary-link-button>
-                                @endcan
-                                @can("update", $contact)
-                                    <x-primary-link-button href="{{ route('contacts.edit', $contact) }}" class="hover:bg-amber-800!">
-                                        <i class="fa-solid fa-edit"></i>
-                                        <span class="sr-only">Edit</span>
-                                    </x-primary-link-button>
-                                @endcan
-                                @can("delete", $contact)
-                                    <form action="{{ route('contacts.destroy', $contact) }}" method="post">
-                                        @csrf
-                                        @method('delete')
-                                        <x-secondary-button class="hover:bg-red-800! hover:text-white!" type="submit">
-                                            <i class="fa-solid fa-trash"></i>
-                                            <span class="sr-only">Delete</span>
-                                        </x-secondary-button>
-                                    </form>
-                                @endcan
+                                <div class="flex gap-2">
+                                    @can("view", $contact)
+                                        <x-primary-link-button href="{{ route('contacts.show', $contact) }}" class="hover:bg-green-800!">
+                                            <i class="fa-solid fa-eye"></i>
+                                            <span class="sr-only">Show</span>
+                                        </x-primary-link-button>
+                                    @endcan
+                                    @can("update", $contact)
+                                        <x-primary-link-button href="{{ route('contacts.edit', $contact) }}" class="hover:bg-amber-800!">
+                                            <i class="fa-solid fa-edit"></i>
+                                            <span class="sr-only">Edit</span>
+                                        </x-primary-link-button>
+                                    @endcan
+                                    @can("delete", $contact)
+                                        <form action="{{ route('contacts.destroy', $contact) }}" method="post">
+                                            @csrf
+                                            @method('delete')
+                                            <x-secondary-button class="hover:bg-red-800! hover:text-white!" type="submit">
+                                                <i class="fa-solid fa-trash"></i>
+                                                <span class="sr-only">Delete</span>
+                                            </x-secondary-button>
+                                        </form>
+                                    @endcan
+                                </div>
                             </td>
                         </tr>
                     @endforeach
@@ -71,7 +73,7 @@
                 </tbody>
                 <tfoot>
                 <tr>
-                    <td colspan="5" class="px-3 py-2 whitespace-nowrap">
+                    <td colspan="5" class="px-3 py-2 whitespace-normal">
                         {{ $contacts->links() }}
                     </td>
                 </tr>
