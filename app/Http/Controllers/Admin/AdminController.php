@@ -22,7 +22,7 @@ final class AdminController extends Controller
     public function dashboard()
     {
         // Resource statistics totals
-        $contactsCount = Contact::count();
+        $contactsCount = Contact::where('archived', '!=', true)->count();
         $companiesCount = Company::count();
         $topicsCount = Topic::count();
         $messagesCount = Message::count();
