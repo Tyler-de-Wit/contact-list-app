@@ -27,8 +27,8 @@ npm --version
 ### Step 1: Clone the repository
 
 ```bash
-git clone <https://github.com/NM-TAFE/at2-part-a-contact-list-application-Tyler-de-Wit.git>
-cd <at2-part-a-contact-list-application-Tyler-de-Wit>
+git clone -b feat/integration-and-improvement https://github.com/NM-TAFE/at2-part-a-contact-list-application-Tyler-de-Wit.git
+cd at2-part-a-contact-list-application-Tyler-de-Wit
 ```
 
 ### Step 2: Create the database
@@ -71,12 +71,38 @@ The application provides the following functionality.
 - Authenticate users.
 - Only allow users to access contacts that belong to them.
 
+### Authorisation
+
+- Authorise users.
+- Only allow users to access and perform CRUD actions on resources based on their role.
+
 ### Contact Management
 
 - Create and view contacts.
 - Update existing contact records.
 - Delete contact records where permitted.
 - Associate contacts with their relevant companies and users.
+
+### Company Management
+
+- Create and view companies.
+- Update existing company records.
+- Delete company records where permitted.
+- Associate companies with their relevant contacts and users.
+
+### Topic Management
+
+- Create and view topics.
+- Update existing topic records.
+- Delete topic records where permitted.
+- Associate topics with their relevant messsages and users.
+
+### Message Management
+
+- Create and view messages.
+- Update existing message records.
+- Delete message records where permitted.
+- Associate messages with their relevant topics and users.
 
 ### Data Validation and Database Operations
 
@@ -101,6 +127,20 @@ npm run dev
 Open the local URL displayed in the terminal, typically:
 
 http://127.0.0.1:8000
+
+### User Accounts
+
+Authenticate and Authorise with these credentials
+
+| User          |         Email          |  Password |
+| :------------ | :--------------------: | --------: |
+| Super Admin   | supervisor@example.com | Password1 |
+| Administrator |   admin@example.com    | Password1 |
+| Staff         |   staff@example.com    | Password1 |
+| Client I      |   client@example.com   | Password1 |
+| Client II     |  client2@example.com   | Password1 |
+| Client III    |  client3@example.com   | Password1 |
+| Client IV     |  client4@example.com   | Password1 |
 
 ## 6. Running Tests
 
