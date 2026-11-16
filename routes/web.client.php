@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\Client\CompanyController;
 use App\Http\Controllers\Client\ContactController;
 use App\Http\Controllers\Client\DashboardController;
+use App\Http\Controllers\Client\MessageController;
 use App\Http\Controllers\Client\ProfileController;
 use App\Http\Controllers\Client\TopicController;
 use Illuminate\Support\Facades\Route;
@@ -37,21 +38,6 @@ Route::middleware("auth")->group(function (): void {
         );
 
     Route::resource("topics", TopicController::class);
-
-    // ------------ Companies ------------//
-    // Route Names: companies.*
-    Route::get("/companies/{company}/delete", [
-        CompanyController::class,
-        "delete",
-    ])
-        ->name("companies.delete-confirm")
-        ->missing(
-            fn() => redirect()
-                ->route("companies.index")
-                ->with("error", "Company not found."),
-        );
-
-    Route::resource("companies", CompanyController::class);
 
     // ------------ Contacts ------------//
     // Show all contacts

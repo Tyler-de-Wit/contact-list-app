@@ -32,21 +32,6 @@ Route::middleware(["auth", "verified", "role:admin"])
 
         Route::resource("topics", TopicController::class);
 
-        // ------------ Companies ------------//
-        // Route Names: admin.companies.*
-        Route::get("/companies/{company}/delete", [
-            CompanyController::class,
-            "delete",
-        ])
-            ->name("companies.delete-confirm")
-            ->missing(
-                fn() => redirect()
-                    ->route("admin.companies.index")
-                    ->with("error", "Company not found."),
-            );
-
-        Route::resource("companies", CompanyController::class);
-
         // ------------ Users ------------//
         Route::get("/users", [AdminController::class, "index"])->name(
             "users.index",
