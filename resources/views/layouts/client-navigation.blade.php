@@ -54,16 +54,6 @@
                             {{ __('Contacts') }}
                         </x-side-nav-link>
 
-                        <x-side-nav-link :href="route('companies.index')" :active="request()->routeIs('admin.companies.*')">
-                            <i class="fa-solid fa-building group-hover:text-zinc-500 text-lg!"></i>
-                            {{ __('Companies') }}
-                        </x-side-nav-link>
-
-                        <x-side-nav-link :href="route('messages.index')" :active="request()->routeIs('admin.messages.*')">
-                            <i class="fa-solid fa-message group-hover:text-zinc-500 text-lg!"></i>
-                            {{ __('Messages') }}
-                        </x-side-nav-link>
-
                         <x-side-nav-link :href="route('topics.index')" :active="request()->routeIs('admin.topics.*')">
                             <i class="fa-solid fa-tag group-hover:text-zinc-500 text-lg! text-lg!"></i>
                             {{ __('Topics') }}
