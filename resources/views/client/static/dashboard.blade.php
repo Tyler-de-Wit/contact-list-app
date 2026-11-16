@@ -6,7 +6,7 @@
     </x-slot>
 
     <div class="py-8 grid grid-cols-1 space-y-4 max-w-7xl mx-auto">
-        <div class="w-full sm:px-6 lg:px-8 hidden md:visible md:grid lg:grid-cols-3 gap-4">
+        <div class="w-full sm:px-6 lg:px-8 hidden md:visible md:grid lg:grid-cols-2 gap-4">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
 
                 <article class="m-4">
@@ -26,11 +26,6 @@
 
                         </div>
                     </header>
-
-                    <p class="mt-2 text-pretty text-zinc-800">
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit, placeat facere? Iste
-                        nostrum odio magnam?
-                    </p>
 
                     <dl class="mt-2 text-pretty text-zinc-600 grid grid-cols-1 md:grid-cols-4 ">
                         <dt class="col-span-1">Email</dt>
@@ -87,15 +82,21 @@
                             <i class="fa-solid fa-comment text-2xl"></i>
                             <span class="sr-only">Signal</span>
                         </a>
-
-
                     </footer>
                 </article>
             </div>
 
-            <div class="grow bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-zinc-900">
-                    {{ __("You're logged in!") }}
+            <div class="grow bg-white overflow-hidden shadow-sm sm:rounded-lg p-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <a href="{{ route('contacts.index') }}" class="block p-6 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-50 transition duration-200">
+                        <h5 class="mb-2 text-xl font-bold tracking-tight text-gray-900">Contacts</h5>
+                        <p class="font-normal text-gray-700">View all the contacts and their contact information.</p>
+                    </a>
+
+                    <a href="{{ route('topics.index') }}" class="block p-6 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-50 transition duration-200">
+                        <h5 class="mb-2 text-xl font-bold tracking-tight text-gray-900">Topics</h5>
+                        <p class="font-normal text-gray-700">View all the topics for the messages.</p>
+                    </a>
                 </div>
             </div>
         </div>
@@ -103,6 +104,19 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-zinc-900">
                     {{ __("You're logged in!") }}
+                </div>
+            </div>
+            <div class="grow bg-white overflow-hidden shadow-sm sm:rounded-lg p-4 md:hidden mt-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <a href="{{ route('contacts.index') }}" class="block p-6 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-50 transition duration-200">
+                        <h5 class="mb-2 text-xl font-bold tracking-tight text-gray-900">Contacts</h5>
+                        <p class="font-normal text-gray-700">View all the contacts and their contact information.</p>
+                    </a>
+
+                    <a href="{{ route('topics.index') }}" class="block p-6 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-50 transition duration-200">
+                        <h5 class="mb-2 text-xl font-bold tracking-tight text-gray-900">Topics</h5>
+                        <p class="font-normal text-gray-700">View all the topics for the messages.</p>
+                    </a>
                 </div>
             </div>
         </div>
