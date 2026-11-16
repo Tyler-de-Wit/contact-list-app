@@ -150,4 +150,41 @@ final class ContactController extends Controller
         // Redirect the user
         return redirect(route("admin.contacts.index"));
     }
+
+    /**
+     * Display a listing of the archived contacts.
+     */
+    public function archived()
+    {
+        // Eager load and paginate all the contacts from the database that are archived
+        $contacts = Contact::archived()
+            ->forCurrentUser()
+            ->with(["user", "company"])
+            ->paginate(6);
+
+        // Return the archived view with the archived contacts from the query
+        return view("admin.contacts.archived")->with("contacts", $contacts);
+    }
+
+    /**
+     * Restore the specified contact from storage.
+     */
+    public function restore(string $id)
+    {
+        // Query database for current contact and return 404 if it is archived
+        $contact = Contact::archived()->forCurrentUser()->find($id);
+
+        // Redirect to index route if contact isn't found
+        if (!$contact) {
+            return redirect()
+                ->route("admin.contacts.index")
+                ->with("error", "Contact not found.");
+        }
+
+        // Update archived field to false in the database
+        $contact->restore();
+
+        // Redirect the user
+        return redirect(route("admin.contacts.index"));
+    }
 }
