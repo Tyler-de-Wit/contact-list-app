@@ -18,19 +18,19 @@
                         {{ __('Home') }}
                     </x-nav-link>
 
-                    @auth()
-                        <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                            {{ __('Dashboard') }}
-                        </x-nav-link>
-
-                        <x-nav-link :href="route('admin.index')" :active="request()->routeIs('admin.*')">
-                            {{ __('Admin') }}
-                        </x-nav-link>
-                    @endauth
-
                     <x-nav-link :href="route('web.static.about')" :active="request()->routeIs('web.static.about')">
                         {{ __('About') }}
                     </x-nav-link>
+
+                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                        {{ __('Dashboard') }}
+                    </x-nav-link>
+
+                    @role("admin")
+                        <x-nav-link :href="route('admin.dashboard')">
+                            {{ __('Admin') }}
+                        </x-nav-link>
+                    @endrole
 
                 </div>
 
@@ -119,6 +119,12 @@
             @else
 
             @endauth
+
+            @role("admin")
+                <x-responsive-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">
+                    {{ __('Admin') }}
+                </x-responsive-nav-link>
+            @endrole
         </div>
 
         <!-- Responsive Settings Options -->
