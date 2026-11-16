@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 
 // use App\Http\Controllers\Admin\UserManagementController;
 
-Route::middleware(["auth", "verified", "role:admin"])
+Route::middleware(["auth", "verified"])
     ->prefix("admin")
     ->name("admin.")
     ->group(function (): void {
