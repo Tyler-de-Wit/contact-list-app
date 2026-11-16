@@ -2,10 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Http\Controllers\Client\CompanyController;
 use App\Http\Controllers\Client\ContactController;
 use App\Http\Controllers\Client\DashboardController;
-use App\Http\Controllers\Client\MessageController;
 use App\Http\Controllers\Client\ProfileController;
 use App\Http\Controllers\Client\TopicController;
 use Illuminate\Support\Facades\Route;
