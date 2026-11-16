@@ -8,25 +8,6 @@
     <div class="py-8">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
 
-            {{-- Resource Statistics --}}
-            <section class="space-y-5">
-                <header class="border-b border-zinc-200 pb-3">
-                    <h3 class="text-xl lg:text-2xl font-bold text-zinc-800">
-                        {{ __('Resource Statistics') }}
-                    </h3>
-                    <p class="mt-1 text-sm text-zinc-500">
-                        Amount of contacts, companies, messages and topics in the database.
-                    </p>
-                </header>
-
-                <div class="rounded-xl border border-zinc-200 bg-white p-4 sm:p-6 shadow-sm">
-                    <div class="relative h-[350px] sm:h-[400px] lg:h-[450px] w-full">
-                        <canvas id="resourceStatisticsGraph"></canvas>
-                    </div>
-                </div>
-            </section>
-
-
             {{-- Users --}}
             <section class="space-y-5">
                 <header class="border-b border-zinc-200 pb-3">
@@ -152,42 +133,3 @@
         </div>
     </div>
 </x-admin-layout>
-
-<script>
-    document.addEventListener("DOMContentLoaded", function() {
-        const canvas = document.getElementById("resourceStatisticsGraph");
-
-        new Chart(canvas, {
-            type: 'bar',
-            data: {
-                labels: @json($resourceStatisticsLabels),
-                datasets: [{
-                    label: 'Resource Totals',
-                    data: @json($resourceStatisticsValues),
-                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
-                    borderColor: 'rgba(54, 162, 235, 1)',
-                    borderWidth: 1,
-                    borderRadius: 5,
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: 'top',
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        ticks: {
-                            precision: 0
-                        }
-                    }
-                }
-            }
-        });
-    });
-</script>
