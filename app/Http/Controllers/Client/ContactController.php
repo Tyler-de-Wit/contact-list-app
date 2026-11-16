@@ -20,18 +20,11 @@ final class ContactController extends Controller
     {
         $user = $request->user();
 
-        if ($user->hasRole("admin") | $user->hasRole("staff")) {
-            // Eager load and paginate all the contacts from the database that aren't archived
-            $contacts = Contact::active()
-                ->with(["user", "company"])
-                ->paginate(6);
-        } else {
-            // Eager load and paginate all the contacts from the database that aren't archived and belong to the current user
-            $contacts = Contact::active()
-                ->forCurrentUser()
-                ->with(["user", "company"])
-                ->paginate(6);
-        }
+        // Eager load and paginate all the contacts from the database that aren't archived and belong to the current user
+        $contacts = Contact::active()
+            ->forCurrentUser()
+            ->with(["user", "company"])
+            ->paginate(6);
 
         // Return the index view with the contacts from the query
         return view("client.contacts.index")->with("contacts", $contacts);
@@ -79,14 +72,9 @@ final class ContactController extends Controller
     {
         $user = $request->user();
 
-        // Get all contacts for admin and staff and only assigned to contacts for clients
-        if ($user->hasRole("admin") | $user->hasRole("staff")) {
-            $contact = Contact::active()->findOrFail($contact->id);
-        } else {
-            $contact = Contact::active()
-                ->forCurrentUser()
-                ->findOrFail($contact->id);
-        }
+        $contact = Contact::active()
+            ->forCurrentUser()
+            ->findOrFail($contact->id);
 
         // Eager load the contact's company from the database
         $contact->load("company");
@@ -102,12 +90,7 @@ final class ContactController extends Controller
     {
         $user = $request->user();
 
-        // Get all contacts for admin and staff and only assigned to contacts for clients
-        if ($user->hasRole("admin") | $user->hasRole("staff")) {
-            $contact = Contact::active()->find($id);
-        } else {
-            $contact = Contact::active()->forCurrentUser()->find($id);
-        }
+        $contact = Contact::active()->forCurrentUser()->find($id);
 
         // Redirect to index route if contact isn't found
         if (!$contact) {
@@ -133,14 +116,9 @@ final class ContactController extends Controller
     {
         $user = $request->user();
 
-        // Get all contacts for admin and staff and only assigned to contacts for clients
-        if ($user->hasRole("admin") | $user->hasRole("staff")) {
-            $contact = Contact::active()->findOrFail($contact->id);
-        } else {
-            $contact = Contact::active()
-                ->forCurrentUser()
-                ->findOrFail($contact->id);
-        }
+        $contact = Contact::active()
+            ->forCurrentUser()
+            ->findOrFail($contact->id);
 
         // Validate the request
         $validated = $request->validated();
@@ -159,12 +137,7 @@ final class ContactController extends Controller
     {
         $user = $request->user();
 
-        // Get all contacts for admin and staff and only assigned to contacts for clients
-        if ($user->hasRole("admin") | $user->hasRole("staff")) {
-            $contact = Contact::active()->find($id);
-        } else {
-            $contact = Contact::active()->forCurrentUser()->find($id);
-        }
+        $contact = Contact::active()->forCurrentUser()->find($id);
 
         // Redirect to index route if contact isn't found
         if (!$contact) {
@@ -187,18 +160,11 @@ final class ContactController extends Controller
     {
         $user = $request->user();
 
-        if ($user->hasRole("admin") | $user->hasRole("staff")) {
-            // Eager load and paginate all the contacts from the database that aren't archived
-            $contacts = Contact::archived()
-                ->with(["user", "company"])
-                ->paginate(6);
-        } else {
-            // Eager load and paginate all the contacts from the database that aren't archived and belong to the current user
-            $contacts = Contact::archived()
-                ->forCurrentUser()
-                ->with(["user", "company"])
-                ->paginate(6);
-        }
+        // Eager load and paginate all the contacts from the database that aren't archived and belong to the current user
+        $contacts = Contact::archived()
+            ->forCurrentUser()
+            ->with(["user", "company"])
+            ->paginate(6);
 
         // Return the archived view with the archived contacts from the query
         return view("client.contacts.archived")->with("contacts", $contacts);
@@ -211,12 +177,7 @@ final class ContactController extends Controller
     {
         $user = $request->user();
 
-        // Get all contacts for admin and staff and only assigned to contacts for clients
-        if ($user->hasRole("admin") | $user->hasRole("staff")) {
-            $contact = Contact::archived()->find($id);
-        } else {
-            $contact = Contact::archived()->forCurrentUser()->find($id);
-        }
+        $contact = Contact::archived()->forCurrentUser()->find($id);
 
         // Redirect to index route if contact isn't found
         if (!$contact) {
