@@ -26,11 +26,11 @@
                         {{ __('Dashboard') }}
                     </x-nav-link>
 
-                    @role("admin")
+
                         <x-nav-link :href="route('admin.dashboard')">
                             {{ __('Admin') }}
                         </x-nav-link>
-                    @endrole
+
 
                 </div>
 
@@ -120,11 +120,11 @@
 
             @endauth
 
-            @role("admin")
+
                 <x-responsive-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">
                     {{ __('Admin') }}
                 </x-responsive-nav-link>
-            @endrole
+
         </div>
 
         <!-- Responsive Settings Options -->
