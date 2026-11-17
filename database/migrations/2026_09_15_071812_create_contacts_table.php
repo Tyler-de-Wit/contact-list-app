@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('contacts', function (Blueprint $table) {
             $table->ulid('id')->primary();
             $table->foreignUlid('user_id')->index()->constrained();
+            $table->foreignUlid('companies_id')->index()->constrained();
             $table->string('first_name', 64);
             $table->string('last_name', 64);
             $table->string('email', 255)->unique();
@@ -30,6 +31,5 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('contacts');
-        Schema::dropIfExists('companies');
     }
 };
