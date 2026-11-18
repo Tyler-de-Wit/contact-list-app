@@ -79,21 +79,20 @@ describe('Authenticated Update Action', function (): void {
         $response->assertSessionHas('error');
     });
 
-    it('fails update when first name is missing', function (): void {
-        $company = Company::factory()->create();
+    it('fails update when fields are missing', function (): void {
         $contact = Contact::factory()->create();
 
         $response = $this->actingAs($this->user)->put(
             route('contacts.update', $contact),
             [
-                'companies_id' => $company->id,
+                'companies_id' => null,
                 'first_name' => '',
-                'last_name' => 'Doe',
-                'email' => 'test@email.com',
+                'last_name' => '',
+                'email' => '',
             ],
         );
 
-        $response->assertSessionHasErrors('first_name');
+        $response->assertSessionHasErrors(['companies_id', 'first_name', 'last_name', 'email']);
     });
 
     it('updates contact when fields are valid', function (): void {
@@ -114,7 +113,10 @@ describe('Authenticated Update Action', function (): void {
         );
 
         $this->assertDatabaseHas('contacts', [
+            'companies_id' => $company->id,
             'first_name' => 'John',
+            'last_name' => 'Doe',
+            'email' => 'test@email.com',
         ]);
     });
 
