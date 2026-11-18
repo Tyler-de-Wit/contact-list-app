@@ -46,6 +46,13 @@
                                         </x-primary-button>
                                     </form>
                                 @endcan
+                                @can("delete", $contact)
+                                    <x-secondary-link-button
+                                        href="{{ route('contacts.delete-confirm', $contact) }}" class="hover:bg-red-800! hover:text-white!">
+                                        <i class="fa-solid fa-trash me-2"></i>
+                                        Delete
+                                    </x-secondary-link-button>
+                                @endcan
                             </td>
                         </tr>
                     @endforeach
