@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Client;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Client\StoreContactRequest;
 use App\Http\Requests\Client\UpdateContactRequest;
+use App\Http\Requests\Client\DestroyContactRequest;
 use App\Models\Company;
 use App\Models\Contact;
 use Illuminate\Http\Request;
@@ -131,9 +132,9 @@ final class ContactController extends Controller
     }
 
     /**
-     * Remove the specified contact from storage.
+     * Archive the specified contact from storage.
      */
-    public function destroy(Request $request, string $id)
+    public function archive(Request $request, string $id)
     {
         $user = $request->user();
 
@@ -151,6 +152,48 @@ final class ContactController extends Controller
 
         // Redirect the user
         return redirect(route("contacts.index"));
+    }
+
+    /**
+     * Confirm contact deletion
+     */
+    public function delete(Contact $contact)
+    {
+        $contact = Contact::forCurrentUser()->findOrFail($contact->id);
+
+        return view("client.contacts.delete")->with("contact", $contact);
+    }
+
+    /**
+     * Remove the specified contact from storage.
+     */
+    public function destroy(DestroyContactRequest $request, string $id)
+    {
+        $contact = Contact::forCurrentUser()->find($id);
+
+        $validated = $request->validated();
+
+        // Check if contact exists
+        if (!$contact) {
+            return redirect()
+                ->route("contacts.index")
+                ->with("error", "Contact not found.");
+        }
+
+        // Require confirmation before deleting contact
+        if (
+            $validated["confirmation_name"] !==
+            $contact->first_name . " " . $contact->last_name
+        ) {
+            return redirect()
+                ->route("contacts.delete-confirm", $contact)
+                ->with("error", "Contact name confirmation does not match.");
+        }
+
+
+        $contact->delete();
+
+        return redirect(route("contacts.index"))->with("message", "deleted");
     }
 
     /**
