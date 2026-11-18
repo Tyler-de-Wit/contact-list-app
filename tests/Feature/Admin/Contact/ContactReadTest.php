@@ -47,7 +47,9 @@ describe('Unauthenticated Read Action', function (): void {
 
 describe('Authenticated Read Action', function (): void {
     it('shows contacts when seeded', function (): void {
-        Contact::factory()->count(3)->create();
+        Contact::factory()->count(3)->create([
+            'user_id' => $this->user->id,
+        ]);
 
         $response = $this->actingAs($this->user)->get(
             route('admin.contacts.index'),

@@ -46,6 +46,7 @@ describe('Authenticated Read Action', function (): void {
         Message::factory()
             ->count(3)
             ->create([
+                'user_id' => $this->user->id,
                 'name' => 'unique name',
                 'email' => 'client@example.com',
             ]);

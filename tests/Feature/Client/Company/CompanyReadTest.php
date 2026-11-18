@@ -40,7 +40,9 @@ describe('Unauthenticated Read Action', function (): void {
 
 describe('Authenticated Read Action', function (): void {
     it('shows companies when seeded', function (): void {
-        Company::factory()->count(3)->create();
+        Company::factory()->count(3)->create([
+            'user_id' => $this->user->id,
+        ]);
 
         $response = $this->actingAs($this->user)->get(route('companies.index'));
 
