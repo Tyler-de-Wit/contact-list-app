@@ -92,6 +92,7 @@ describe('Authenticated Delete Action', function (): void {
             ],
         );
 
+        $response->assertRedirect(route("admin.messages.index"),);
         $this->assertDatabaseMissing('messages', [
             'id' => $this->message->id,
         ]);

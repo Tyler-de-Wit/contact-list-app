@@ -89,6 +89,7 @@ describe('Authenticated Delete Action', function (): void {
             ],
         );
 
+        $response->assertRedirect(route("topics.index"),);
         $this->assertDatabaseMissing('topics', [
             'id' => $this->topic->id,
         ]);

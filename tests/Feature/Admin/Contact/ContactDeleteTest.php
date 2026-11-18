@@ -93,6 +93,7 @@ describe('Authenticated Delete Action', function (): void {
             ],
         );
 
+        $response->assertRedirect(route("admin.contacts.index"),);
         $this->assertDatabaseMissing("contacts", [
             "id" => $this->contact->id,
         ]);
@@ -103,6 +104,7 @@ describe('Authenticated Delete Action', function (): void {
             route('admin.contacts.archive', $this->contact),
         );
 
+        $response->assertRedirect(route("admin.contacts.index"),);
         $this->assertDatabaseHas('contacts', [
             'id' => $this->contact->id,
             'archived' => 1,
