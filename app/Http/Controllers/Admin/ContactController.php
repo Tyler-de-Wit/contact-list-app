@@ -170,8 +170,10 @@ final class ContactController extends Controller
     /**
      * Remove the specified contact from storage.
      */
-    public function destroy(DestroyContactRequest $request, Contact $contact)
+    public function destroy(DestroyContactRequest $request, string $id)
     {
+        $contact = Contact::find($id);
+
         $validated = $request->validated();
 
         // Check if contact exists
