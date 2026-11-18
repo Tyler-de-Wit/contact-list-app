@@ -45,6 +45,11 @@
                                             Restore
                                         </x-primary-button>
                                     </form>
+                                    <x-secondary-link-button
+                                        href="{{ route('admin.contacts.delete-confirm', $contact) }}" class="hover:bg-red-800! hover:text-white!">
+                                        <i class="fa-solid fa-trash me-2"></i>
+                                        Delete
+                                    </x-secondary-link-button>
 
                             </td>
                         </tr>

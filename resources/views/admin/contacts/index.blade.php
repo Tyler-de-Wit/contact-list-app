@@ -55,7 +55,7 @@
                                         </x-primary-link-button>
 
 
-                                        <form action="{{ route('admin.contacts.destroy', $contact) }}" method="post">
+                                        <form action="{{ route('admin.contacts.archive', $contact) }}" method="post">
                                             @csrf
                                             @method('delete')
                                             <x-secondary-button class="hover:bg-red-800! hover:text-white!" type="submit">
