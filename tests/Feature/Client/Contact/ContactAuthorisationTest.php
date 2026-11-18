@@ -33,6 +33,7 @@ beforeEach(function (): void {
 
     $this->contact = Contact::factory()->create([
         'user_id' => $this->client->id,
+        'archived' => false,
     ]);
 });
 
@@ -105,16 +106,22 @@ describe('Authorised Update Action', function (): void {
 describe('Authorised Delete Action', function (): void {
     test('staff cannot delete any contact', function (): void {
         $this->actingAs($this->staff)
-            ->delete(route('contacts.destroy', $this->contact))
+            ->delete(
+                route('contacts.destroy', $this->contact),
+                    ["confirmation_name" => $this->contact->first_name . ' ' . $this->contact->last_name],
+                )
             ->assertForbidden();
         $this->assertDatabaseHas('contacts', ['id' => $this->contact->id]);
     });
 
     test('admin can delete another clients contact', function (): void {
         $this->actingAs($this->admin)
-            ->delete(route('contacts.destroy', $this->contact))
+            ->delete(
+                route('contacts.destroy', $this->contact),
+                    ["confirmation_name" => $this->contact->first_name . ' ' . $this->contact->last_name],
+                )
             ->assertRedirect(route('contacts.index'));
-        $this->assertDatabaseHas('contacts', [
+        $this->assertDatabaseMissing('contacts', [
             'id' => $this->contact->id,
             'archived' => true,
         ]);
