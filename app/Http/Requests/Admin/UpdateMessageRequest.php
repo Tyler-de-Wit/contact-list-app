@@ -16,7 +16,7 @@ final class UpdateMessageRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return auth()->check();
+        return null !== $this->user();
     }
 
     /**

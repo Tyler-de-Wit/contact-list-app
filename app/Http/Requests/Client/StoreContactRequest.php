@@ -14,7 +14,7 @@ final class StoreContactRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return auth()->check();
+        return null !== $this->user();
     }
 
     /**
