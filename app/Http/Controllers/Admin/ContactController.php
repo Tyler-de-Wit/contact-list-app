@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreContactRequest;
 use App\Http\Requests\Admin\UpdateContactRequest;
+use App\Http\Requests\Admin\DestroyContactRequest;
 use App\Models\Company;
 use App\Models\Contact;
 
@@ -123,9 +124,9 @@ final class ContactController extends Controller
     }
 
     /**
-     * Remove the specified contact from storage.
+     * Archive the specified contact from storage.
      */
-    public function destroy(string $id)
+    public function archive(string $id)
     {
         // Query database for current contact and return 404
         // if it is archived
@@ -143,6 +144,50 @@ final class ContactController extends Controller
 
         // Redirect the user
         return redirect(route("admin.contacts.index"));
+    }
+
+    /**
+     * Confirm contact deletion
+     */
+    public function delete(Contact $contact)
+    {
+        $contact = Contact::findOrFail($contact->id);
+
+        return view("admin.contacts.delete")->with("contact", $contact);
+    }
+
+    /**
+     * Remove the specified contact from storage.
+     */
+    public function destroy(DestroyContactRequest $request, string $id)
+    {
+        $contact = Contact::find($id);
+
+        $validated = $request->validated();
+
+        // Check if contact exists
+        if (!$contact) {
+            return redirect()
+                ->route("admin.contacts.index")
+                ->with("error", "Contact not found.");
+        }
+
+        // Require confirmation before deleting contact
+        if (
+            $validated["confirmation_name"] !==
+            $contact->first_name . " " . $contact->last_name
+        ) {
+            return redirect()
+                ->route("admin.contacts.delete-confirm", $contact)
+                ->with("error", "Contact name confirmation does not match.");
+        }
+
+        $contact->delete();
+
+        return redirect(route("admin.contacts.index"))->with(
+            "message",
+            "deleted",
+        );
     }
 
     /**
