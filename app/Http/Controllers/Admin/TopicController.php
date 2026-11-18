@@ -7,8 +7,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreTopicRequest;
 use App\Http\Requests\Admin\UpdateTopicRequest;
+use App\Http\Requests\Admin\DestroyTopicRequest;
 use App\Models\Topic;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
 final class TopicController extends Controller
@@ -111,9 +111,11 @@ final class TopicController extends Controller
     /**
      * Remove the specified topic from storage.
      */
-    public function destroy(Request $request, string $id)
+    public function destroy(DestroyTopicRequest $request, string $id)
     {
         $topic = Topic::find($id);
+
+        $validated = $request->validated();
 
         // Check if topic exists
         if ( ! $topic) {
@@ -125,7 +127,7 @@ final class TopicController extends Controller
         Gate::authorize('delete', $topic);
 
         // Require confirmation before deleting topic
-        if ($request->input('confirmation_name') !== $topic->name) {
+        if ($validated["confirmation_name"] !== $topic->name) {
             return redirect()
                 ->route('admin.topics.delete-confirm', $topic)
                 ->with('error', 'Topic name confirmation does not match.');

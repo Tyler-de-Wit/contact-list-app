@@ -7,8 +7,8 @@ namespace App\Http\Controllers\Client;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Client\StoreCompanyRequest;
 use App\Http\Requests\Client\UpdateCompanyRequest;
+use App\Http\Requests\Client\DestroyCompanyRequest;
 use App\Models\Company;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
 final class CompanyController extends Controller
@@ -122,9 +122,11 @@ final class CompanyController extends Controller
     /**
      * Remove the specified company from storage.
      */
-    public function destroy(Request $request, string $id)
+    public function destroy(DestroyCompanyRequest $request, string $id)
     {
         $company = Company::find($id);
+
+        $validated = $request->validated();
 
         // Check if company exists
         if ( ! $company) {
@@ -136,7 +138,7 @@ final class CompanyController extends Controller
         Gate::authorize('delete', $company);
 
         // Require confirmation before deleting company
-        if ($request->input('confirmation_name') !== $company->name) {
+        if ($validated["confirmation_name"] !== $company->name) {
             return redirect()
                 ->route('companies.delete-confirm', $company)
                 ->with('error', 'Company name confirmation does not match.');
