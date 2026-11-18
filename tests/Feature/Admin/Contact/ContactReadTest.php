@@ -56,7 +56,7 @@ describe('Authenticated Read Action', function (): void {
         );
 
         $response->assertStatus(200);
-        $response->assertSee(Contact::first()->name);
+        $response->assertSee(Contact::first()->first_name);
     });
 
     it('shows no contacts message when none exist', function (): void {
@@ -79,7 +79,7 @@ describe('Authenticated Read Action', function (): void {
         );
 
         $response->assertStatus(200);
-        $response->assertSee(Contact::first()->name);
+        $response->assertSee(Contact::first()->first_name);
     });
 
     it('shows 404 when contact does not exist', function (): void {
