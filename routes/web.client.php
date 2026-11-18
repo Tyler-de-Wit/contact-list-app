@@ -71,6 +71,24 @@ Route::middleware("auth")->group(function (): void {
         "edit",
     ])->name("contacts.edit");
 
+    // Show delete contact confirmation form
+    Route::get("/contacts/{contact}/delete", [
+        ContactController::class,
+        "delete",
+    ])
+        ->name("contacts.delete-confirm")
+        ->missing(
+            fn() => redirect()
+                ->route("contacts.index")
+                ->with("error", "Contact not found."),
+        );
+
+    // Archive a contact
+    Route::delete("/contacts/{contact}/archive", [
+        ContactController::class,
+        "archive",
+    ])->name("contacts.archive");
+
     // Show a contact
     Route::get("/contacts/{contact}", [ContactController::class, "show"])->name(
         "contacts.show",
