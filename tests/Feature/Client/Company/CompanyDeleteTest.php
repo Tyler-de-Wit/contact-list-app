@@ -60,6 +60,7 @@ describe('Authenticated Delete Action', function (): void {
     it('fails destroy when company missing', function (): void {
         $response = $this->actingAs($this->user)->delete(
             route('companies.destroy', 0),
+            ["confirmation_name" => "name"],
         );
 
         $response->assertRedirect(route('companies.index'));
@@ -67,9 +68,9 @@ describe('Authenticated Delete Action', function (): void {
     });
 
     it('requires confirmation before deleting', function (): void {
-        $response = $this->actingAs($this->user)->delete(
-            route('companies.destroy', $this->company),
-            [
+        $response = $this->actingAs($this->user)
+            ->from(route("companies.delete-confirm", $this->company))
+            ->delete(route('companies.destroy', $this->company),[
                 'confirmation_name' => null,
             ],
         );
@@ -77,7 +78,7 @@ describe('Authenticated Delete Action', function (): void {
         $response->assertRedirect(
             route('companies.delete-confirm', $this->company),
         );
-        $response->assertSessionHas('error');
+        $response->assertSessionHasErrors("confirmation_name");
     });
 
     it('deletes company with valid confirmation', function (): void {

@@ -62,6 +62,7 @@ describe('Authenticated Delete Action', function (): void {
     it('fails destroy when topic missing', function (): void {
         $response = $this->actingAs($this->user)->delete(
             route('topics.destroy', 999),
+            ["confirmation_name" => "name"],
         );
 
         $response->assertRedirect(route('topics.index'));
@@ -69,15 +70,15 @@ describe('Authenticated Delete Action', function (): void {
     });
 
     it('requires confirmation before deleting', function (): void {
-        $response = $this->actingAs($this->user)->delete(
-            route('topics.destroy', $this->topic),
-            [
+        $response = $this->actingAs($this->user)
+            ->from(route("topics.delete-confirm", $this->topic))
+            ->delete(route('topics.destroy', $this->topic),[
                 'confirmation_name' => null,
             ],
         );
 
         $response->assertRedirect(route('topics.delete-confirm', $this->topic));
-        $response->assertSessionHas('error');
+        $response->assertSessionHasErrors("confirmation_name");
     });
 
     it('deletes topic with valid confirmation', function (): void {
