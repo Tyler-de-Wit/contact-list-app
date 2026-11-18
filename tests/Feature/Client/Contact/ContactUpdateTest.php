@@ -56,6 +56,20 @@ describe('Unauthenticated Update Action', function (): void {
 });
 
 describe('Authenticated Update Action', function (): void {
+    it('shows contact edit form when contact exists', function (): void {
+        $contact = Contact::factory()->create([
+            'user_id' => $this->user->id,
+            'archived' => 0,
+        ]);
+
+        $response = $this->actingAs($this->user)->get(
+            route('contacts.edit', $contact->id),
+        );
+
+        $response->assertStatus(200);
+        $response->assertSee(Contact::first()->first_name);
+    });
+
     it('redirects when contact is missing', function (): void {
         $response = $this->actingAs($this->user)->get(
             route('contacts.edit', 999),
