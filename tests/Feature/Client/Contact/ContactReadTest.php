@@ -85,4 +85,22 @@ describe('Authenticated Read Action', function (): void {
 
         $response->assertStatus(404);
     });
+
+    it("hides other user's contacts", function (): void {
+        $otherUser = User::factory()->create(['email_verified_at' => now()]);
+
+        $ownContact = Contact::factory()->create([
+            'user_id' => $this->user->id,
+        ]);
+
+        $otherContact = Contact::factory()->create([
+            'user_id' => $otherUser->id,
+        ]);
+
+        $response = $this->actingAs($this->user)->get(route('contacts.index'));
+
+        $response->assertStatus(200);
+        $response->assertSee($ownContact->email);
+        $response->assertDontSee($otherContact->email);
+    });
 });
