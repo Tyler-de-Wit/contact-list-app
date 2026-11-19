@@ -98,4 +98,18 @@ describe('Authenticated Create Action', function (): void {
 
         $response->assertSessionHasErrors('email');
     });
+
+    it('fails when contact email is invalid', function (): void {
+        $response = $this->actingAs($this->user)->post(
+            route('admin.contacts.store'),
+            [
+                'companies_id' => $this->company->id,
+                'first_name' => 'John',
+                'last_name' => 'Doe',
+                'email' => 'invalid-email',
+            ],
+        );
+
+        $response->assertSessionHasErrors('email');
+    });
 });

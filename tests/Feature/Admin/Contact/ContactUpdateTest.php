@@ -134,4 +134,21 @@ describe('Authenticated Update Action', function (): void {
 
         $response->assertSessionHasErrors('email');
     });
+
+    it('fails when contact email is invalid', function (): void {
+        $company = Company::factory()->create();
+        $contact = Contact::factory()->create();
+
+        $response = $this->actingAs($this->user)->put(
+            route('admin.contacts.update', $contact),
+            [
+                'companies_id' => $company->id,
+                'first_name' => 'John',
+                'last_name' => 'Doe',
+                'email' => 'invalid-email',
+            ],
+        );
+
+        $response->assertSessionHasErrors('email');
+    });
 });
