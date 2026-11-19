@@ -67,7 +67,7 @@ describe('Authenticated Update Action', function (): void {
         );
 
         $response->assertStatus(200);
-        $response->assertSee(Contact::first()->first_name);
+        $response->assertSee($contact->first_name);
     });
 
     it('redirects when contact is missing', function (): void {

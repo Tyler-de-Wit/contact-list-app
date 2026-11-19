@@ -47,8 +47,9 @@ describe('Unauthenticated Read Action', function (): void {
 
 describe('Authenticated Read Action', function (): void {
     it('shows contacts when seeded', function (): void {
-        Contact::factory()->count(3)->create([
+        $contacts = Contact::factory()->count(3)->create([
             'user_id' => $this->user->id,
+            'archived' => false,
         ]);
 
         $response = $this->actingAs($this->user)->get(
@@ -56,7 +57,7 @@ describe('Authenticated Read Action', function (): void {
         );
 
         $response->assertStatus(200);
-        $response->assertSee(Contact::first()->first_name);
+        $response->assertSee($contacts->first()->first_name);
     });
 
     it('shows no contacts message when none exist', function (): void {
@@ -79,7 +80,7 @@ describe('Authenticated Read Action', function (): void {
         );
 
         $response->assertStatus(200);
-        $response->assertSee(Contact::first()->first_name);
+        $response->assertSee($contact->first_name);
     });
 
     it('shows 404 when contact does not exist', function (): void {
