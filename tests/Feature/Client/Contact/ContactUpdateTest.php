@@ -67,7 +67,7 @@ describe('Authenticated Update Action', function (): void {
         );
 
         $response->assertStatus(200);
-        $response->assertSee(Contact::first()->first_name);
+        $response->assertSee($contact->first_name);
     });
 
     it('redirects when contact is missing', function (): void {
@@ -150,5 +150,47 @@ describe('Authenticated Update Action', function (): void {
         );
 
         $response->assertSessionHasErrors('email');
+    });
+
+    it("prevents users from editing another user's contact", function (): void {
+        $otherUser = User::factory()->create(['email_verified_at' => now()]);
+
+        $otherContact = Contact::factory()->create([
+            'user_id' => $otherUser->id,
+        ]);
+
+        $response = $this->actingAs($this->user)->get(
+            route('contacts.edit', $otherContact),
+        );
+
+        $response->assertRedirect(route('contacts.index'));
+    });
+
+    it("prevents users from updating another user's contact", function (): void {
+        $otherUser = User::factory()->create(['email_verified_at' => now()]);
+
+        $otherContact = Contact::factory()->create([
+            'user_id' => $otherUser->id,
+            'first_name' => 'Other',
+            'email' => 'other@email.com',
+        ]);
+
+        $response = $this->actingAs($this->user)->put(
+            route('contacts.update', $otherContact),
+            [
+                'companies_id' => $otherContact->companies_id,
+                'first_name' => 'Updated',
+                'last_name' => 'Updated',
+                'email' => 'updated@email.com',
+            ],
+        );
+
+        $response->assertForbidden();
+
+        $this->assertDatabaseHas('contacts', [
+            'id' => $otherContact->id,
+            'first_name' => 'Other',
+            'email' => 'other@email.com',
+        ]);
     });
 });
