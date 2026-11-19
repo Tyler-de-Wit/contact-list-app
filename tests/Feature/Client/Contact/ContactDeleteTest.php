@@ -110,4 +110,24 @@ describe('Authenticated Delete Action', function (): void {
             'archived' => 1,
         ]);
     });
+
+    it("prevents users from deleting another user's contact", function (): void {
+        $otherUser = User::factory()->create(['email_verified_at' => now()]);
+
+        $otherContact = Contact::factory()->create([
+            'user_id' => $otherUser->id,
+        ]);
+
+        $response = $this->actingAs($this->user)->delete(
+            route('contacts.destroy', $otherContact),[
+                "confirmation_name" => $otherContact->first_name . ' ' . $otherContact->last_name,
+            ]
+        );
+
+        $response->assertRedirect(route('contacts.index'));
+
+        $this->assertDatabaseHas('contacts', [
+            'id' => $otherContact->id,
+        ]);
+    });
 });
