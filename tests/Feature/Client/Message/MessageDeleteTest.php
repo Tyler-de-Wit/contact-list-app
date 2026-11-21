@@ -63,7 +63,7 @@ describe('Authenticated Delete Action', function (): void {
     it('fails destroy when message missing', function (): void {
         $response = $this->actingAs($this->user)->delete(
             route('messages.destroy', 0),
-            ["confirmation_name" => "name"],
+            ['confirmation_name' => 'name'],
         );
 
         $response->assertRedirect(route('messages.index'));
@@ -72,16 +72,18 @@ describe('Authenticated Delete Action', function (): void {
 
     it('requires confirmation before deleting', function (): void {
         $response = $this->actingAs($this->user)
-            ->from(route("messages.delete-confirm", $this->message))
-            ->delete(route('messages.destroy', $this->message),[
-                'confirmation_name' => null,
-            ],
-        );
+            ->from(route('messages.delete-confirm', $this->message))
+            ->delete(
+                route('messages.destroy', $this->message),
+                [
+                    'confirmation_name' => null,
+                ],
+            );
 
         $response->assertRedirect(
             route('messages.delete-confirm', $this->message),
         );
-        $response->assertSessionHasErrors("confirmation_name");
+        $response->assertSessionHasErrors('confirmation_name');
     });
 
     it('deletes message with valid confirmation', function (): void {
@@ -92,7 +94,7 @@ describe('Authenticated Delete Action', function (): void {
             ],
         );
 
-        $response->assertRedirect(route("messages.index"),);
+        $response->assertRedirect(route('messages.index'));
         $this->assertDatabaseMissing('messages', [
             'id' => $this->message->id,
         ]);

@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Client\DestroyCompanyRequest;
 use App\Http\Requests\Client\StoreCompanyRequest;
 use App\Http\Requests\Client\UpdateCompanyRequest;
-use App\Http\Requests\Client\DestroyCompanyRequest;
 use App\Models\Company;
 use Illuminate\Support\Facades\Gate;
 
@@ -138,7 +138,7 @@ final class CompanyController extends Controller
         Gate::authorize('delete', $company);
 
         // Require confirmation before deleting company
-        if ($validated["confirmation_name"] !== $company->name) {
+        if ($validated['confirmation_name'] !== $company->name) {
             return redirect()
                 ->route('companies.delete-confirm', $company)
                 ->with('error', 'Company name confirmation does not match.');

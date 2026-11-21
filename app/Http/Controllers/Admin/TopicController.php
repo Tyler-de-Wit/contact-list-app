@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\DestroyTopicRequest;
 use App\Http\Requests\Admin\StoreTopicRequest;
 use App\Http\Requests\Admin\UpdateTopicRequest;
-use App\Http\Requests\Admin\DestroyTopicRequest;
 use App\Models\Topic;
 use Illuminate\Support\Facades\Gate;
 
@@ -127,7 +127,7 @@ final class TopicController extends Controller
         Gate::authorize('delete', $topic);
 
         // Require confirmation before deleting topic
-        if ($validated["confirmation_name"] !== $topic->name) {
+        if ($validated['confirmation_name'] !== $topic->name) {
             return redirect()
                 ->route('admin.topics.delete-confirm', $topic)
                 ->with('error', 'Topic name confirmation does not match.');

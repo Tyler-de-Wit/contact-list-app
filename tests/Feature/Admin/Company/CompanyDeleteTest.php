@@ -60,7 +60,7 @@ describe('Authenticated Delete Action', function (): void {
     it('fails destroy when company missing', function (): void {
         $response = $this->actingAs($this->user)->delete(
             route('admin.companies.destroy', 0),
-            ["confirmation_name" => "name"],
+            ['confirmation_name' => 'name'],
         );
 
         $response->assertRedirect(route('admin.companies.index'));
@@ -69,16 +69,18 @@ describe('Authenticated Delete Action', function (): void {
 
     it('requires confirmation before deleting', function (): void {
         $response = $this->actingAs($this->user)
-            ->from(route("admin.companies.delete-confirm", $this->company))
-            ->delete(route('admin.companies.destroy', $this->company),[
-                'confirmation_name' => null,
-            ],
-        );
+            ->from(route('admin.companies.delete-confirm', $this->company))
+            ->delete(
+                route('admin.companies.destroy', $this->company),
+                [
+                    'confirmation_name' => null,
+                ],
+            );
 
         $response->assertRedirect(
             route('admin.companies.delete-confirm', $this->company),
         );
-        $response->assertSessionHasErrors("confirmation_name");
+        $response->assertSessionHasErrors('confirmation_name');
     });
 
     it('deletes company with valid confirmation', function (): void {
@@ -89,7 +91,7 @@ describe('Authenticated Delete Action', function (): void {
             ],
         );
 
-        $response->assertRedirect(route("admin.companies.index"),);
+        $response->assertRedirect(route('admin.companies.index'));
         $this->assertDatabaseMissing('companies', [
             'id' => $this->company->id,
         ]);

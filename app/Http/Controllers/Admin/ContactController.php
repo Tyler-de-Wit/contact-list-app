@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\DestroyContactRequest;
 use App\Http\Requests\Admin\StoreContactRequest;
 use App\Http\Requests\Admin\UpdateContactRequest;
-use App\Http\Requests\Admin\DestroyContactRequest;
 use App\Models\Company;
 use App\Models\Contact;
 use Illuminate\Support\Facades\Gate;
@@ -164,7 +164,7 @@ final class ContactController extends Controller
     {
         Gate::authorize('delete', $contact);
 
-        return view("admin.contacts.delete")->with("contact", $contact);
+        return view('admin.contacts.delete')->with('contact', $contact);
     }
 
     /**
@@ -177,27 +177,27 @@ final class ContactController extends Controller
         $validated = $request->validated();
 
         // Check if contact exists
-        if (!$contact) {
+        if ( ! $contact) {
             return redirect()
-                ->route("admin.contacts.index")
-                ->with("error", "Contact not found.");
+                ->route('admin.contacts.index')
+                ->with('error', 'Contact not found.');
         }
 
         // Require confirmation before deleting contact
         if (
-            $validated["confirmation_name"] !==
-            $contact->first_name . " " . $contact->last_name
+            $validated['confirmation_name'] !==
+            $contact->first_name . ' ' . $contact->last_name
         ) {
             return redirect()
-                ->route("admin.contacts.delete-confirm", $contact)
-                ->with("error", "Contact name confirmation does not match.");
+                ->route('admin.contacts.delete-confirm', $contact)
+                ->with('error', 'Contact name confirmation does not match.');
         }
 
         Gate::authorize('delete', $contact);
 
         $contact->delete();
 
-        return redirect(route("admin.contacts.index"))->with("message", "deleted");
+        return redirect(route('admin.contacts.index'))->with('message', 'deleted');
     }
 
     /**

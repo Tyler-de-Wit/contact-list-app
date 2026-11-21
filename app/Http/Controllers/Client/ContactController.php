@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Client\DestroyContactRequest;
 use App\Http\Requests\Client\StoreContactRequest;
 use App\Http\Requests\Client\UpdateContactRequest;
-use App\Http\Requests\Client\DestroyContactRequest;
 use App\Models\Company;
 use App\Models\Contact;
 use Illuminate\Http\Request;
@@ -211,7 +211,7 @@ final class ContactController extends Controller
             $contact = Contact::forCurrentUser()->find($contact->id);
         }
 
-        return view("client.contacts.delete")->with("contact", $contact);
+        return view('client.contacts.delete')->with('contact', $contact);
     }
 
     /**
@@ -230,27 +230,27 @@ final class ContactController extends Controller
         $validated = $request->validated();
 
         // Check if contact exists
-        if (!$contact) {
+        if ( ! $contact) {
             return redirect()
-                ->route("contacts.index")
-                ->with("error", "Contact not found.");
+                ->route('contacts.index')
+                ->with('error', 'Contact not found.');
         }
 
         // Require confirmation before deleting contact
         if (
-            $validated["confirmation_name"] !==
-            $contact->first_name . " " . $contact->last_name
+            $validated['confirmation_name'] !==
+            $contact->first_name . ' ' . $contact->last_name
         ) {
             return redirect()
-                ->route("contacts.delete-confirm", $contact)
-                ->with("error", "Contact name confirmation does not match.");
+                ->route('contacts.delete-confirm', $contact)
+                ->with('error', 'Contact name confirmation does not match.');
         }
 
         Gate::authorize('delete', $contact);
 
         $contact->delete();
 
-        return redirect(route("contacts.index"))->with("message", "deleted");
+        return redirect(route('contacts.index'))->with('message', 'deleted');
     }
 
     /**

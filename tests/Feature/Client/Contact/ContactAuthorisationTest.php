@@ -108,8 +108,8 @@ describe('Authorised Delete Action', function (): void {
         $this->actingAs($this->staff)
             ->delete(
                 route('contacts.destroy', $this->contact),
-                    ["confirmation_name" => $this->contact->first_name . ' ' . $this->contact->last_name],
-                )
+                ['confirmation_name' => $this->contact->first_name . ' ' . $this->contact->last_name],
+            )
             ->assertForbidden();
         $this->assertDatabaseHas('contacts', ['id' => $this->contact->id]);
     });
@@ -118,8 +118,8 @@ describe('Authorised Delete Action', function (): void {
         $this->actingAs($this->admin)
             ->delete(
                 route('contacts.destroy', $this->contact),
-                    ["confirmation_name" => $this->contact->first_name . ' ' . $this->contact->last_name],
-                )
+                ['confirmation_name' => $this->contact->first_name . ' ' . $this->contact->last_name],
+            )
             ->assertRedirect(route('contacts.index'));
         $this->assertDatabaseMissing('contacts', [
             'id' => $this->contact->id,

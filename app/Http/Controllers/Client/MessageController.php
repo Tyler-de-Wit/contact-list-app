@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Client\DestroyMessageRequest;
 use App\Http\Requests\Client\StoreMessageRequest;
 use App\Http\Requests\Client\UpdateMessageRequest;
-use App\Http\Requests\Client\DestroyMessageRequest;
 use App\Models\Contact;
 use App\Models\Message;
 use App\Models\Topic;
@@ -165,7 +165,7 @@ final class MessageController extends Controller
         Gate::authorize('delete', $message);
 
         // Require confirmation before deleting topic
-        if ($validated["confirmation_name"] !== $message->name) {
+        if ($validated['confirmation_name'] !== $message->name) {
             return redirect()
                 ->route('messages.delete-confirm', $message)
                 ->with('error', 'Message name confirmation does not match.');
