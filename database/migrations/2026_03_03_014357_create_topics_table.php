@@ -15,6 +15,7 @@ return new class extends Migration
     {
         Schema::create('topics', function (Blueprint $table): void {
             $table->ulid('id')->primary();
+            $table->foreignUlid('user_id')->index()->constrained();
             $table->string('name', 16)->unique()->default('general');
             $table->string('description')->nullable();
             $table->boolean('available')->default(true);
