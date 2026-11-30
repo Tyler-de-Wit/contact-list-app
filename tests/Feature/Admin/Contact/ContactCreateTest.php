@@ -9,92 +9,103 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
-describe("Unauthenticated Create Action", function (): void {
-    it(
-        "denies unauthenticated users from creating a contact",
-        function (): void {
-            $response = $this->get(route("admin.contacts.create", 1));
+beforeEach(function (): void {
+    $this->user = User::factory()->create(['email_verified_at' => now()]);
 
-            $response->assertRedirect(route("login"));
+    $this->company = Company::factory()->create();
+});
+
+describe('Unauthenticated Create Action', function (): void {
+    it(
+        'denies unauthenticated users from creating a contact',
+        function (): void {
+            $response = $this->get(route('admin.contacts.create', 1));
+
+            $response->assertRedirect(route('login'));
         },
     );
 
     it(
-        "denies unauthenticated users from storing a new contact",
+        'denies unauthenticated users from storing a new contact',
         function (): void {
-            $response = $this->post(route("admin.contacts.store", 1));
+            $response = $this->post(route('admin.contacts.store', 1));
 
-            $response->assertRedirect(route("login"));
+            $response->assertRedirect(route('login'));
         },
     );
 });
 
-describe("Authenticated Create Action", function (): void {
-    it("shows add contact page", function (): void {
-        $user = User::factory()->create();
-
-        $response = $this->actingAs($user)->get(route("admin.contacts.create"));
+describe('Authenticated Create Action', function (): void {
+    it('shows add contact page', function (): void {
+        $response = $this->actingAs($this->user)->get(
+            route('admin.contacts.create'),
+        );
 
         $response->assertStatus(200);
     });
 
-    it("fails when contact first name is missing", function (): void {
-        $user = User::factory()->create();
-        $company = Company::factory()->create();
-
-        $response = $this->actingAs($user)->post(
-            route("admin.contacts.store"),
+    it('fails when contact first name is missing', function (): void {
+        $response = $this->actingAs($this->user)->post(
+            route('admin.contacts.store'),
             [
-                "companies_id" => $company->id,
-                "first_name" => "",
-                "last_name" => "Doe",
-                "email" => "test@email.com",
+                'companies_id' => $this->company->id,
+                'first_name' => '',
+                'last_name' => 'Doe',
+                'email' => 'test@email.com',
             ],
         );
 
-        $response->assertSessionHasErrors("first_name");
-        $response->assertSessionHasInput("companies_id", $company->id);
-        $response->assertSessionHasInput("last_name", "Doe");
-        $response->assertSessionHasInput("email", "test@email.com");
+        $response->assertSessionHasErrors('first_name');
+        $response->assertSessionHasInput('companies_id', $this->company->id);
+        $response->assertSessionHasInput('last_name', 'Doe');
+        $response->assertSessionHasInput('email', 'test@email.com');
     });
 
-    it("creates contact when fields are valid and unique", function (): void {
-        $user = User::factory()->create();
-        $company = Company::factory()->create();
-
-        $response = $this->actingAs($user)->post(
-            route("admin.contacts.store"),
+    it('creates contact when fields are valid and unique', function (): void {
+        $response = $this->actingAs($this->user)->post(
+            route('admin.contacts.store'),
             [
-                "companies_id" => $company->id,
-                "first_name" => "John",
-                "last_name" => "Doe",
-                "email" => "test@email.com",
+                'companies_id' => $this->company->id,
+                'first_name' => 'John',
+                'last_name' => 'Doe',
+                'email' => 'test@email.com',
             ],
         );
 
-        $response->assertRedirect(route("admin.contacts.index"));
+        $response->assertRedirect(route('admin.contacts.index'));
 
-        $this->assertDatabaseHas("contacts", [
-            "first_name" => "John",
+        $this->assertDatabaseHas('contacts', [
+            'first_name' => 'John',
         ]);
     });
 
-    it("fails when contact already exists", function (): void {
-        Contact::factory()->create(["email" => "test@email.com"]);
+    it('fails when contact already exists', function (): void {
+        Contact::factory()->create(['email' => 'test@email.com']);
 
-        $user = User::factory()->create();
-        $company = Company::factory()->create();
-
-        $response = $this->actingAs($user)->post(
-            route("admin.contacts.store"),
+        $response = $this->actingAs($this->user)->post(
+            route('admin.contacts.store'),
             [
-                "companies_id" => $company->id,
-                "first_name" => "John",
-                "last_name" => "Doe",
-                "email" => "test@email.com",
+                'companies_id' => $this->company->id,
+                'first_name' => 'John',
+                'last_name' => 'Doe',
+                'email' => 'test@email.com',
             ],
         );
 
-        $response->assertSessionHasErrors("email");
+        $response->assertSessionHasErrors('email');
+    });
+
+    it('fails when contact email is invalid', function (): void {
+        $response = $this->actingAs($this->user)->post(
+            route('admin.contacts.store'),
+            [
+                'companies_id' => $this->company->id,
+                'first_name' => 'John',
+                'last_name' => 'Doe',
+                'email' => 'invalid-email',
+            ],
+        );
+
+        $response->assertSessionHasErrors('email');
     });
 });

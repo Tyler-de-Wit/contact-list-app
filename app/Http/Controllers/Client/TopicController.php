@@ -107,7 +107,7 @@ final class TopicController extends Controller
         if ($request->input("confirmation_name") !== $topic->name) {
             return redirect()
                 ->route("topics.delete-confirm", $topic)
-                ->with("error", "Topic name confirmation does not match.");
+                ->withErrors(["confirmation_name" => "Topic name confirmation does not match."]);
         }
 
         $topic->delete();

@@ -2,95 +2,96 @@
 
 declare(strict_types=1);
 
-use App\Models\Topic;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
-describe("Unauthenticated Delete Action", function (): void {
-    it(
-        "denies unauthenticated users from delete topic confirmation via GET",
-        function (): void {
-            $response = $this->get(route("admin.topics.delete-confirm", 1));
+beforeEach(function (): void {
+    $this->user = User::factory()->create(['email_verified_at' => now()]);
 
-            $response->assertRedirect(route("login"));
+    $this->topic = $this->user->topics()->create([
+        'name' => 'Sales, Support',
+        'available' => true,
+    ]);
+});
+
+describe('Unauthenticated Delete Action', function (): void {
+    it(
+        'denies unauthenticated users from delete topic confirmation via GET',
+        function (): void {
+            $response = $this->get(route('admin.topics.delete-confirm', 1));
+
+            $response->assertRedirect(route('login'));
         },
     );
 
     it(
-        "denies unauthenticated users from destroying a topic",
+        'denies unauthenticated users from destroying a topic',
         function (): void {
-            $response = $this->delete(route("admin.topics.destroy", 1));
+            $response = $this->delete(route('admin.topics.destroy', 1));
 
-            $response->assertRedirect(route("login"));
+            $response->assertRedirect(route('login'));
         },
     );
 });
 
-describe("Authenticated Delete Action", function (): void {
-    it("shows delete confirmation for existing topic", function (): void {
-        $topic = Topic::factory()->create();
-        $user = User::factory()->create();
-
-        $response = $this->actingAs($user)->get(
-            route("admin.topics.delete-confirm", $topic),
+describe('Authenticated Delete Action', function (): void {
+    it('shows delete confirmation for existing topic', function (): void {
+        $response = $this->actingAs($this->user)->get(
+            route('admin.topics.delete-confirm', $this->topic),
         );
 
         $response->assertStatus(200);
-        $response->assertSee("Confirm Delete");
+        $response->assertSee('Confirm Delete');
     });
 
-    it("redirects when deleting missing topic", function (): void {
-        $user = User::factory()->create();
-
-        $response = $this->actingAs($user)->get(
-            route("admin.topics.delete-confirm", 999),
+    it('redirects when deleting missing topic', function (): void {
+        $response = $this->actingAs($this->user)->get(
+            route('admin.topics.delete-confirm', 999),
         );
 
-        $response->assertRedirect(route("admin.topics.index"));
-        $response->assertSessionHas("error");
+        $response->assertRedirect(route('admin.topics.index'));
+        $response->assertSessionHas('error');
     });
 
-    it("fails destroy when topic missing", function (): void {
-        $user = User::factory()->create();
-
-        $response = $this->actingAs($user)->delete(
-            route("admin.topics.destroy", 999),
+    it('fails destroy when topic missing', function (): void {
+        $response = $this->actingAs($this->user)->delete(
+            route('admin.topics.destroy', 999),
+            ['confirmation_name' => 'name'],
         );
 
-        $response->assertRedirect(route("admin.topics.index"));
-        $response->assertSessionHas("error");
+        $response->assertRedirect(route('admin.topics.index'));
+        $response->assertSessionHas('error');
     });
 
-    it("requires confirmation before deleting", function (): void {
-        $topic = Topic::factory()->create();
-        $user = User::factory()->create();
+    it('requires confirmation before deleting', function (): void {
+        $response = $this->actingAs($this->user)
+            ->from(route('admin.topics.delete-confirm', $this->topic))
+            ->delete(
+                route('admin.topics.destroy', $this->topic),
+                [
+                    'confirmation_name' => null,
+                ],
+            );
 
-        $response = $this->actingAs($user)->delete(
-            route("admin.topics.destroy", $topic),
+        $response->assertRedirect(
+            route('admin.topics.delete-confirm', $this->topic),
+        );
+        $response->assertSessionHasErrors('confirmation_name');
+    });
+
+    it('deletes topic with valid confirmation', function (): void {
+        $response = $this->actingAs($this->user)->delete(
+            route('admin.topics.destroy', $this->topic),
             [
-                "name_confirmation" => null,
+                'confirmation_name' => $this->topic->name,
             ],
         );
 
-        $response->assertRedirect(route("admin.topics.delete-confirm", $topic));
-        $response->assertSessionHas("error");
-    });
-
-    it("deletes topic with valid confirmation", function (): void {
-        $topic = Topic::factory()->create();
-        $user = User::factory()->create();
-
-        $response = $this->actingAs($user)->delete(
-            route("admin.topics.destroy", $topic),
-            [
-                "name_confirmation" => $topic->name,
-            ],
-        );
-
-        $this->assertDatabaseMissing("topics", [
-            "id" => $topic->id,
+        $response->assertRedirect(route('admin.topics.index'));
+        $this->assertDatabaseMissing('topics', [
+            'id' => $this->topic->id,
         ]);
     });
 });

@@ -37,9 +37,7 @@ final class TopicController extends Controller
      */
     public function store(StoreTopicRequest $request)
     {
-        $validated = $request->validated();
-
-        Topic::create($validated);
+        $request->user()->topics()->create($request->validated());
 
         return redirect(route("admin.topics.index"))->with(
             "status",
@@ -104,10 +102,10 @@ final class TopicController extends Controller
         }
 
         // Require confirmation before deleting topic
-        if ($request->input("name_confirmation") !== $topic->name) {
+        if ($request->input("confirmation_name") !== $topic->name) {
             return redirect()
                 ->route("admin.topics.delete-confirm", $topic)
-                ->with("error", "Topic name confirmation does not match.");
+                ->withErrors(["confirmation_name" => "Topic name confirmation does not match."]);
         }
 
         $topic->delete();

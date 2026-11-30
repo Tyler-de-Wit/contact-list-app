@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-it('may welcome the user', function (): void {
-    $page = visit('/');
-
-    $page->assertSee('Welcome');
+it('shows the welcome page', function (): void {
+    $this->get('/')
+        ->assertOk()
+        ->assertSeeText('Welcome');
 });
