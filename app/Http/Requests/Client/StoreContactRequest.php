@@ -25,7 +25,7 @@ final class StoreContactRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'companies_id' => ['required'],
+            'companies_id' => ['required', 'ulid', 'exists:companies,id'],
             'first_name' => ['required', 'string', 'max:64'],
             'last_name' => ['required', 'string', 'max:64'],
             'email' => [
