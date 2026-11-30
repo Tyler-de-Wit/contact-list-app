@@ -21,6 +21,9 @@ final class AdminController extends Controller
      */
     public function dashboard()
     {
+        // Abort unless the user has the admin role so clients can't access the dashboard
+        abort_unless(auth()->user()?->is_admin, 403);
+
         // Resource statistics totals
         $contactsCount = Contact::where('archived', '!=', true)->count();
         $companiesCount = Company::count();

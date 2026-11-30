@@ -83,7 +83,7 @@ final class UserSeeder extends Seeder
 
         foreach ($seedUsers as $newUser) {
             // Get the roles and additional permissions from the seed users
-            $roles = $newUser["roles"];
+            $newUser["is_admin"] = in_array("admin", $newUser["roles"], true);
             unset($newUser["roles"]);
 
             $permissions = $newUser["permissions"];
