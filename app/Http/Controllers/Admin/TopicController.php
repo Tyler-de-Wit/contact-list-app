@@ -17,9 +17,9 @@ final class TopicController extends Controller
      */
     public function index()
     {
-        $topics = Topic::orderBy("name")->with("messages")->paginate(3);
+        $topics = Topic::orderBy('name')->with('messages')->paginate(3);
 
-        return view("admin.topics.index")->with("topics", $topics);
+        return view('admin.topics.index')->with('topics', $topics);
     }
 
     /**
@@ -29,7 +29,7 @@ final class TopicController extends Controller
      */
     public function create()
     {
-        return view("admin.topics.create");
+        return view('admin.topics.create');
     }
 
     /**
@@ -39,9 +39,9 @@ final class TopicController extends Controller
     {
         $request->user()->topics()->create($request->validated());
 
-        return redirect(route("admin.topics.index"))->with(
-            "status",
-            "Topic Created",
+        return redirect(route('admin.topics.index'))->with(
+            'status',
+            'Topic Created',
         );
     }
 
@@ -50,9 +50,9 @@ final class TopicController extends Controller
      */
     public function show(Topic $topic)
     {
-        return view("admin.topics.show")
-            ->with("topic", $topic)
-            ->with("messages");
+        return view('admin.topics.show')
+            ->with('topic', $topic)
+            ->with('messages');
     }
 
     /**
@@ -62,15 +62,15 @@ final class TopicController extends Controller
     {
         $topic = Topic::find($id);
 
-        if (!$topic) {
+        if ( ! $topic) {
             return redirect()
-                ->route("admin.topics.index")
-                ->with("error", "Topic not found.");
+                ->route('admin.topics.index')
+                ->with('error', 'Topic not found.');
         }
 
-        return view("admin.topics.edit")
-            ->with("topic", $topic)
-            ->with("messages");
+        return view('admin.topics.edit')
+            ->with('topic', $topic)
+            ->with('messages');
     }
 
     /**
@@ -81,9 +81,9 @@ final class TopicController extends Controller
         $validated = $request->validated();
         $topic->update($validated);
 
-        return redirect(route("admin.topics.index"))->with(
-            "message",
-            "updated",
+        return redirect(route('admin.topics.index'))->with(
+            'message',
+            'updated',
         );
     }
 
@@ -95,24 +95,24 @@ final class TopicController extends Controller
         $topic = Topic::find($id);
 
         // Check if topic exists
-        if (!$topic) {
+        if ( ! $topic) {
             return redirect()
-                ->route("admin.topics.index")
-                ->with("error", "Topic not found.");
+                ->route('admin.topics.index')
+                ->with('error', 'Topic not found.');
         }
 
         // Require confirmation before deleting topic
-        if ($request->input("confirmation_name") !== $topic->name) {
+        if ($request->input('confirmation_name') !== $topic->name) {
             return redirect()
-                ->route("admin.topics.delete-confirm", $topic)
-                ->withErrors(["confirmation_name" => "Topic name confirmation does not match."]);
+                ->route('admin.topics.delete-confirm', $topic)
+                ->withErrors(['confirmation_name' => 'Topic name confirmation does not match.']);
         }
 
         $topic->delete();
 
-        return redirect(route("admin.topics.index"))->with(
-            "message",
-            "deleted",
+        return redirect(route('admin.topics.index'))->with(
+            'message',
+            'deleted',
         );
     }
 
@@ -121,8 +121,8 @@ final class TopicController extends Controller
      */
     public function delete(Topic $topic)
     {
-        return view("admin.topics.delete")
-            ->with("topic", $topic)
-            ->with("messages");
+        return view('admin.topics.delete')
+            ->with('topic', $topic)
+            ->with('messages');
     }
 }

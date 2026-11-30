@@ -19,7 +19,7 @@ final class DestroyContactRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "confirmation_name" => ["required", "string"],
+            'confirmation_name' => ['required', 'string'],
         ];
     }
 }

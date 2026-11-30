@@ -32,4 +32,3 @@ it('prevents non-admin users from accessing the admin dashboard', function (): v
         ->get(route('admin.dashboard'))
         ->assertForbidden();
 });
-

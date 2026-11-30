@@ -17,9 +17,9 @@ final class TopicController extends Controller
      */
     public function index()
     {
-        $topics = Topic::orderBy("name")->with("messages")->paginate(6);
+        $topics = Topic::orderBy('name')->with('messages')->paginate(6);
 
-        return view("client.topics.index")->with("topics", $topics);
+        return view('client.topics.index')->with('topics', $topics);
     }
 
     /**
@@ -27,7 +27,7 @@ final class TopicController extends Controller
      */
     public function create()
     {
-        return view("client.topics.create");
+        return view('client.topics.create');
     }
 
     /**
@@ -39,7 +39,7 @@ final class TopicController extends Controller
 
         // Get the current authenticated user to add to the request
         $data = [
-            "user_id" => auth()->id(),
+            'user_id' => auth()->id(),
         ];
 
         // Add the user and archived data to the request
@@ -47,7 +47,7 @@ final class TopicController extends Controller
 
         Topic::create($validated);
 
-        return redirect(route("topics.index"))->with("status", "Topic Created");
+        return redirect(route('topics.index'))->with('status', 'Topic Created');
     }
 
     /**
@@ -55,9 +55,9 @@ final class TopicController extends Controller
      */
     public function show(Topic $topic)
     {
-        $topic->load("messages");
+        $topic->load('messages');
 
-        return view("client.topics.show")->with("topic", $topic);
+        return view('client.topics.show')->with('topic', $topic);
     }
 
     /**
@@ -67,15 +67,15 @@ final class TopicController extends Controller
     {
         $topic = Topic::find($id);
 
-        if (!$topic) {
+        if ( ! $topic) {
             return redirect()
-                ->route("topics.index")
-                ->with("error", "Topic not found.");
+                ->route('topics.index')
+                ->with('error', 'Topic not found.');
         }
 
-        return view("client.topics.edit")
-            ->with("topic", $topic)
-            ->with("messages");
+        return view('client.topics.edit')
+            ->with('topic', $topic)
+            ->with('messages');
     }
 
     /**
@@ -86,7 +86,7 @@ final class TopicController extends Controller
         $validated = $request->validated();
         $topic->update($validated);
 
-        return redirect(route("topics.index"))->with("message", "updated");
+        return redirect(route('topics.index'))->with('message', 'updated');
     }
 
     /**
@@ -97,22 +97,22 @@ final class TopicController extends Controller
         $topic = Topic::find($id);
 
         // Check if topic exists
-        if (!$topic) {
+        if ( ! $topic) {
             return redirect()
-                ->route("topics.index")
-                ->with("error", "Topic not found.");
+                ->route('topics.index')
+                ->with('error', 'Topic not found.');
         }
 
         // Require confirmation before deleting topic
-        if ($request->input("confirmation_name") !== $topic->name) {
+        if ($request->input('confirmation_name') !== $topic->name) {
             return redirect()
-                ->route("topics.delete-confirm", $topic)
-                ->withErrors(["confirmation_name" => "Topic name confirmation does not match."]);
+                ->route('topics.delete-confirm', $topic)
+                ->withErrors(['confirmation_name' => 'Topic name confirmation does not match.']);
         }
 
         $topic->delete();
 
-        return redirect(route("topics.index"))->with("message", "deleted");
+        return redirect(route('topics.index'))->with('message', 'deleted');
     }
 
     /**
@@ -120,8 +120,8 @@ final class TopicController extends Controller
      */
     public function delete(Topic $topic)
     {
-        return view("client.topics.delete")
-            ->with("topic", $topic)
-            ->with("messages");
+        return view('client.topics.delete')
+            ->with('topic', $topic)
+            ->with('messages');
     }
 }

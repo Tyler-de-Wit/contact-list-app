@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
+use App\Models\Company;
 use App\Models\Contact;
 use App\Models\User;
-use App\Models\Company;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
@@ -29,16 +29,16 @@ final class ContactFactory extends Factory
         $randomCompanyId = Company::inRandomOrder()->first()?->id;
 
         return [
-            "user_id" => $randomUserId ?? User::factory(),
-            "companies_id" => $randomCompanyId ?? Company::factory(),
-            "first_name" => fake()->firstName(),
-            "last_name" => fake()->lastName(),
-            "email" => "contact-" . Str::uuid() . "@example.com",
-            "phone_number" => fake()->boolean(70)
-                ? fake()->numerify("04########")
+            'user_id' => $randomUserId ?? User::factory(),
+            'companies_id' => $randomCompanyId ?? Company::factory(),
+            'first_name' => fake()->firstName(),
+            'last_name' => fake()->lastName(),
+            'email' => 'contact-' . Str::uuid() . '@example.com',
+            'phone_number' => fake()->boolean(70)
+                ? fake()->numerify('04########')
                 : null,
-            "notes" => fake()->optional(0.7)->text(),
-            "archived" => fake()->boolean(20),
+            'notes' => fake()->optional(0.7)->text(),
+            'archived' => fake()->boolean(20),
         ];
     }
 }
