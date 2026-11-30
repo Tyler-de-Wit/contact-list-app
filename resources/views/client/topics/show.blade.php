@@ -32,7 +32,6 @@
                 <p class="text-gray-700">{{ $topic->created_at }}</p>
             </div>
 
-            @can("view", $topic->messages)
                 <hr class="border-t border-gray-300">
                 <ul>
                     <p class="font-bold">Messages:</p>
@@ -45,7 +44,6 @@
                     @endforeach
                 </ul>
                 </dl>
-            @endcan
 
             <footer class="mt-2 gap-2 flex justify-end content-between">
                 <x-primary-link-button href="{{ route('topics.index') }}" class="hover:bg-green-800!">
