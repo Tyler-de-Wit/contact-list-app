@@ -59,14 +59,10 @@
                     </x-primary-link-button>
                 @endcan
                 @can("delete", $topic)
-                    <form action="{{ route('topics.destroy', $topic) }}" method="post">
-                        @csrf
-                        @method('delete')
-                        <x-secondary-button class="hover:bg-red-800! hover:text-white!" type="submit">
-                            <i class="fa-solid fa-trash"></i>
-                            <span class="sr-only">Delete</span>
-                        </x-secondary-button>
-                    </form>
+                    <x-secondary-link-button href="{{ route('topics.delete-confirm', $topic) }}" class="hover:bg-red-800! hover:text-white!">
+                        <i class="fa-solid fa-trash"></i>
+                        <span class="sr-only">Delete</span>
+                    </x-secondary-link-button>
                 @endcan
             </footer>
         </div>

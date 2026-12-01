@@ -55,14 +55,10 @@
                     </x-primary-link-button>
                 @endcan
                 @can("delete", $company)
-                    <form action="{{ route('admin.companies.destroy', $company) }}" method="post">
-                        @csrf
-                        @method('delete')
-                        <x-secondary-button class="hover:bg-red-800! hover:text-white!" type="submit">
-                            <i class="fa-solid fa-trash"></i>
-                            <span class="sr-only">Delete</span>
-                        </x-secondary-button>
-                    </form>
+                    <x-secondary-link-button href="{{ route('admin.companies.delete-confirm', $company) }}" class="hover:bg-red-800! hover:text-white!">
+                        <i class="fa-solid fa-trash"></i>
+                        <span class="sr-only">Delete</span>
+                    </x-secondary-link-button>
                 @endcan
             </footer>
         </div>
