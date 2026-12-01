@@ -69,12 +69,12 @@ The application provides the following functionality.
 ### Authentication
 
 - Authenticate users.
-- Only allow users to access contacts that belong to them.
 
 ### Authorisation
 
 - Authorise users.
 - Only allow users to access and perform CRUD actions on resources based on their role.
+- Clients can view only their own contacts. Staff and admins can view any contact.
 
 ### Contact Management
 
@@ -132,15 +132,17 @@ http://127.0.0.1:8000
 
 Authenticate and Authorise with these credentials
 
-| User          |         Email          |  Password |
-| :------------ | :--------------------: | --------: |
-| Super Admin   | supervisor@example.com | Password1 |
-| Administrator |   admin@example.com    | Password1 |
-| Staff         |   staff@example.com    | Password1 |
-| Client I      |   client@example.com   | Password1 |
-| Client II     |  client2@example.com   | Password1 |
-| Client III    |  client3@example.com   | Password1 |
-| Client IV     |  client4@example.com   | Password1 |
+| User          |         Email          | Password  |  Role  |     Permissions    | Admin Area | Account status        |
+| :------------ | :--------------------: | :-------- | :----: | :----------------- | :--------- | :-------------------- |
+| Super Admin   | supervisor@example.com | Password1 | Admin  | CRUD All resources | Can Access | Verified              |
+| Administrator |   admin@example.com    | Password1 | Admin  | CRUD All resources | Can Access | Verified              |
+| Staff         |   staff@example.com    | Password1 | Staff  | CRU All resources  | No Access  | Verified              |
+| Client I      |   client@example.com   | Password1 | Client | CRUD Own resources | No Access  | Verified              |
+| Client II     |  client2@example.com   | Password1 | Client | CRUD Own resources | No Access  | Unverified            |
+| Client III    |  client3@example.com   | Password1 | Client | CRUD Own resources | No Access  | Unverified            |
+| Client IV     |  client4@example.com   | Password1 | Client | CRUD Own resources | No Access  | Unverified, Suspended |
+
+Clients II and III can sign in and use the client resource pages. The dashboard requires a verified email address. Client IV’s suspension blocks sign-in.
 
 ## 6. Running Tests
 

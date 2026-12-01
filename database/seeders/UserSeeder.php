@@ -24,7 +24,7 @@ final class UserSeeder extends Seeder
                 ),
                 'password' => env('SEEDER_SUPERADMIN_PASSWORD', 'Password1'),
                 'email_verified_at' => now(),
-                'roles' => ['super-user', 'admin'],
+                'roles' => ['admin'],
                 'permissions' => [],
             ],
             [
@@ -67,7 +67,7 @@ final class UserSeeder extends Seeder
                 'id' => 302,
                 'name' => 'Client User III',
                 'email' => env('SEEDER_CLIENT3_EMAIL', 'client3@example.com'),
-                'password' => env('SEEDER_CLIENT3_PASSWORD', 'Password3'),
+                'password' => env('SEEDER_CLIENT3_PASSWORD', 'Password1'),
                 'email_verified_at' => null,
                 'roles' => ['client'],
                 'permissions' => [],
