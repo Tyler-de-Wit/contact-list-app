@@ -15,6 +15,9 @@ return new class extends Migration
     {
         Schema::create('messages', function (Blueprint $table): void {
             $table->ulid('id')->primary();
+            $table->foreignUlid('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignUlid('contact_id')->index()->constrained()->cascadeOnDelete();
+            $table->foreignUlid('topic_id')->index()->constrained()->cascadeOnDelete();
             $table->string('name');
             $table->string('email');
             $table->string('subject', 128);

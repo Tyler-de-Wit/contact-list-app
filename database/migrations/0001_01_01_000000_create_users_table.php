@@ -20,6 +20,8 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();
+            $table->timestamp('suspended_at')->nullable()->default(null);
+            $table->timestamp('banned_at')->nullable()->default(null);
             $table->timestamps();
         });
 

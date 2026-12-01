@@ -13,8 +13,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('messages', function (Blueprint $table): void {
-            $table->foreignUlid('topic_id')->index()->constrained()->cascadeOnDelete();
+        Schema::create('companies', function (Blueprint $table): void {
+            $table->ulid('id')->primary();
+            $table->foreignUlid('user_id')->constrained()->cascadeOnDelete();
+            $table->string('name', 255);
+            $table->string('city', 10)->nullable()->index();
+            $table->timestamps();
         });
     }
 
@@ -23,8 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('messages', function (Blueprint $table): void {
-            $table->dropConstrainedForeignId('topic_id');
-        });
+        Schema::dropIfExists('companies');
     }
 };
