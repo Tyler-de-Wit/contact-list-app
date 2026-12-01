@@ -15,7 +15,7 @@
 
                 {{-- Topic --}}
                 <div class="p-4 w-full md:w-1/2">
-                    <x-input-label for="name">Company:</x-input-label>
+                    <x-input-label for="name">Topic:</x-input-label>
                     <select id="topic" name="topic_id" class="w-full rounded-md p-2 py-1 border-zinc-300 focus:border-sky-500 focus:ring-sky-500 rounded-md shadow shadow-zinc-500/50">
                         @foreach($topics as $id => $name)
                             @if($id == $message->topic_id)
