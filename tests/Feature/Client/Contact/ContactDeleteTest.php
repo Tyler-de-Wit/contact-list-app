@@ -124,7 +124,7 @@ describe('Authenticated Delete Action', function (): void {
             ]
         );
 
-        $response->assertRedirect(route('contacts.index'));
+        $response->assertForbidden();
 
         $this->assertDatabaseHas('contacts', [
             'id' => $otherContact->id,

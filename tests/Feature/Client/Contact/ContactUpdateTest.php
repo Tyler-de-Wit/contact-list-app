@@ -163,7 +163,7 @@ describe('Authenticated Update Action', function (): void {
             route('contacts.edit', $otherContact),
         );
 
-        $response->assertRedirect(route('contacts.index'));
+        $response->assertForbidden();
     });
 
     it("prevents users from updating another user's contact", function (): void {
