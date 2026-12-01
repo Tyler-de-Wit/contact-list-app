@@ -29,7 +29,7 @@ final class StoreContactUsRequest extends FormRequest
             'email' => ['required', 'email'],
             'subject' => ['required', 'max:128'],
             'message' => ['required', 'min:20', 'max:1024'],
-            'topic_id' => ['required', 'exists:topics'],
+            'topic' => ['required', 'exists:topics,id'],
         ];
     }
 }

@@ -28,7 +28,7 @@ final class UpdateMessageRequest extends FormRequest
     {
         return [
             'contact_id' => ['sometimes', 'required', 'exists:contacts,id'],
-            'topic_id' => ['sometimes', 'required'],
+            'topic_id' => ['sometimes', 'required', 'exists:topics,id'],
             'name' => [
                 'sometimes',
                 'required',

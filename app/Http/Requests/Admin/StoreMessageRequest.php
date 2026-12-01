@@ -26,7 +26,7 @@ final class StoreMessageRequest extends FormRequest
     {
         return [
             'contact_id' => ['sometimes', 'required', 'exists:contacts,id'],
-            'topic_id' => ['required'],
+            'topic_id' => ['required', 'exists:topics,id'],
             'name' => ['required', 'string', 'max:16', 'unique:messages'],
             'email' => [
                 'required',
