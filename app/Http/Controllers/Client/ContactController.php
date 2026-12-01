@@ -108,25 +108,18 @@ final class ContactController extends Controller
     /**
      * Show the form for editing the specified contact.
      */
-    public function edit(Request $request, string $id)
+    public function edit(Request $request, Contact $contact)
     {
+        Gate::authorize('update', $contact);
+
         $user = $request->user();
 
         // Get all contacts for admin and staff and only assigned to contacts for clients
         if ($user->hasRole('admin') | $user->hasRole('staff')) {
-            $contact = Contact::active()->find($id);
+            $contact = Contact::active()->find($contact->id);
         } else {
-            $contact = Contact::active()->forCurrentUser()->find($id);
+            $contact = Contact::active()->forCurrentUser()->find($contact->id);
         }
-
-        // Redirect to index route if contact isn't found
-        if ( ! $contact) {
-            return redirect()
-                ->route('contacts.index')
-                ->with('error', 'Contact not found.');
-        }
-
-        Gate::authorize('update', $contact);
 
         // Get all the companies to fill the company dropdown in the view
         $companies = Company::pluck('name', 'id');
@@ -169,25 +162,18 @@ final class ContactController extends Controller
     /**
      * Archive the specified contact from storage.
      */
-    public function archive(Request $request, string $id)
+    public function archive(Request $request, Contact $contact)
     {
+        Gate::authorize('delete', $contact);
+
         $user = $request->user();
 
         // Get all contacts for admin and staff and only assigned to contacts for clients
         if ($user->hasRole('admin') | $user->hasRole('staff')) {
-            $contact = Contact::active()->find($id);
+            $contact = Contact::active()->find($contact->id);
         } else {
-            $contact = Contact::active()->forCurrentUser()->find($id);
+            $contact = Contact::active()->forCurrentUser()->find($contact->id);
         }
-
-        // Redirect to index route if contact isn't found
-        if ( ! $contact) {
-            return redirect()
-                ->route('contacts.index')
-                ->with('error', 'Contact not found.');
-        }
-
-        Gate::authorize('delete', $contact);
 
         // Update archived field to true in the database
         $contact->archive();
@@ -217,24 +203,19 @@ final class ContactController extends Controller
     /**
      * Remove the specified contact from storage.
      */
-    public function destroy(DestroyContactRequest $request, string $id)
+    public function destroy(DestroyContactRequest $request, Contact $contact)
     {
+        Gate::authorize('delete', $contact);
+
         $user = $request->user();
 
         if ($user->hasRole('admin') | $user->hasRole('staff')) {
-            $contact = Contact::find($id);
+            $contact = Contact::find($contact->id);
         } else {
-            $contact = Contact::forCurrentUser()->find($id);
+            $contact = Contact::forCurrentUser()->find($contact->id);
         }
 
         $validated = $request->validated();
-
-        // Check if contact exists
-        if ( ! $contact) {
-            return redirect()
-                ->route('contacts.index')
-                ->with('error', 'Contact not found.');
-        }
 
         // Require confirmation before deleting contact
         if (
@@ -245,8 +226,6 @@ final class ContactController extends Controller
                 ->route('contacts.delete-confirm', $contact)
                 ->with('error', 'Contact name confirmation does not match.');
         }
-
-        Gate::authorize('delete', $contact);
 
         $contact->delete();
 
@@ -282,25 +261,18 @@ final class ContactController extends Controller
     /**
      * Restore the specified contact from storage.
      */
-    public function restore(Request $request, string $id)
+    public function restore(Request $request, Contact $contact)
     {
+        Gate::authorize('update', $contact);
+
         $user = $request->user();
 
         // Get all contacts for admin and staff and only assigned to contacts for clients
         if ($user->hasRole('admin') | $user->hasRole('staff')) {
-            $contact = Contact::archived()->find($id);
+            $contact = Contact::archived()->find($contact->id);
         } else {
-            $contact = Contact::archived()->forCurrentUser()->find($id);
+            $contact = Contact::archived()->forCurrentUser()->find($contact->id);
         }
-
-        // Redirect to index route if contact isn't found
-        if ( ! $contact) {
-            return redirect()
-                ->route('contacts.index')
-                ->with('error', 'Contact not found.');
-        }
-
-        Gate::authorize('update', $contact);
 
         // Update archived field to false in the database
         $contact->restore();

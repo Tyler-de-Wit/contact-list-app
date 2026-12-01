@@ -95,16 +95,8 @@ final class MessageController extends Controller
     /**
      * Show the form for editing the specified message.
      */
-    public function edit(string $id)
+    public function edit(Message $message)
     {
-        $message = Message::find($id);
-
-        if ( ! $message) {
-            return redirect()
-                ->route('admin.messages.index')
-                ->with('error', 'Message not found.');
-        }
-
         Gate::authorize('update', $message);
 
         // Get all the topics to fill the topic dropdown in the view
@@ -149,20 +141,11 @@ final class MessageController extends Controller
     /**
      * Remove the specified topic from storage.
      */
-    public function destroy(DestroyMessageRequest $request, string $id)
+    public function destroy(DestroyMessageRequest $request, Message $message)
     {
-        $message = Message::find($id);
+        Gate::authorize('delete', $message);
 
         $validated = $request->validated();
-
-        // Check if message exists
-        if ( ! $message) {
-            return redirect()
-                ->route('admin.messages.index')
-                ->with('error', 'Message not found.');
-        }
-
-        Gate::authorize('delete', $message);
 
         // Require confirmation before deleting topic
         if ($validated['confirmation_name'] !== $message->name) {

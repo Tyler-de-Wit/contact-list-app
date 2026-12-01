@@ -75,16 +75,8 @@ final class TopicController extends Controller
     /**
      * Show the form for editing the specified topic.
      */
-    public function edit(string $id)
+    public function edit(Topic $topic)
     {
-        $topic = Topic::find($id);
-
-        if ( ! $topic) {
-            return redirect()
-                ->route('admin.topics.index')
-                ->with('error', 'Topic not found.');
-        }
-
         Gate::authorize('update', $topic);
 
         return view('admin.topics.edit')
@@ -111,20 +103,11 @@ final class TopicController extends Controller
     /**
      * Remove the specified topic from storage.
      */
-    public function destroy(DestroyTopicRequest $request, string $id)
+    public function destroy(DestroyTopicRequest $request, Topic $topic)
     {
-        $topic = Topic::find($id);
+        Gate::authorize('delete', $topic);
 
         $validated = $request->validated();
-
-        // Check if topic exists
-        if ( ! $topic) {
-            return redirect()
-                ->route('admin.topics.index')
-                ->with('error', 'Topic not found.');
-        }
-
-        Gate::authorize('delete', $topic);
 
         // Require confirmation before deleting topic
         if ($validated['confirmation_name'] !== $topic->name) {

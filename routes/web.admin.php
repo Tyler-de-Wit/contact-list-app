@@ -23,39 +23,126 @@ Route::middleware(['auth', 'verified', 'role:admin'])
         // ------------ Topics ------------//
         // URL base: http://HOSTNAME/admin/topics
         // Route Names: admin.topics.*
-        Route::get('/topics/{topic}/delete', [TopicController::class, 'delete'])
-            ->name('topics.delete-confirm')
-            ->missing(fn () => redirect()
-                ->route('admin.topics.index')
-                ->with('error', 'Topic not found.'));
+        // Show edit topic form
+        Route::get('/topics/{topic}/edit', [
+            TopicController::class,
+            'edit',
+        ])
+            ->name('topics.edit')
+            ->missing(
+                fn () => redirect()
+                    ->route('admin.topics.index')
+                    ->with('error', 'Topic not found.'),
+            );
 
-        Route::resource('topics', TopicController::class);
+        // Show delete topic confirmation form
+        Route::get('/topics/{topic}/delete', [
+            TopicController::class,
+            'delete',
+        ])
+            ->name('topics.delete-confirm')
+            ->missing(
+                fn () => redirect()
+                    ->route('admin.topics.index')
+                    ->with('error', 'Topic not found.'),
+            );
+
+        // Delete a topic
+        Route::delete('/topics/{topic}', [
+            TopicController::class,
+            'destroy',
+        ])
+            ->name('topics.destroy')
+            ->missing(
+                fn () => redirect()
+                    ->route('admin.topics.index')
+                    ->with('error', 'Topic not found.'),
+            );
+
+        Route::resource('topics', TopicController::class)
+            ->except(['edit', 'destroy']);
 
         // ------------ Messages ------------//
         // Route Names: admin.messages.*
+        // Show edit message form
+        Route::get('/messages/{message}/edit', [
+            MessageController::class,
+            'edit',
+        ])
+            ->name('messages.edit')
+            ->missing(
+                fn () => redirect()
+                    ->route('admin.messages.index')
+                    ->with('error', 'Message not found.'),
+            );
+
+        // Show delete message confirmation form
         Route::get('/messages/{message}/delete', [
             MessageController::class,
             'delete',
         ])
             ->name('messages.delete-confirm')
-            ->missing(fn () => redirect()
-                ->route('admin.messages.index')
-                ->with('error', 'Message not found.'));
+            ->missing(
+                fn () => redirect()
+                    ->route('admin.messages.index')
+                    ->with('error', 'Message not found.'),
+            );
 
-        Route::resource('messages', MessageController::class);
+        // Delete a message
+        Route::delete('/messages/{message}', [
+            MessageController::class,
+            'destroy',
+        ])
+            ->name('messages.destroy')
+            ->missing(
+                fn () => redirect()
+                    ->route('admin.messages.index')
+                    ->with('error', 'Message not found.'),
+            );
+
+        Route::resource('messages', MessageController::class)
+            ->except(['edit', 'destroy']);
 
         // ------------ Companies ------------//
         // Route Names: admin.companies.*
+        // Show edit company form
+        Route::get('/companies/{company}/edit', [
+            CompanyController::class,
+            'edit',
+        ])
+            ->name('companies.edit')
+            ->missing(
+                fn () => redirect()
+                    ->route('admin.companies.index')
+                    ->with('error', 'Company not found.'),
+            );
+
+        // Show delete company confirmation form
         Route::get('/companies/{company}/delete', [
             CompanyController::class,
             'delete',
         ])
             ->name('companies.delete-confirm')
-            ->missing(fn () => redirect()
-                ->route('admin.companies.index')
-                ->with('error', 'Company not found.'));
+            ->missing(
+                fn () => redirect()
+                    ->route('admin.companies.index')
+                    ->with('error', 'Company not found.'),
+            );
 
-        Route::resource('companies', CompanyController::class);
+        // Delete a company
+        Route::delete('/companies/{company}', [
+            CompanyController::class,
+            'destroy',
+        ])
+            ->name('companies.destroy')
+            ->missing(
+                fn () => redirect()
+                    ->route('admin.companies.index')
+                    ->with('error', 'Company not found.'),
+            );
+
+        Route::resource('companies', CompanyController::class)
+            ->except(['edit', 'destroy']);
 
         // ------------ Users ------------//
         Route::get('/users', [AdminController::class, 'index'])->name(
@@ -95,7 +182,13 @@ Route::middleware(['auth', 'verified', 'role:admin'])
         Route::get('/contacts/{contact}/edit', [
             ContactController::class,
             'edit',
-        ])->name('contacts.edit');
+        ])
+            ->name('contacts.edit')
+            ->missing(
+                fn () => redirect()
+                    ->route('admin.contacts.index')
+                    ->with('error', 'Contact not found.'),
+            );
 
         // Show delete contact confirmation form
         Route::get('/contacts/{contact}/delete', [
@@ -105,7 +198,7 @@ Route::middleware(['auth', 'verified', 'role:admin'])
             ->name('contacts.delete-confirm')
             ->missing(
                 fn () => redirect()
-                    ->route('contacts.index')
+                    ->route('admin.contacts.index')
                     ->with('error', 'Contact not found.'),
             );
 
@@ -131,5 +224,11 @@ Route::middleware(['auth', 'verified', 'role:admin'])
         Route::delete('/contacts/{contact}', [
             ContactController::class,
             'destroy',
-        ])->name('contacts.destroy');
+        ])
+            ->name('contacts.destroy')
+            ->missing(
+                fn () => redirect()
+                    ->route('admin.contacts.index')
+                    ->with('error', 'Contact not found.'),
+            );
     });

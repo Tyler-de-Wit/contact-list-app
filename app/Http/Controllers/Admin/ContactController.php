@@ -89,19 +89,12 @@ final class ContactController extends Controller
     /**
      * Show the form for editing the specified contact.
      */
-    public function edit(string $id)
+    public function edit(Contact $contact)
     {
-        // Query database for current contact and return 404 if it is archived
-        $contact = Contact::active()->find($id);
-
-        // Redirect to index route if contact isn't found
-        if ( ! $contact) {
-            return redirect()
-                ->route('admin.contacts.index')
-                ->with('error', 'Contact not found.');
-        }
-
         Gate::authorize('update', $contact);
+
+        // Query database for current contact and return 404 if it is archived
+        $contact = Contact::active()->find($contact->id);
 
         // Get all the companies to fill the company dropdown in the view
         $companies = Company::pluck('name', 'id');
@@ -136,19 +129,12 @@ final class ContactController extends Controller
     /**
      * Archive the specified contact from storage.
      */
-    public function archive(string $id)
+    public function archive(Contact $contact)
     {
-        // Query database for current contact and return 404 if it is archived
-        $contact = Contact::active()->find($id);
-
-        // Redirect to index route if contact isn't found
-        if ( ! $contact) {
-            return redirect()
-                ->route('admin.contacts.index')
-                ->with('error', 'Contact not found.');
-        }
-
         Gate::authorize('delete', $contact);
+
+        // Query database for current contact and return 404 if it is archived
+        $contact = Contact::active()->find($contact->id);
 
         // Update archived field to true in the database
         $contact->archive();
@@ -170,18 +156,11 @@ final class ContactController extends Controller
     /**
      * Remove the specified contact from storage.
      */
-    public function destroy(DestroyContactRequest $request, string $id)
+    public function destroy(DestroyContactRequest $request, Contact $contact)
     {
-        $contact = Contact::find($id);
+        Gate::authorize('delete', $contact);
 
         $validated = $request->validated();
-
-        // Check if contact exists
-        if ( ! $contact) {
-            return redirect()
-                ->route('admin.contacts.index')
-                ->with('error', 'Contact not found.');
-        }
 
         // Require confirmation before deleting contact
         if (
@@ -192,8 +171,6 @@ final class ContactController extends Controller
                 ->route('admin.contacts.delete-confirm', $contact)
                 ->with('error', 'Contact name confirmation does not match.');
         }
-
-        Gate::authorize('delete', $contact);
 
         $contact->delete();
 
@@ -219,19 +196,12 @@ final class ContactController extends Controller
     /**
      * Restore the specified contact from storage.
      */
-    public function restore(string $id)
+    public function restore(Contact $contact)
     {
-        // Query database for current contact and return 404 if it is archived
-        $contact = Contact::archived()->find($id);
-
-        // Redirect to index route if contact isn't found
-        if ( ! $contact) {
-            return redirect()
-                ->route('admin.contacts.index')
-                ->with('error', 'Contact not found.');
-        }
-
         Gate::authorize('update', $contact);
+
+        // Query database for current contact and return 404 if it is archived
+        $contact = Contact::archived()->find($contact->id);
 
         // Update archived field to false in the database
         $contact->restore();

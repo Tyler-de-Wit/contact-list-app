@@ -79,16 +79,8 @@ final class CompanyController extends Controller
     /**
      * Show the form for editing the specified company.
      */
-    public function edit(string $id)
+    public function edit(Company $company)
     {
-        $company = Company::find($id);
-
-        if ( ! $company) {
-            return redirect()
-                ->route('companies.index')
-                ->with('error', 'Company not found.');
-        }
-
         Gate::authorize('update', $company);
 
         return view('client.companies.edit')->with([
@@ -122,20 +114,11 @@ final class CompanyController extends Controller
     /**
      * Remove the specified company from storage.
      */
-    public function destroy(DestroyCompanyRequest $request, string $id)
+    public function destroy(DestroyCompanyRequest $request, Company $company)
     {
-        $company = Company::find($id);
+        Gate::authorize('delete', $company);
 
         $validated = $request->validated();
-
-        // Check if company exists
-        if ( ! $company) {
-            return redirect()
-                ->route('companies.index')
-                ->with('error', 'Company not found.');
-        }
-
-        Gate::authorize('delete', $company);
 
         // Require confirmation before deleting company
         if ($validated['confirmation_name'] !== $company->name) {
