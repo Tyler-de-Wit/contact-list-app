@@ -25,7 +25,7 @@ final class TopicFactory extends Factory
 
         return [
             'user_id' => $randomUserId ?? User::factory(),
-            'name' => fake()->word(),
+            'name' => fake()->unique()->word(),
             'description' => fake()->sentence(),
             'available' => fake()->boolean(0.5),
         ];

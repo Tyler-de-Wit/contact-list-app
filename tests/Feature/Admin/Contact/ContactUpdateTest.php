@@ -5,12 +5,15 @@ declare(strict_types=1);
 use App\Models\Company;
 use App\Models\Contact;
 use App\Models\User;
+use Database\Seeders\UserSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
 beforeEach(function (): void {
-    $this->user = User::factory()->create(['email_verified_at' => now()]);
+    $this->seed(UserSeeder::class);
+
+    $this->user = User::where("name", "Super Admin")->firstOrFail();
 });
 
 describe('Unauthenticated Update Action', function (): void {
